@@ -43,6 +43,11 @@ jobs:
       - name: Check links and wording
         run: python3 scripts/check.py
 
+      # Only on pull requests: a tool that leaves the catalog must not stop the daily deploy.
+      - name: Check the words of the tool pages
+        if: github.event_name == 'pull_request'
+        run: python3 scripts/copy_check.py
+
       - name: AWS credentials
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: aws-actions/configure-aws-credentials@v4

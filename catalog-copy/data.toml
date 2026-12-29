@@ -1,0 +1,159 @@
+[csv_json_convert]
+title = "CSV to JSON and JSON to CSV converter"
+description = "Turn a spreadsheet export into nested JSON, JSON Lines or an object keyed by a column, or flatten JSON records into a table with one column per field."
+intro = "A table is flat and JSON is not, so most conversions lose the structure. Here a column called customer.city becomes a city inside a customer, and items.0, items.1 become a list. Going back, nested records are flattened into the same kind of columns. Numbers, true and false are recognised, and a code such as 01234 keeps its leading zero."
+uses = [
+  "An API wants JSON and what you have is a CSV exported from a spreadsheet.",
+  "A colleague needs to open a JSON export in Excel, one row per record.",
+  "A log or data set comes as JSON Lines and you want it as a table.",
+]
+ask = [
+  "Make JSON with the customer nested from this row: id 1001, customer.name Ana Ruiz, customer.city Sevilla",
+  "Convert orders.json to a CSV I can open in a spreadsheet, with semicolons between the columns.",
+]
+limit = "A CSV does not store types, so text made of digits, such as the postal code \"28001\", comes back from a round trip as a number unless type inference is off."
+related = ["format_convert", "csv_query", "xlsx_read", "json_diff"]
+
+[csv_query]
+title = "Run SQL queries on CSV files"
+description = "Write one SELECT over one or several CSV files, with joins, grouping and window functions, and get the rows as JSON and CSV. No database to set up."
+intro = "Each CSV becomes a table in a temporary SQLite database held in memory, with its column types worked out from the data. One query then runs over all of them, so you can join customers to orders without importing anything. It can only read: writes, attached databases and extensions are refused, and a query that runs past ten seconds is stopped."
+uses = [
+  "Two exports share a customer number and you need them joined in one list.",
+  "The question is too long for a spreadsheet formula but is one line of SQL.",
+  "You want a filtered, sorted extract of a CSV without touching the original file.",
+]
+ask = [
+  "In orders.csv, which customers spent more than 500 in March 2026?",
+  "Join customers.csv and orders.csv and list each customer's number of orders and total spent, highest first.",
+]
+limit = "A column made only of digits is loaded as numbers, so a postal code such as 01234 becomes 1234 unless type inference is turned off."
+related = ["csv_stats", "table_pivot", "csv_json_convert", "xlsx_read"]
+
+[csv_stats]
+title = "CSV column statistics and summary"
+description = "Profile every column of a CSV: its type, empty cells, distinct and most frequent values, minimum, maximum, sum, mean, median and standard deviation."
+intro = "What is really in this file? For each column you get the type that fits all its values, how many cells are empty, which values repeat most and, for numbers, the usual statistics. Dates get a first day, a last day and the span between them. The separator is detected, and rows with missing cells are counted instead of passing unnoticed."
+uses = [
+  "Someone sends you a CSV and you want to know what it holds before using it.",
+  "A column that should be numeric is not, and you need to spot it before an import.",
+  "You need the average, median and spread of a column for a report.",
+]
+ask = [
+  "Give me the mean, median and standard deviation of these prices: 12.50, 9.99, 30, 14.20",
+  "Look at survey.csv and tell me each column's type, its empty cells and its most common answers.",
+]
+limit = "Only ISO dates and plain numbers with a decimal point are recognised: 31/12/2024 or 1.200,50 € is counted as text."
+related = ["stats_describe", "data_dictionary", "table_pivot", "csv_query"]
+
+[dedupe_sort]
+title = "Remove duplicate lines and sort a list"
+description = "Clean a list line by line: drop the repeats, count how often each one appeared and sort what is left, with file2 before file10."
+intro = "Paste a list or point to a text file. You decide what counts as the same line: exact matches only, or also lines that differ in capitals, outside spaces or accents. The first version of each line is the one kept, next to the number of times it appeared. You can also ask for just the repeated lines, or just those that appear once."
+uses = [
+  "A mailing list was merged from three places and the same addresses keep turning up.",
+  "File names or versions sort as 1, 10, 2 and you want 1, 2, 10.",
+  "You need to know which entries of a list are repeated, and how many times.",
+]
+ask = [
+  "Put these in order and drop the repeats: chapter10, chapter2, chapter1, chapter2",
+  "Clean emails.txt so each address appears once, ignoring capitals and stray spaces, and show me the repeated ones.",
+]
+limit = "Sorting follows no language's dictionary: the Spanish ñ goes after z or, if accents are ignored, together with n."
+related = ["diff_text", "text_report", "unicode_tools"]
+
+[encoding_detect]
+title = "Text encoding detector and UTF-8 converter"
+description = "Find out which encoding a text file was saved in, such as UTF-8, UTF-16 or Windows-1252, and get its text back in UTF-8 with a confidence score."
+intro = "Old files do not say how they were written, and the wrong guess turns ñ into Ã± or a box. This reads the raw bytes, looks for the marks that settle the question, and otherwise compares the common Western encodings by how believable the resulting text is. You see the winner, the rivals with a sample of each, and the readable text."
+uses = [
+  "Accents and ñ show up as strange symbols when you open an old export.",
+  "An import fails with an \"invalid UTF-8\" error and nobody knows where the file came from.",
+  "A file from an old Mac or DOS program has to be read by a modern one.",
+]
+ask = [
+  "What text are the bytes 4d 61 f1 61 6e 61, and in which encoding?",
+  "Work out the encoding of clients-2009.csv and give me the text in UTF-8.",
+]
+limit = "The guess is made for Western European text: an old Russian or Greek file can come back as Western gibberish with high confidence, unless you name its encoding."
+related = ["unicode_tools", "language_detect", "csv_stats"]
+
+[file_hash_tree]
+title = "SHA-256 checksums for a whole folder"
+description = "List the checksum of every file in a folder in the format of sha256sum, or compare the folder with an earlier list to see what changed."
+intro = "Point it at a folder of up to 500 MB and it gives one line per file, plus a single value for the whole set that changes if any file or name does. Hand it an older list and it sorts the files into four groups: intact, changed, missing and new. The lists are plain text that the standard sha256sum command can also read."
+uses = [
+  "You copied a folder of contracts to another disk and want to check that every file arrived intact.",
+  "A release needs a SHA256SUMS file so that people can check their download.",
+  "Something in a configuration folder changed since last week and you need to know which file.",
+]
+ask = [
+  "Make SHA-256 checksums for everything in release-1.4 except the .log files.",
+  "Compare the contracts folder with checksums.txt from March and tell me what changed, what is missing and what is new.",
+]
+limit = "Paths must match letter for letter: a list written with ./lease.pdf does not match lease.pdf, and the file is reported as both missing and new."
+related = ["hash_verify", "diff_text", "json_diff"]
+
+[format_convert]
+title = "JSON, YAML, TOML and INI converter"
+description = "Convert a configuration file between JSON, YAML, TOML and INI, and learn what the new format cannot hold, such as dates, nulls or types."
+intro = "The four formats look alike and do not hold the same things: TOML has no null, INI has no types or lists, JSON has no dates. You give the text and the format you want, and get the converted file plus notes on types and dates that changed on the way. When something cannot be written at all, it stops and names the place."
+uses = [
+  "A program moved its settings from INI or JSON to TOML and yours must follow.",
+  "You know JSON well and want to read a long YAML file in that form.",
+  "The documentation shows YAML and your tool only accepts JSON.",
+]
+ask = [
+  "Write this as YAML: {\"server\": {\"port\": 8080, \"hosts\": [\"a.example\", \"b.example\"]}}",
+  "Convert pyproject.toml to JSON and tell me whether any dates or types change.",
+]
+limit = "Comments are dropped without a note, and it reads only part of YAML: files with anchors are refused, and text after a # inside a text block is lost."
+related = ["csv_json_convert", "json_schema_check", "json_diff", "env_example"]
+
+[json_diff]
+title = "JSON diff and JSON Patch generator"
+description = "Compare two JSON documents by content, not by line: every value added, removed or changed with its path, and the RFC 6902 patch between them."
+intro = "A text comparison marks a JSON file as different when only the order of its keys or its indentation moved. This one compares the values. Each difference comes with its exact path and the old and new value, and lists can be matched by position, by the smallest set of edits or by a field such as id. It can also apply a patch to a document."
+uses = [
+  "An API answers differently after a deploy and you want to see exactly which fields moved.",
+  "Two exports of the same records need comparing, and the records are in another order.",
+  "You must send a JSON Patch and would rather not write it by hand.",
+]
+ask = [
+  "What changed from {\"plan\": \"free\", \"seats\": 3} to {\"plan\": \"pro\", \"seats\": 3, \"trial\": true}?",
+  "Compare users-before.json with users-after.json, matching people by their id.",
+]
+limit = "Lists are compared by position unless you say otherwise, so one record inserted at the top makes all the following ones look changed."
+related = ["diff_text", "json_schema_check", "format_convert"]
+
+[table_pivot]
+title = "Pivot table from a CSV file"
+description = "Group the rows of a CSV and get sums, counts, averages, minimums or maximums per group, with one column per month, region or any other field."
+intro = "It does what a spreadsheet pivot table does, from a request in words. Choose what goes down the side, what goes across the top and what to add up. Sums are made in exact decimals, so cents do not drift, and the totals are worked out from the original rows: a total average is the average of all the values, not an average of averages."
+uses = [
+  "Your bank export has a month column and you want spending by category and month.",
+  "A sales export has one line per ticket and the meeting needs totals per region.",
+  "You need to count how many different customers bought each product.",
+]
+ask = [
+  "Add these sales up by region, with a total: North 10, North 5.50, South 7",
+  "From expenses.csv, which has a month column, show the spending per category with one column per month and totals.",
+]
+limit = "It does not group dates into months, so the file needs a month column, and an amount such as 1,200 with a comma or €50 stops a sum with an error."
+related = ["csv_query", "csv_stats", "xlsx_read", "budget_breakdown"]
+
+[xlsx_read]
+title = "Excel to CSV and JSON converter (.xlsx)"
+description = "Read the sheets of an Excel workbook without Excel: get each one as CSV, as rows and as JSON records, with its dates written as 2027-03-16."
+intro = "Inside an Excel file a date is only a number, such as 45000, and the text sits in a separate table. This puts it back together: it opens every sheet or the one you name, turns the dates into real ones, and lists hidden sheets and merged cells. It runs on your machine, and neither Excel nor a Python package is needed."
+uses = [
+  "Someone sends an .xlsx and your program only takes CSV or JSON.",
+  "You want to know what a workbook holds, hidden sheets included, on a computer without Excel.",
+  "Dates came out as five-digit numbers in another conversion.",
+]
+ask = [
+  "Turn the Budget sheet of budget.xlsx into a CSV file.",
+  "Which sheets does accounts-2026.xlsx have, is any of them hidden, and what are the first ten rows of each?",
+]
+limit = "Formulas are not calculated: you get the result Excel last saved, and an empty cell if the program that made the file saved none."
+related = ["csv_json_convert", "table_pivot", "csv_query", "csv_stats"]

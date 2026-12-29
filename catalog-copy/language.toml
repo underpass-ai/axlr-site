@@ -1,0 +1,159 @@
+[es_verb_conjugate]
+title = "Spanish verb conjugator"
+description = "Every tense of a Spanish verb, simple and compound, plus the imperative, gerund and participle. Add the vos forms if you need them."
+intro = "One infinitive gives you the full table: indicative, subjunctive, commands, gerund and participle. The hard part is the exceptions, such as the spelling change in busqué, the stem change in duermo and the odd past in cupe. It knows 171 irregular verbs by heart and applies the spelling rules to every other verb."
+uses = [
+  "You are writing in Spanish and cannot remember whether it is quepo or cabo.",
+  "A class handout needs the full table of ten verbs, all in the same format.",
+  "Your text is for Argentina and tenés has to replace tienes.",
+]
+ask = [
+  "Conjugate caber in the present and the past, with the vos forms.",
+  "Make a study sheet with the present subjunctive of the verbs in verbs.txt.",
+]
+limit = "An irregular verb outside its list, such as predecir or errar, comes out as if it were regular, with a note that says the verb is not in the list."
+related = ["gender_agreement_es", "syllables_rhyme", "flashcards_export"]
+
+[gender_agreement_es]
+title = "Spanish gender and number agreement checker"
+description = "Find articles and adjectives that do not match their noun in Spanish, such as la problema or el agua frío, and get the corrected word."
+intro = "Paste Spanish phrases or short sentences and it lists each noun with its gender, the words that clash with it and what they should be. It covers the cases learners trip on: el problema, la mano, and el agua fría, where a feminine noun goes with el."
+uses = [
+  "Your Spanish homework is due and you doubt every article you wrote.",
+  "Product labels were translated in pieces and the adjectives no longer match the nouns.",
+  "A student asks why it is el agua but esta agua.",
+]
+ask = [
+  "Check the agreement in this sentence: La informe final está terminada.",
+  "Go through the short descriptions in productos.csv and list the ones with a gender or number mistake.",
+]
+limit = "It works from word lists and endings, not real grammar, so a verb it does not know can be flagged as a wrong adjective."
+related = ["es_verb_conjugate", "style_lint", "language_detect"]
+
+[hangul_romanize]
+title = "Korean Hangul to Latin letters"
+description = "Romanize Korean with the official Revised Romanization, the system on South Korean road signs. Sound changes between syllables are applied."
+intro = "Korean is not pronounced letter by letter: 종로 is written jong-ro and said Jongno. This converter takes Hangul and applies those changes between syllables, so the result follows the sound and not the letters. A second mode spells the letters one by one instead, in a form that can be turned back into Hangul."
+uses = [
+  "An address in Seoul has to go on a form that only takes Latin letters.",
+  "You are captioning a travel video and want place names spelled as on the signs.",
+  "A library record needs a Korean title in a reversible, letter by letter spelling.",
+]
+ask = [
+  "Write 서울특별시 종로구 in Latin letters, with capitals.",
+  "Add a romanized column to the station names in stations.csv.",
+]
+limit = "It adds no hyphen before units such as -gu or -do, so 종로구 comes out as Jongnogu and not Jongno-gu, and some names follow exceptions it does not know."
+related = ["kana_romanize", "pinyin_convert", "transliterate"]
+
+[kana_romanize]
+title = "Hiragana and katakana to romaji"
+description = "Turn Japanese kana into romaji, in Hepburn or Kunrei-shiki. Choose Tōkyō with macrons or toukyou as spelled, and shinbun or shimbun."
+intro = "It reads hiragana and katakana and writes them in Latin letters, with the details that differ from one style guide to the next: long vowels, the doubled consonant in matcha, the apostrophe in Ken'ichi. You pick the system and the options, and the whole text follows them."
+uses = [
+  "A menu lists dishes in katakana and your readers need to pronounce them.",
+  "Names on a guest list arrive in kana and the badges are in Latin letters.",
+  "A journal asks for modified Hepburn and your notes mix three spellings.",
+]
+ask = [
+  "Write さとう けんいち in Hepburn romaji, with capitals.",
+  "Add romaji under each line of the kana vocabulary in lesson4.txt.",
+]
+limit = "It does not read kanji, which stay as they are and are listed, and it writes the particles は and へ as ha and he, so こんにちは gives konnichiha."
+related = ["hangul_romanize", "pinyin_convert", "transliterate", "flashcards_export"]
+
+[language_detect]
+title = "Language detector for text"
+description = "Find out which of 20 languages a text is in, from English and Spanish to Finnish and Greek, with the runners-up and how close they were."
+intro = "Give it a sentence or two and it names the language, lists the next candidates with their scores and says whether the guess is reliable. If two languages are too close it answers unknown, and for a text of only a few words it gives a guess marked as not reliable."
+uses = [
+  "A support inbox gets mail in several languages and each has its own team.",
+  "You found an old letter in the attic and cannot tell Polish from Czech.",
+  "Reviews in a spreadsheet need a language column before anyone translates them.",
+]
+ask = [
+  "What language is this: Fakturę proszę zapłacić do końca miesiąca na podane konto bankowe.",
+  "Add a column with the language of each review in reviews.csv, and mark the doubtful ones.",
+]
+limit = "Close languages get mixed up, Norwegian and Danish above all, and a language outside its 20 can be named as the nearest one it knows."
+related = ["encoding_detect", "tokenize_text", "transliterate"]
+
+[number_to_words]
+title = "Number to words converter"
+description = "Write a number or a money amount in words in English, Spanish, French, German or Portuguese, ready for a cheque, invoice or contract."
+intro = "Type 3451.20 in euros and get tres mil cuatrocientos cincuenta y un euros con veinte céntimos. Each language has its own traps: un or una, quatre-vingts with or without the s, one hundred one or one hundred and one. It follows the rules of each, with variants for Belgium, Switzerland, Brazil and Britain."
+uses = [
+  "A cheque or a contract needs the amount in figures and in words.",
+  "You write invoices in Portuguese and Brazil and Portugal spell sixteen differently.",
+  "A speech has large numbers and the speaker wants them spelled out.",
+]
+ask = [
+  "Write 2350.75 US dollars in words for a cheque.",
+  "Add the total in words, in Spanish and in euros, to each row of invoices.csv.",
+]
+limit = "Money amounts are rounded to whole cents and cannot be negative, and numbers must use a point for decimals and no thousands separator."
+related = ["invoice_calc", "letter_formal", "rounding_report", "fx_convert"]
+
+[pinyin_convert]
+title = "Chinese characters to pinyin"
+description = "Convert Chinese characters to pinyin with tone marks, tone numbers or no tones, and see the other readings each character can have."
+intro = "Paste Chinese text and read it back as nǐ hǎo, ni3 hao3 or ni hao. It has a Mandarin reading for more than 44,000 characters, simplified and traditional, and next to each one it lists the alternatives, so you can spot where a character may be read another way."
+uses = [
+  "You are learning Mandarin and want the tones above a text you can half read.",
+  "A Chinese colleague's name has to go on a slide in pinyin.",
+  "Vocabulary cards need tone numbers because the old keyboard cannot type tone marks.",
+]
+ask = [
+  "Give me the pinyin with tone marks for 我爱学习中文.",
+  "Add a pinyin column to the words in hsk2.csv, with tone numbers.",
+]
+limit = "It goes character by character, not word by word, so 银行 (bank) comes out as yín xíng instead of yín háng, with háng among the alternatives."
+related = ["kana_romanize", "hangul_romanize", "flashcards_export"]
+
+[tokenize_text]
+title = "Split text into words and sentences"
+description = "Break a text into words, numbers, links and sentences, each with its position, plus counts and the most frequent words."
+intro = "Splitting on spaces and full stops fails at the first Dr. Smith, $3.50 or web address. This tokenizer does not end a sentence there, keeps numbers and links in one piece, knows common abbreviations in English, Spanish, French and German, and gives the exact start and end of every piece, so you can point back to the original text."
+uses = [
+  "You need one sentence per line to translate or label a long document.",
+  "An annotation tool asks for character offsets and you only have plain text.",
+  "Your sentence count is wrong because every Mr. and Prof. ends a sentence.",
+]
+ask = [
+  "Split this into sentences: Dr. Smith paid $3.50. He left... then came back!",
+  "Put each sentence of interview.txt on its own line; the text is in Spanish.",
+]
+limit = "Chinese and Japanese are split into single characters, not words, and a name like the U.S. Army is cut after U.S. as if the sentence ended there."
+related = ["text_report", "language_detect", "readability", "quiz_cloze"]
+
+[transliterate]
+title = "Cyrillic, Greek and Arabic to Latin letters"
+description = "Rewrite Russian, Ukrainian, Greek or Arabic text in the Latin alphabet, following published standards such as ISO 9, BGN/PCGN and ELOT 743."
+intro = "The same Russian name can be Ŝukino in a library catalogue and Shchukino on a map: it depends on the standard. Choose the Cyrillic system you need (Ukrainian works only with ISO 9), and Greek and Arabic each follow theirs. Mixed text works, and any letter it cannot convert is left in place and listed."
+uses = [
+  "A bibliography cites Russian authors and the journal asks for ISO 9.",
+  "You are drawing a map and need Greek street names in Latin letters.",
+  "Contacts typed in Cyrillic do not sort with the rest of your address book.",
+]
+ask = [
+  "Write Юрий Гагарин in Latin letters the way English maps do.",
+  "Convert the Greek street names in addresses.csv to Latin letters and keep the numbers.",
+]
+limit = "Arabic is normally written without short vowels and the tool does not guess them, so محمد comes out as mḥmd and not Muḥammad."
+related = ["hangul_romanize", "kana_romanize", "pinyin_convert", "unicode_tools"]
+
+[unicode_tools]
+title = "Unicode character inspector"
+description = "See what a text is really made of: code points, names and bytes. Strip accents, normalize it, or spot Cyrillic letters posing as Latin."
+intro = "Two strings look the same and the computer says they differ. This inspector lists every character with its code point, invisible ones included, and its name if it has one, shows its bytes and converts between the normal forms. It also flags lookalikes, such as a Cyrillic а hidden in a Latin word, which the eye cannot catch."
+uses = [
+  "A search for José finds nothing because one é is two characters.",
+  "A link in an email looks right, but you suspect a swapped letter.",
+  "An invisible character breaks an import and you need to know which one.",
+]
+ask = [
+  "Is there anything odd in the letters of pаypal.com?",
+  "Compare the names in a.csv and b.csv and tell me which ones differ only in how the accents are stored.",
+]
+limit = "The lookalike check covers Cyrillic and Greek letters that resemble Latin ones, not swaps such as the digit 1 for the letter l."
+related = ["encoding_detect", "transliterate", "slug_title_case", "regex_test"]

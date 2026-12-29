@@ -1,0 +1,207 @@
+[business_days]
+title = "Business days calculator"
+description = "Count the working days between two dates, or find the date a number of working days away, skipping weekends and the holidays you list."
+intro = "\"Ten working days\" from just before Christmas is easy to get wrong with a finger on a calendar. Give this a start date, a number of days and your list of holidays, and it returns the exact date and its weekday. It also counts the working days in a range, lists them one by one, goes backwards, and accepts other weekends, such as Friday and Saturday."
+uses = [
+  "A supplier promises delivery in 15 working days and you want the date.",
+  "You need the working days in a month to plan shifts or bill by the day.",
+  "A report is due on the 30th and you must start ten working days earlier.",
+]
+ask = [
+  "What date is 15 working days after 22 March 2027, if 26 and 29 March are holidays?",
+  "How many working days are there between 3 August and 11 September 2026? The 31st of August is a holiday here.",
+]
+limit = "It knows no public holidays by itself: it skips only the dates you give it, so a missing holiday moves the result."
+related = ["holiday_table", "deadline_calc", "date_parse"]
+
+[date_parse]
+title = "Date parser to ISO 8601"
+description = "Turn dates such as \"next Friday at 3pm\", \"hace 3 días\" or 18/10/2026 into ISO 8601, in English or Spanish, and see which rule was applied."
+intro = "People write dates in many ways and computers want one. This reads a date, with or without a time, written in English or Spanish and returns it in ISO 8601 with its weekday. Phrases such as \"in 3 weeks\" are counted from a reference date you give. When 05/10/2026 could be May or October, it asks for the order instead of picking one."
+uses = [
+  "Notes or e-mails say \"next Monday\" and you need the real date in a calendar.",
+  "A spreadsheet mixes 18/10/2026, October 18, 2026 and 2026-10-18 in one column.",
+  "You want to know when 90 days from the signing date falls.",
+]
+ask = [
+  "The contract was signed on 1 March 2027. What date is \"in 90 days\"?",
+  "Rewrite the date column of bookings.csv as YYYY-MM-DD. The dates are day first.",
+]
+limit = "It reads a fixed set of English and Spanish forms and refuses the rest, such as \"the first Monday of next month\" or a two-digit year."
+related = ["business_days", "tz_convert", "calendar_convert", "ics_generate"]
+
+[doc_template_fill]
+title = "Fill in a Word template (.docx)"
+description = "Replace {{name}}, {{date}} and other placeholders in a Word document or plain text, keep the formatting, and see which ones had no value."
+intro = "Write a Word document once, with {{tenant}} or {{rent}} where the details go, and get back a filled copy. Headers, footers and footnotes are filled too, and each value takes the formatting of its placeholder. Word often cuts a placeholder into hidden pieces, so a plain search and replace misses it; this one joins them first. Any field left without a value is reported."
+uses = [
+  "You send the same contract or certificate with a different name and amount each time.",
+  "Find and replace in a script skips some placeholders of your .docx file.",
+  "Before sending a filled document, you want to be sure no {{field}} was left behind.",
+]
+ask = [
+  "Fill lease_template.docx: the tenant is Ana Ruiz and the rent is 850 euros a month. Tell me what is still blank.",
+  "Take offer.docx, put in the candidate's details from this message and save it as a new file.",
+]
+limit = "Values go in as plain text: it cannot insert images, tables or formatted text, and it does not read the old .doc format."
+related = ["mail_merge", "letter_formal", "invoice_calc"]
+
+[es_tax_id_validate]
+title = "Spanish NIF, DNI, NIE and CIF validator"
+description = "Check the letter or digit of a Spanish DNI, NIE, NIF or company CIF. A wrong one comes back with the right character and the type of holder."
+intro = "The last character of a Spanish tax number is computed from the others, so one mistyped digit nearly always shows. This works it out for citizens, foreign residents and companies, and tells you which of them the number belongs to: a limited company, an association, a public body. Spaces, dots, dashes and an ES prefix do not matter, and a whole list can go in at once."
+uses = [
+  "A customer gives you a DNI by phone and the invoice program rejects it.",
+  "You are cleaning a supplier list and want the mistyped NIFs before filing.",
+  "A number starts with B or G and you want to know what kind of entity it is.",
+]
+ask = [
+  "Is the DNI 12345678A correct? If not, which letter should it have?",
+  "Check the NIF column of suppliers.csv and list the ones that are wrong.",
+]
+limit = "A correct letter shows only that the number is well formed: the Spanish tax agency alone can say whether it was issued and to whom."
+related = ["eu_vat_validate", "iban_validate", "invoice_calc"]
+
+[eu_vat_validate]
+title = "EU VAT number checker (offline)"
+description = "Check the format and check digits of a VAT number from any EU country or Northern Ireland, one by one or in a list, without sending it anywhere."
+intro = "Every EU country builds its VAT numbers differently: France puts a key in front, the Netherlands a B near the end, Spain a letter at one end or at both. This applies the rule of the country in the prefix and says whether the number can be right. Nothing leaves your computer, so a long customer list can be cleaned before any online check."
+uses = [
+  "A foreign client sends a VAT number and you suspect a digit is missing.",
+  "You have hundreds of EU customers and want the badly typed numbers first.",
+  "An online form refuses your number and you want to know if the number is the problem.",
+]
+ask = [
+  "Is IT00743110158 a well-formed Italian VAT number?",
+  "Go through customers.xlsx and mark every EU VAT number with a wrong format.",
+]
+limit = "It cannot tell whether a number is registered or still active: that answer comes from VIES, the European Commission's online service."
+related = ["es_tax_id_validate", "iban_validate", "invoice_calc", "iso_country_lookup"]
+
+[expense_split]
+title = "Split group expenses and settle up"
+description = "Find out who owes whom after a trip or in a shared flat. Split equally, by nights or by exact amounts, and settle with as few payments as possible."
+intro = "One person paid for the cabin, another for the food, and somebody stayed only one night. List what each person paid and who took part, and you get everyone's balance and a short list of payments that clears it all. Cents always add up: 100 among three is 33.34, 33.33 and 33.33. Money already handed over counts too."
+uses = [
+  "The holiday is over and five people have a pile of receipts to square.",
+  "Flatmates share bills, but one of them has the bigger room and pays more.",
+  "Everybody owes somebody and you want three transfers instead of eight.",
+]
+ask = [
+  "Ana paid 90 for dinner and Ben paid 30 for the taxi, for Ana, Ben and Carla. Who pays whom?",
+  "Settle the trip in expenses.csv. Dan stayed one night and the rest stayed three, so weigh the cabin by nights.",
+]
+limit = "All amounts must be in one currency, and with more than 15 people still owing or owed the list of payments may not be the shortest."
+related = ["fx_convert", "invoice_calc", "csv_query"]
+
+[holiday_table]
+title = "Public holidays by country, 2024 to 2032"
+description = "List the public holidays of Spain, Portugal, France, Germany, Italy, England and Wales, or the US, with their local names and any substitute days off."
+intro = "Pick a country and a year from 2024 to 2032 and get each holiday with its date, weekday, local name, English name and legal source. For the US and for England and Wales it also gives the substitute day: when Boxing Day falls on a Saturday, the day off is Monday. The dates come from a table inside the tool, so it works without a connection."
+uses = [
+  "You are planning next year's calendar for a team in Madrid, Paris and Boston.",
+  "A working-day count needs the holidays of the country as a list of dates.",
+  "Christmas falls on a Saturday and you want to know which day the English office closes.",
+]
+ask = [
+  "Which days are public holidays in Spain in 2027, and which of them fall on a weekend?",
+  "List the bank holidays in England for 2026, with the day off when one falls on a weekend.",
+]
+limit = "Regional and town holidays are mostly missing, so for a Spanish community, a German state or a US state the list is incomplete."
+related = ["business_days", "deadline_calc", "ics_generate", "meeting_planner"]
+
+[iban_validate]
+title = "IBAN validator and check digit calculator"
+description = "Check an IBAN's country, length and check digits, see its bank and account parts, or build the IBAN from a national account number."
+intro = "Two digits of an IBAN exist only to catch typing errors, and checking them by hand means dividing a number of up to 34 characters by 97. Paste an IBAN and you learn whether it holds together and, if not, what fails: the country, the length or the digits. For 13 European countries it also separates the bank from the account number. Lists are welcome."
+uses = [
+  "A payment form rejects an IBAN and does not tell you which part is wrong.",
+  "You are about to load a payroll file and want the mistyped accounts first.",
+  "You have an old account number with its bank and branch codes, and need the IBAN.",
+]
+ask = [
+  "Is this IBAN right: ES91 2100 0418 4502 0005 1332?",
+  "Check all the IBANs in payroll.csv and tell me what is wrong with each bad one.",
+]
+limit = "A valid IBAN is only well formed: it does not prove that the account exists, is open or belongs to the person you mean to pay."
+related = ["es_tax_id_validate", "eu_vat_validate", "invoice_calc"]
+
+[ics_generate]
+title = "ICS calendar file generator"
+description = "Create an .ics event for Google Calendar, Outlook or Apple Calendar, with repeats, reminders, guests and the right time zone all year round."
+intro = "Describe an event and receive the text of an .ics file, the format that calendar apps import. It covers the parts that break when written by hand: \"the first Thursday of every month\", dates to skip, reminders, guests, and a 7 pm meeting that stays at 7 pm when the clocks change. The same description always gives the same file."
+uses = [
+  "You want to attach a calendar invitation to an e-mail or a web page.",
+  "A class meets every other Tuesday until June, except in the holidays.",
+  "Your own .ics file imports with the wrong hour and you need a correct one.",
+]
+ask = [
+  "Make a calendar file for the book club: first Thursday of each month, 7 pm London time, from 7 January 2027 for a year, with a reminder one hour before.",
+  "Create an .ics for the dentist on 12 May 2027 at 9:30, Madrid time, 45 minutes.",
+]
+limit = "Each file holds one event, which may repeat; a programme with several different events needs one file for each."
+related = ["meeting_planner", "date_parse", "holiday_table", "tz_convert"]
+
+[invoice_calc]
+title = "Invoice calculator with VAT and withholding"
+description = "Add up an invoice to the cent: line discounts, VAT at several rates, Spanish IRPF withholding or equivalence surcharge, and the total to pay."
+intro = "An invoice with two VAT rates, a discount and a withholding has many places to lose a cent. Give the lines with their quantity, price and VAT rate, and it returns the base and the VAT for each rate, what is withheld and the final total. It works in exact decimals and rounds half up, per line and per rate."
+uses = [
+  "A freelancer in Spain bills with 21% VAT and 15% IRPF and wants the total.",
+  "Your sums and the client's program differ by one cent and you want to see where.",
+  "One order mixes books at 4% with services at 21%, plus a discount on everything.",
+]
+ask = [
+  "Work out an invoice for 12 hours at 45 euros, with 21% VAT and 15% IRPF withheld.",
+  "Check the totals of the invoice in order_118.csv, with a 5% discount on the whole order.",
+]
+limit = "It applies the VAT, surcharge and withholding rates you give it and does not know which ones correspond to your sale."
+related = ["es_tax_id_validate", "eu_vat_validate", "doc_template_fill", "expense_split"]
+
+[letter_formal]
+title = "Formal letter template in six languages"
+description = "Get the layout, date, greeting and closing of a formal letter in English, Spanish, French, German, Portuguese or Italian, ready for your text."
+intro = "\"Dear Sir or Madam\" ends with \"Yours faithfully\", but \"Dear Ms Smith\" with \"Yours sincerely\". French repeats the greeting inside the closing, and German puts no comma after it. This knows those conventions. Tell it the language, the date and who the letter is for, and it returns the whole frame, including the Spanish EXPONE and SOLICITA format for public offices."
+uses = [
+  "You must write to a German landlord and do not know how to begin or end.",
+  "A Spanish town hall asks for an instancia and you have never seen one.",
+  "You know the person's name but not their gender, and the greeting must still work.",
+]
+ask = [
+  "Set up a formal letter in German to Dr. Anna Müller, a woman, dated Berlin, 1 February 2027, with the subject Kündigung des Mietvertrags.",
+  "Write a formal letter in British English to the council about a missed bin collection, dated 3 May 2027. I do not have a name.",
+]
+limit = "It gives the frame and the body has to come from you or your agent; the Portuguese is that of Portugal, not Brazil."
+related = ["doc_template_fill", "mail_merge", "transparency_request_draft"]
+
+[mail_merge]
+title = "Mail merge from a CSV file"
+description = "Write one text with {{name}} and other fields, give a CSV list, and get a finished letter or message per row, with the empty cells reported."
+intro = "One template, one spreadsheet saved as CSV, and a separate text for every person in it. If someone has no city, the text can fall back on words you chose, as in {{city|our office}}. Rows with a gap are listed, so you can fix them before anyone receives a letter with a hole in it. Each text can also have its own file name, and repeated names are flagged."
+uses = [
+  "Forty members need the same reminder, each with their own amount and date.",
+  "You want to see who lacks an address before anything goes out.",
+  "You are making one text file per student from a class list.",
+]
+ask = [
+  "Using members.csv, write each person: Dear {{name}}, you owe {{amount}} euros by {{due}}. Tell me which rows lack a value.",
+  "Write a note to Ana, who is in Madrid, and to Li, who has no city: see you in Madrid for Ana, and see you in our office for Li.",
+]
+limit = "It produces plain text and sends nothing: the e-mails are yours to send, and Word documents need a different tool."
+related = ["doc_template_fill", "letter_formal", "csv_query", "slug_title_case"]
+
+[meeting_planner]
+title = "Meeting planner across time zones"
+description = "Find when people in different cities are all at work, and the best slots for a meeting, shown in each person's local time on that very date."
+intro = "For a few weeks each March, New York has changed its clocks and Madrid has not, and the usual call moves an hour. Give everyone's time zone and working hours, plus a day or a range of days, and this returns the hours they share. It then ranks the slots, putting first those furthest from the start or end of anyone's day."
+uses = [
+  "A call between Madrid, New York and Bogota has to fit in everybody's working day.",
+  "Your weekly meeting is at 6 pm for one office and you want something fairer.",
+  "You are not sure whether London and Tokyo share any working hour at all.",
+]
+ask = [
+  "Find 45 minutes on 16 March 2027 for people in Madrid, New York and Bogota, all working from 9 to 18.",
+  "When can London, Bangalore and Chicago talk next week? Bangalore works from 13 to 22, the others from 9 to 17.",
+]
+limit = "It sees working hours only, not holidays, lunch breaks or anyone's calendar, so a suggested slot may already be taken."
+related = ["tz_convert", "ics_generate", "holiday_table"]

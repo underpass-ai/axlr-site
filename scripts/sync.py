@@ -5,6 +5,7 @@ Writes, all ignored by git and rebuilt on every deploy:
 
   content/docs/*.md        the AXLR repository's docs with Zola front matter
   content/catalog/<n>.md   one page per tool of the registry's signed index
+                           (the words on top of it are catalog-copy/<category>.toml)
   data/site.json           release, commit and index facts for the templates
   data/docs_nav.json       the docs sidebar, in the order of docs/index.md
   static/docs-assets/      images the synced docs embed
@@ -611,6 +612,14 @@ def write_pages_markdown(version: str) -> None:
         (ROOT / "static" / page.name).write_text(text.replace("AXLR_VERSION", version), encoding="utf-8")
 
 
+def catalog_copy() -> dict[str, dict]:
+    """The hand-written words of the tool pages, by tool (catalog-copy/README.md)."""
+    copy: dict[str, dict] = {}
+    for f in sorted((ROOT / "catalog-copy").glob("*.toml")):
+        copy |= tomllib.loads(f.read_text(encoding="utf-8"))
+    return copy
+
+
 def tool_markdown(name: str, x: dict, schema: dict, readme: str) -> str:
     """One tool for an agent: what the tool's page says, without the source of
     its files or the signatures, which the console checks by itself."""
@@ -619,7 +628,9 @@ def tool_markdown(name: str, x: dict, schema: dict, readme: str) -> str:
              f"runs `{' '.join([x['program'], *x['args']])}`{needs}",
              f"packages: {', '.join(x['packages'])}" if x["packages"] else "no packages",
              "**reaches the network**" if x["network"] else "no network", x["license"]]
-    parts = [f"# {name}", f"> {x['description']}", " · ".join(facts)]
+    parts = [f"# {name}" + (f": {x['heading']}" if x.get("heading") else ""), f"> {x['description']}", " · ".join(facts)]
+    if x.get("limit"):
+        parts.append(f"**Good to know.** {x['limit']}")
     if x["revoked"]:
         parts.append("**Revoked.** The registry withdrew this version and no longer offers it for install.")
     parts += [f"**Warning.** {w}" for w in x["warnings"]]
@@ -660,7 +671,7 @@ def write_catalog_markdown(catalog: dict, out: Path) -> None:
     ]
     for c in catalog["categories"]:
         lines += ["", f"## {c['name']}", ""]
-        lines += [f"- `{t['name']}`{' (network)' if t['network'] else ''}: {shorten(t['summary'], 110)}"
+        lines += [f"- `{t['name']}`{' (network)' if t['network'] else ''}: {t['short'] or shorten(t['summary'], 110)}"
                   for t in c["tools"] if not t["revoked"]]
     lines += ["", f"No tool fits? AXLR's model can forge one: {SITE}/axlr.md", ""]
     out.write_text("\n".join(lines), encoding="utf-8")
@@ -728,6 +739,8 @@ def write_catalog(index_url: str, src: Path, out: Path) -> dict:
     shutil.rmtree(markdown, ignore_errors=True)
     markdown.mkdir(parents=True)
     readmes = {p.parent.name: p for p in (src / "catalog" / "tools").glob("*/*/README.md")}
+    copy = catalog_copy()
+    listed = {t["name"] for t in index.get("tools", [])}
     tools = []
     for t in index.get("tools", []):
         name, version = t["name"], t["version"]
@@ -789,11 +802,19 @@ def write_catalog(index_url: str, src: Path, out: Path) -> dict:
         more = " A tested, signed tool for AI agents, installed with AXLR."
         extra["seo_title"] = f"{name}: {area.lower()} tool for AI agents · AXLR"
         extra["seo_description"] = summary + more if len(summary + more) <= 158 else shorten(summary)
+        words = copy.get(name)
+        if words:
+            extra["heading"] = words["title"]
+            extra["seo_title"] = f"{words['title']} · AXLR tool"
+            extra["seo_description"] = words["description"]
+            extra |= {k: words[k] for k in ("intro", "uses", "ask", "limit")}
+            extra["related"] = [{"name": r, "title": copy.get(r, {}).get("title", r)} for r in words["related"] if r in listed]
         fm = front_matter({"title": name, "description": t.get("summary", ""), "template": "tool.html"}, extra)
         (out / f"{name}.md").write_text(fm + tera_safe(about), encoding="utf-8")
         (markdown / f"{name}.md").write_text(
             tool_markdown(name, extra, manifest.get("input_schema") or {}, about), encoding="utf-8")
         tools.append({"name": name, "version": version, "summary": t.get("summary", ""),
+                      "title": extra.get("heading", ""), "short": words["description"] if words else "",
                       "category": extra["category"], "tags": extra["tags"], "program": extra["program"],
                       "network": extra["network"], "warnings": extra["warnings"], "revoked": extra["revoked"],
                       "publisher": extra["publisher"], "reviewed_at": extra["reviewed_at"][:10]})

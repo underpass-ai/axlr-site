@@ -1,0 +1,111 @@
+[bmi_bsa]
+title = "BMI and body surface area calculator"
+description = "Compute body mass index with its WHO adult category, and body surface area by four published formulas, from weight and height."
+intro = "Two figures from the same two measurements. Body mass index is weight divided by height squared, shown with the category the World Health Organization gives that value in adults. Body surface area, in square metres, comes from the Mosteller, DuBois, Haycock and Gehan-George formulas side by side, because each one gives a slightly different number. Kilos and centimetres or pounds and inches both work."
+uses = [
+  "A form asks for a BMI and you only have pounds and inches.",
+  "A study reports body surface area and does not say how much the formula changes it.",
+  "You have a table of weights and heights and need the same calculation on every row.",
+]
+ask = [
+  "What are the BMI and body surface area for 72 kg and 168 cm?",
+  "Compare the four body surface area formulas for 154 lb and 68 inches.",
+]
+limit = "The categories are for adults and say nothing about muscle or fat; under 18, if you give the age, it leaves the category out."
+related = ["dose_weight_based", "nutrition_totals", "unit_convert"]
+
+[dose_weight_based]
+title = "Weight-based dose calculator"
+description = "Do the arithmetic of a prescribed dose per kg or per m²: amount per dose, rounding and volume in mL, never above the maximum you enter."
+intro = "The prescription supplies the numbers and this multiplies them: an amount per kilo or per square metre, split into the doses of a day if needed, held at the maximum you enter and turned into millilitres from the concentration on the label. It refuses to run without a maximum single dose, and it tells you when a maximum has lowered the result."
+uses = [
+  "You want a second calculation to compare with one done by hand on paper.",
+  "An order is written per kilo per day and has to be split into three doses.",
+  "A student is practising dose, concentration and volume problems and wants to see each step.",
+]
+ask = [
+  "Calculate 15 mg per kg for 20 kg, with a maximum of 500 mg, and the volume at 120 mg in 5 mL.",
+  "Work out the amount per dose: 40 mg/kg per day in 3 doses for 14.5 kg, no more than 500 mg each.",
+]
+limit = "It knows no medicines and cannot tell if a dose, a maximum or a unit is wrong: a qualified clinician or pharmacist has to check every result."
+related = ["bmi_bsa", "egfr_calc", "unit_lab_convert", "exact_calc"]
+
+[egfr_calc]
+title = "eGFR calculator (CKD-EPI 2021)"
+description = "Estimate kidney filtration rate in adults from creatinine, age and sex with the race-free 2021 equation, and see the matching G stage."
+intro = "The filtration rate of the kidneys is not read directly from a blood test: it is estimated from creatinine with a published equation. This applies the CKD-EPI 2021 one, with creatinine in mg/dL or µmol/L, and adds the combined equation if you also have cystatin C. The answer is a whole number with the unrounded value beside it and the KDIGO category from G1 to G5."
+uses = [
+  "A report gives an eGFR without naming the equation and you want the 2021 figure.",
+  "A dataset has creatinine, age and sex, and the study needs eGFR by the 2021 formula.",
+  "You are testing laboratory software and need reference values to compare against.",
+]
+ask = [
+  "What is the CKD-EPI 2021 eGFR for a 62-year-old man with a creatinine of 115 µmol/L?",
+  "Add eGFR to every adult in results.csv, which has age, sex and creatinine in mg/dL.",
+]
+limit = "One estimate is not a diagnosis, and the equation is not valid in children, pregnancy, acute kidney injury or extremes of muscle mass."
+related = ["unit_lab_convert", "bmi_bsa", "dose_weight_based"]
+
+[heart_rate_zones]
+title = "Heart rate zone calculator"
+description = "Work out training zones in beats per minute from your age or measured maximum, by percentage of maximum or the Karvonen method."
+intro = "Give your age, or a maximum heart rate you have measured, and get five zones as ranges of beats per minute. With a resting heart rate it adds the Karvonen zones, which count from rest instead of from zero and so come out higher. It shows the maximum by the Tanaka, Fox and Gellish formulas, and you can set your own percentages and zone names."
+uses = [
+  "Your watch and your training plan give different numbers for zone 2.",
+  "You did a maximum effort test and want the zones from that figure, not from your age.",
+  "A coach uses three zones with their own limits instead of the usual five.",
+]
+ask = [
+  "I am 45 and my resting heart rate is 58. What are my five zones in beats per minute?",
+  "My measured maximum is 187. Split it into three zones at 60, 75, 85 and 100 percent.",
+]
+limit = "A maximum estimated from age can be wrong by 10 beats or more for one person, and medicines such as beta-blockers change heart rate."
+related = ["sleep_cycles", "nutrition_totals", "habit_streaks"]
+
+[nutrition_totals]
+title = "Recipe nutrition calculator"
+description = "Add up calories and nutrients for a recipe or a day's meals from label values, per serving and as a percentage of EU reference intakes."
+intro = "You bring the label values per 100 g and the grams of each ingredient. It returns the totals, the amount in each serving and the share of the adult reference intakes in EU Regulation 1169/2011, the percentages printed on food packets. If one ingredient has no figure for iron or salt, it is named, so you can see that the total is incomplete."
+uses = [
+  "Your cookbook or food blog shows calories and protein per serving.",
+  "You changed the oil in a recipe and want to see what that does to the fat.",
+  "You log a day's meals by weight and want one total for energy, salt and fibre.",
+]
+ask = [
+  "A hummus for 4 has 300 g of chickpeas (364 kcal per 100 g) and 40 g of olive oil (884 kcal). How many kcal per serving?",
+  "Use the values per 100 g in foods.csv and the grams in recipe.csv, and show each serving as a percentage of reference intakes.",
+]
+limit = "It contains no food database and does not account for water or nutrients lost in cooking: the result is only as good as the values you give it."
+related = ["recipe_scale", "cooking_unit_convert", "unit_price_compare", "bmi_bsa"]
+
+[sleep_cycles]
+title = "Sleep cycle calculator for bedtime and waking"
+description = "List the bedtimes that fit a wake-up time, or the wake-up times that fit a bedtime, counted in whole sleep cycles of 90 minutes."
+intro = "Counting back from an alarm in steps of an hour and a half, across midnight and with time to doze off, is a small sum that is annoying to do at night. Here you give one time and get the options for three to six cycles, with the hours of sleep in each. Options inside the National Sleep Foundation's 7 to 9 hours for adults are marked."
+uses = [
+  "The alarm is set for 06:30 and you want to see the matching bedtimes.",
+  "You finish a late shift and wonder when four or five full cycles would end.",
+  "You want the same table with cycles of 100 minutes, or for a teenager's sleep range.",
+]
+ask = [
+  "I have to get up at 06:30. Which bedtimes fit whole sleep cycles?",
+  "If I go to bed at 23:40 and need 20 minutes to fall asleep, when does each cycle end?",
+]
+limit = "Ninety minutes is an average: real cycles differ between people and change through the night, so these times are arithmetic, not a prediction."
+related = ["heart_rate_zones", "habit_streaks", "tz_convert"]
+
+[unit_lab_convert]
+title = "Lab unit converter: mg/dL to mmol/L"
+description = "Convert glucose, cholesterol, triglycerides, creatinine, urea, uric acid and calcium results between mg/dL and mmol/L or µmol/L."
+intro = "A glucose of 100 mg/dL is 5.55 mmol/L, but the same factor does not work for cholesterol: each substance has its own, set by the weight of its molecule. This holds the factors for ten common blood tests, worked out from published atomic weights, and shows the one used with each result. Urea and blood urea nitrogen, which are easy to mix up, are kept apart."
+uses = [
+  "Your blood test is in mmol/L and the article you are reading uses mg/dL.",
+  "Results from laboratories in two countries have to go into one table.",
+  "A report says BUN, another says urea, and you need them on the same scale.",
+]
+ask = [
+  "My LDL cholesterol is 3.4 mmol/L. How much is that in mg/dL?",
+  "Convert the creatinine column of labs.csv from mg/dL to µmol/L with one decimal.",
+]
+limit = "It converts the unit and nothing else: it does not say whether a value is normal, and reference ranges differ between laboratories."
+related = ["egfr_calc", "unit_convert", "chem_formula"]

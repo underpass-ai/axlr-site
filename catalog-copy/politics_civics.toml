@@ -1,0 +1,191 @@
+[apportionment]
+title = "Seat apportionment calculator by population"
+description = "Share a fixed number of seats among states, provinces or districts by population, with Huntington-Hill, Webster, Jefferson, Adams or Hamilton."
+intro = "An assembly has 50 seats and four regions of very different size. Divide by population and you get 24.75 seats here and 0.69 there, and somebody has to decide who gets the fractions. Each of these five historical methods decides it differently. Pick one, set a minimum per district if there is one, and see the seats, the order they were handed out and any tie for the last one."
+uses = [
+  "You are teaching how the US House is shared out and want to follow it seat by seat.",
+  "A federation is redrawing its council and wants to compare methods on the same census.",
+  "You need to show how a two-seat minimum changes the share of the larger regions.",
+]
+ask = [
+  "Share 50 seats among North 1,250,000, South 830,000, East 410,000 and West 35,000, with at least 2 each, using Huntington-Hill.",
+  "Take the populations in census.csv and show me where Webster and Jefferson give different results for 120 seats.",
+]
+limit = "You can set a minimum number of seats per district but not a maximum, so a legal cap has to be handled apart."
+related = ["seat_allocation", "seat_allocation_droop", "gerrymander_metrics"]
+
+[budget_breakdown]
+title = "Public budget breakdown by programme"
+description = "Turn a public budget in CSV into totals, spending per person, the share of each programme and what rose or fell from one year to the next."
+intro = "Town halls publish budgets as long tables, and the questions people ask are short: how much per resident, what takes the biggest slice, what was cut. This takes the table, with the population if you have it, and answers those for each year. Programmes that appear or vanish between years are marked, and amounts written 1.234,56 are read correctly."
+uses = [
+  "You report on a council and need the five largest items and the biggest cuts.",
+  "A residents' group wants last year's budget and this year's side by side, per head.",
+  "You downloaded a Spanish open-data file with semicolons and decimal commas.",
+]
+ask = [
+  "Schools went from 4,200,000 in 2025 to 4,410,000 in 2026 and roads from 1,850,000 to 1,600,000. With 38,000 residents, show shares, changes and spending per person.",
+  "Break down budget.csv by year. The columns are called programa, importe and ejercicio.",
+]
+limit = "Write the population without separators, as 52000: a cell with 52.000 is read as 52 residents, even in a file with decimal commas."
+related = ["inflation_adjust", "csv_query", "table_pivot", "transparency_request_draft"]
+
+[gerrymander_metrics]
+title = "Gerrymandering metrics and efficiency gap"
+description = "Measure a district map: wasted votes, efficiency gap, mean-median difference, seats against votes, and how compact each district is."
+intro = "Two maps can turn the same votes into very different seats. From the votes of two parties in each district, this works out the figures used in that debate: how many votes each side wasted, the efficiency gap between them, and how far the median district sits from the average. Give the outlines as well and it scores each shape with Polsby-Popper and Reock."
+uses = [
+  "You are studying a redistricting plan and need the published measures, not an impression.",
+  "Two draft maps are on the table and you want the same figures for both.",
+  "A class is learning how packing and cracking show up in the numbers.",
+]
+ask = [
+  "Four districts, party A against party B: 5500-4500, 5200-4800, 5400-4600 and 2100-7900. What are the efficiency gap and the mean-median difference?",
+  "Score the districts in plan.json for compactness. The coordinates are already in metres.",
+]
+limit = "It works with two parties only, so votes for anyone else have to be dropped or reassigned first, and that choice changes the result."
+related = ["apportionment", "seat_allocation", "geojson_tools"]
+
+[legislative_calendar]
+title = "Legislative deadline calculator"
+description = "Work out a bill's deadlines in sitting days or calendar days from the chamber's calendar, its recesses and the counting rules you supply."
+intro = "Eight sitting days after publication is not eight days: the chamber may sit only from Tuesday to Thursday and stop for a week in October. Give the calendar, the date the bill was published and each rule as the standing orders put it, and you get every date with its weekday. One deadline can start from another, and a date that falls in recess can move to the next sitting."
+uses = [
+  "You follow a bill for an association and must not miss the amendment window.",
+  "A parliamentary office wants the whole chain of dates redone after a sitting is cancelled.",
+  "You need the latest day to table a motion five sitting days before the debate.",
+]
+ask = [
+  "A bill was published on 5 October 2026. The chamber sits Tuesday to Thursday until 18 December, with a recess from 12 to 16 October. When do 8 sitting days for amendments end?",
+  "Use the sittings in calendar.csv and the rules in rules.md to date every stage of this bill.",
+]
+limit = "No parliament's rules are built in: the dates are only as right as the calendar and the counting rules you give it."
+related = ["business_days", "deadline_calc", "holiday_table", "ics_generate"]
+
+[poll_margin_error]
+title = "Poll margin of error calculator"
+description = "Get a poll's margin of error, the sample size for the margin you want, and whether the lead of one candidate is larger than sampling error."
+intro = "Is 46 to 43 a lead? With 1,200 people asked, the margin on that gap is more than five points, about double the one printed under the chart, because both shares come from the same sample. This does that sum, and the two around it: the margin for a single figure and how many interviews you need to reach a given one. Small populations and weighted samples are allowed for."
+uses = [
+  "You are about to write that one candidate is ahead and want to check the lead first.",
+  "You are planning a survey and need to know how many people to ask.",
+  "A poll of 400 members of a 2,000-member union needs its margin worked out properly.",
+]
+ask = [
+  "A poll of 1,200 people has one candidate at 46% and another at 43%. Is that lead larger than the sampling error?",
+  "How many of our town's 38,000 residents do I have to survey for a margin of 2 points at 95%?",
+]
+limit = "It covers sampling error only: a badly chosen sample, people who refuse to answer or a loaded question can be off by far more."
+related = ["sampling_plan", "hypothesis_test", "stats_describe"]
+
+[seat_allocation]
+title = "D'Hondt and Sainte-Laguë seat calculator"
+description = "Turn party votes into seats with D'Hondt, Sainte-Laguë, its modified form or the Hare quota, with an electoral threshold if there is one."
+intro = "Votes in, seats out, one district at a time. It applies the threshold, then hands out the seats and lists them in the order they were won (with Hare, only the leftover ones), so you can see which party took the last one and with what quotient. Run the same votes through another method and the difference is the method. Quotients are kept as fractions, so a tie is a real tie and is reported."
+uses = [
+  "It is election night and you have the count for one constituency.",
+  "You want to know what a 3% or a 5% threshold would have done to the result.",
+  "A works council or a club elects its board from lists and must publish the arithmetic.",
+]
+ask = [
+  "Share 10 seats by D'Hondt with a 5% threshold: Blue 48,200, Green 31,500, Orange 14,900, Grey 4,100.",
+  "Read results.csv and compare D'Hondt with Sainte-Laguë in each constituency.",
+]
+limit = "The threshold is a share of the votes you enter, so where the law also counts blank ballots, a party near the line may come out wrong."
+related = ["seat_allocation_droop", "apportionment", "vote_stv", "poll_margin_error"]
+
+[seat_allocation_droop]
+title = "Largest remainder seat calculator"
+description = "Allocate seats to parties by largest remainder with the Droop, Hagenbach-Bischoff, Imperiali or Hare quota, showing each remainder."
+intro = "Under a quota system a party gets one seat for each full quota of votes, and the seats left over go to the largest remainders. Which quota you use matters: with the same votes, Hare can give a small party the seat that Droop gives to a bigger one. For each party you see the full quotas, the remainder and whether it earned a leftover seat, plus any tie at the cut."
+uses = [
+  "Your electoral law names a quota and you must show the working, party by party.",
+  "You are comparing how Hare and Droop treat a small list.",
+  "An Imperiali count hands out more seats than exist and you need to see what happens.",
+]
+ask = [
+  "Fill 8 seats with the Droop quota: Blue 48,200, Green 31,500, Orange 14,900, Grey 7,400. Then do it again with Hare.",
+  "Use the votes in lists.csv, a 3% threshold and the Hagenbach-Bischoff quota for 21 seats.",
+]
+limit = "When a quota gives out too many seats it takes them back from the smallest remainders, which is this tool's own rule and may not be your law's."
+related = ["seat_allocation", "apportionment", "vote_stv"]
+
+[transparency_request_draft]
+title = "Freedom of information request letter"
+description = "Draft a request for public records in Spain, the UK, the US federal government or the EU institutions, with its legal basis and reply date."
+intro = "Say which body holds the information, what you want and who you are. You get a letter that cites the right law and asks for partial release if something is withheld: in Spanish for Spain, in English for the rest. With it come where to send it, how long the body has to answer, the date that falls on, and what you can do if the body refuses."
+uses = [
+  "You want a council's spending on one item and have never written a formal request.",
+  "A journalist sends the same question to a Spanish ministry and a US agency.",
+  "Weeks have passed without a reply and you want to know when the time limit ended.",
+]
+ask = [
+  "Draft a UK request to Leeds City Council for the number and value of pothole claims paid in 2025. I am Jo Reed, jo.reed@example.org, and I will send it on 2 March 2026.",
+  "Write a request in Spanish to the Ministerio de Hacienda for its minor contracts of 2025, with my details from me.txt.",
+]
+limit = "The reply date does not skip public holidays, and Scotland and Spain's regions and town halls have their own laws or portals that the letter does not cover; it is not legal advice."
+related = ["letter_formal", "deadline_calc", "budget_breakdown", "legal_citation_format"]
+
+[vote_borda]
+title = "Borda count calculator"
+description = "Score ranked ballots with the Borda count or the Dowdall system and get each option's points, the full ranking and any tie for first place."
+intro = "Everyone ranks the options, each position is worth points, and the highest total wins. The trouble starts when someone ranks only their top two or puts two options level. Here you choose how those ballots score, by lowest position, by average or by the modified count, and the totals are exact fractions, so thirds from the Dowdall system are never rounded into a false winner."
+uses = [
+  "A jury has ranked six entries and you need one agreed order.",
+  "A group is choosing a holiday and nobody's first choice has a majority.",
+  "Several members left options blank and you must apply one stated rule to them.",
+]
+ask = [
+  "Do a Borda count: 5 people rank Lisbon, Rome, Oslo; 4 rank Rome, Oslo, Lisbon; 2 rank Oslo, Rome, Lisbon.",
+  "Score the rankings in jury.csv with the Dowdall system and tell me if the winner changes.",
+]
+limit = "If two options end on the same total it lists both as winners, because it has no rule of its own to break the tie."
+related = ["vote_condorcet", "vote_irv", "rubric_grade"]
+
+[vote_condorcet]
+title = "Condorcet and Schulze winner calculator"
+description = "Compare every pair of candidates on ranked ballots to find who beats all the others, or the Schulze winner when nobody does."
+intro = "Would this candidate win against each rival, one to one? From ranked ballots it builds the whole table of duels and names the one who wins them all, if there is one. Sometimes A beats B, B beats C and C beats A. For that case you also get the Schulze ranking, the Copeland scores and the Smith set, the smallest group that beats everybody outside it."
+uses = [
+  "Your association's rules call for a Condorcet vote and somebody has to count it.",
+  "The first-past-the-post winner seems to lose every direct comparison and you want proof.",
+  "You are studying voting paradoxes and need the duel table for an example.",
+]
+ask = [
+  "8 voters rank Red, Green, Blue; 7 rank Green, Blue, Red; 6 rank Blue, Green, Red. Is there a Condorcet winner?",
+  "Read ballots.csv and give me the pairwise table and the Schulze ranking.",
+]
+limit = "Its Schulze ranking uses winning votes, not margins, and in a close cycle the two versions can name different winners."
+related = ["vote_borda", "vote_irv", "vote_stv"]
+
+[vote_irv]
+title = "Instant-runoff voting calculator"
+description = "Count a ranked-choice election with one winner, round by round: who is eliminated, where the votes go and how many ballots run out."
+intro = "The last candidate drops out, those ballots pass to the next name on them, and so on until someone has more than half. By hand that means resorting piles of paper and losing track of ballots with no names left. Here each round is written down with its tally, its exhausted ballots and the reason for the elimination, ties included, so the count can be read out and checked."
+uses = [
+  "A club elects its chair by ranked choice and wants the rounds in the minutes.",
+  "You are recounting a published ranked-choice result from its ballot file.",
+  "Two candidates tie for last place and you need a rule fixed beforehand.",
+]
+ask = [
+  "Count this: 9 ballots Ana then Ben, 7 ballots Ben then Cleo, 5 ballots Cleo then Ben. Who wins, and in which round?",
+  "Run an instant runoff on ballots.csv. If a tie for elimination remains, the lots drawn put Cleo out first, then Ben, then Ana.",
+]
+limit = "Ballots with a skipped rank or two names in one place must be cleaned first, following the rules of your election."
+related = ["vote_stv", "vote_condorcet", "vote_borda"]
+
+[vote_stv]
+title = "Single transferable vote (STV) calculator"
+description = "Count an STV election for several seats: the Droop quota, surplus transfers, exclusions and who is elected in each round, in exact fractions."
+intro = "Filling several seats from ranked ballots is the hardest count to do on paper, because a candidate over the quota passes on the surplus as fractions of votes, and those fractions travel again. This keeps them exact from the first round to the last and shows every tally, every transfer value and the ballots that ran out, with a stated rule for ties."
+uses = [
+  "A students' union elects five delegates by STV and has only a box of ballots.",
+  "A losing candidate asks where the surplus votes went, and you have to show it.",
+  "You are preparing a lesson and want a small election worked through in full.",
+]
+ask = [
+  "Two seats: 11 ballots Ana, Ben; 6 Cleo, Dan; 4 Ben, Dan; 3 Dan, Cleo. Who is elected, and in which round?",
+  "Count committee.csv for 3 seats and write out the transfers of each round.",
+]
+limit = "It follows one variant, the weighted inclusive Gregory method, so an official count under Scottish, Irish or Maltese rules can differ."
+related = ["vote_irv", "seat_allocation_droop", "vote_condorcet"]

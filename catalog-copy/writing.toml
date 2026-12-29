@@ -1,0 +1,191 @@
+[anagram_wordplay]
+title = "Anagram finder and word games"
+description = "Find anagrams in a word list, check palindromes, pangrams and lipograms, or change one word into another a single letter at a time."
+intro = "Five letter games in one place. It finds the words or phrases that use exactly the same letters, tells you whether a line reads the same backwards, points to every letter you had promised to avoid, builds the shortest word ladder between two words and counts how often each letter appears."
+uses = [
+  "You are setting a puzzle for a party and need anagrams of the guests' names.",
+  "You wrote a paragraph without the letter e and want to be sure.",
+  "A classroom game asks for the steps from COLD to WARM.",
+]
+ask = [
+  "Is this a palindrome: Was it a car or a cat I saw?",
+  "Find the words in wordlist.txt that are anagrams of listen.",
+]
+limit = "Anagrams and ladders use only the words you give it or its small American English list, which has no word longer than nine letters."
+related = ["crossword_fill", "wordle_helper", "syllables_rhyme"]
+
+[crossword_fill]
+title = "Crossword grid filler"
+description = "Fill a crossword grid with words from your own list. You get the finished grid and the numbered across and down entries, or proof that none fits."
+intro = "Draw the grid with dots for empty cells and # for black squares, add any letters you want fixed, and hand over a word list. It searches for a fill where every crossing agrees. By hand, one bad corner can undo an hour of work; here a grid with no solution is reported as such."
+uses = [
+  "You are making a crossword for a birthday with words about one person.",
+  "A corner of your grid refuses to close and you suspect the word list.",
+  "A teacher wants this week's vocabulary crossed in a small grid.",
+]
+ask = [
+  "Fill this 3 by 3 grid, rows ..T, .#. and ..., with cat, cab, tow, bow and dog.",
+  "Fill the grid in grid.txt with words from birds.txt and list the across and down entries.",
+]
+limit = "It does not write clues or judge how good the words are, and a large grid with a long list can run out of time without an answer."
+related = ["anagram_wordplay", "wordle_helper", "sudoku_solve"]
+
+[latex_table]
+title = "CSV to LaTeX table converter"
+description = "Turn CSV into a LaTeX table with special characters escaped and number columns aligned. Booktabs rules, caption and label are optional."
+intro = "One stray & or % in a cell is enough to stop a LaTeX document from compiling. Hand over the CSV and get the tabular code with those characters escaped, plain numbers on the right and everything else on the left, together with the list of packages your preamble needs."
+uses = [
+  "Your results are in a spreadsheet and the paper is due in LaTeX.",
+  "A table breaks the build and the culprit is somewhere among 200 cells.",
+  "The journal wants booktabs rules and decimals aligned with siunitx.",
+]
+ask = [
+  "Make a booktabs table from this CSV: Item,Qty,Price / Apples,3,1.20 / Pears & plums,12,0.5",
+  "Convert results.csv to a LaTeX table with the caption Accuracy by model and the label tab:accuracy.",
+]
+limit = "It makes simple tables: no merged cells, no fixed column widths, and no tables that continue on the next page."
+related = ["csv_json_convert", "table_pivot", "bibtex_tools", "rounding_report"]
+
+[md_convert]
+title = "Markdown to HTML, plain text or slides"
+description = "Convert Markdown to clean HTML, to plain text, or to a slide outline split at its headings. HTML and plain text keep the tables."
+intro = "The same notes often have to end up in three places: a web page, an email and a talk. This converter takes the Markdown and writes the one you ask for. HTML typed inside the Markdown is shown as text and script links are emptied, so a stranger's document cannot slip code into your page."
+uses = [
+  "Release notes in Markdown have to go out in a plain text email.",
+  "You have a long document and want a first outline for the slides.",
+  "Your site shows comments written in Markdown by people you do not know.",
+]
+ask = [
+  "Turn this into plain text: # Release 2.1, then Fixed the **login** bug, see [the notes](https://example.com/notes).",
+  "Make a slide outline from proposal.md, with a new slide at each second level heading.",
+]
+limit = "Footnotes, task lists, strikethrough and links defined at the bottom of the file are not converted and stay as typed."
+related = ["format_convert", "slug_title_case", "text_report"]
+
+[meter_check]
+title = "Poetry meter checker, Spanish and English"
+description = "Count the metric syllables of a Spanish verse and see how it scans, or test whether an English line works as iambic pentameter."
+intro = "In Spanish verse, vowels merge between words and the last stress adds or removes a syllable, so counting on your fingers goes wrong. Give it a line and it shows the split, the stresses and whether it fits eight, eleven or fourteen syllables. For hendecasyllables it also names the type, such as heroico or sáfico."
+uses = [
+  "You are writing a sonnet in Spanish and one line sounds a syllable short.",
+  "A literature assignment asks you to scan Garcilaso and name the accents.",
+  "You want to know whether your English line keeps the beat of Shakespeare's sonnets.",
+]
+ask = [
+  "Is this line a hendecasyllable: Escrito está en mi alma vuestro gesto",
+  "Scan every line of soneto.txt as endecasílabos and show me the ones that do not fit.",
+]
+limit = "English stress is guessed from spelling, and in Spanish it never merges or splits vowels inside a word, a licence poets do take."
+related = ["syllables_rhyme", "readability", "es_verb_conjugate"]
+
+[name_generator]
+title = "Character, place and product name generator"
+description = "Invent names for characters, towns or products in a chosen style, such as Nordic, fantasy or tech, and set how long each word may be."
+intro = "Pick what you are naming and a style, and get up to 200 invented names built from syllables, with first names and surnames for people. Each list has a seed number: use it again and the same names come back, so a list you liked last week is not lost."
+uses = [
+  "Your novel needs a dozen villagers and they all sound like your cousins.",
+  "A game map has forty towns and none of them has a name yet.",
+  "You want short made-up words to start a product naming session.",
+]
+ask = [
+  "Give me 10 female Nordic character names with surnames, seed 7.",
+  "Name the unnamed towns in map.csv in a Nordic style, with no name longer than 9 letters.",
+]
+limit = "It does not know whether a name already exists, is a registered trademark or means something rude in another language."
+related = ["dice_roll_seeded", "story_structure_check", "slug_title_case"]
+
+[readability]
+title = "Readability score calculator"
+description = "Score how hard a text is to read, in English (Flesch, Flesch-Kincaid, Gunning fog, SMOG and more) or Spanish (Fernández-Huerta, INFLESZ)."
+intro = "Paste a text and get the classic scores with the counts behind them: words per sentence, syllables per word and long words. Most of the English formulas answer with a school grade. Spanish has its own two, with syllables counted by Spanish spelling rules and a band that goes from very easy to very hard."
+uses = [
+  "A letter to customers has to be readable by someone who left school early.",
+  "You rewrote a leaflet and want numbers for the before and after.",
+  "The brief says grade 8 and you have no idea where your draft is.",
+]
+ask = [
+  "What grade level is this: The committee approved the amended proposal. It takes effect in January.",
+  "Compare the readability of leaflet_v1.txt and leaflet_v2.txt, both in Spanish.",
+]
+limit = "The formulas only count letters, syllables, words and sentences: they do not know whether the text makes sense, and lists or tables give meaningless scores."
+related = ["style_lint", "text_report", "syllables_rhyme"]
+
+[slug_title_case]
+title = "Title case converter and URL slug maker"
+description = "Put a headline in Chicago, AP or APA title case, make a clean URL slug from it, switch to sentence case or turn straight quotes into curly ones."
+intro = "Is it from or From? Chicago says one thing, AP and APA another. Give it a headline and the style guide, and the small words come out as that guide wants. The same tool writes the slug for the address, without accents or symbols, and fixes quotes and dashes in English or Spanish."
+uses = [
+  "Your editor follows AP and your headlines were written by five people.",
+  "A blog post titled in Spanish needs a web address without accents.",
+  "Text pasted from an email is full of straight quotes and double hyphens.",
+]
+ask = [
+  "Put this in AP title case: what we learned about sleep from a year without coffee",
+  "Make a slug of at most 60 characters for each title in posts.csv.",
+]
+limit = "It goes by word lists, not grammar, so Turn Off the Lights comes out as Turn off the Lights and needs a manual fix."
+related = ["md_convert", "style_lint", "unicode_tools", "citation_format"]
+
+[story_structure_check]
+title = "Story structure and beat sheet checker"
+description = "Compare your outline with Save the Cat, the three-act structure or the hero's journey, and see which beats are missing, early or late."
+intro = "List your scenes with the beat each one plays and the page where it falls. The answer shows where the chosen structure expects every beat, scaled to the length of your script or novel, and which of yours are out of place. Books give the pages for a 110 or 120 page script; yours is rarely that long."
+uses = [
+  "Your second act drags and you want to see where the midpoint really falls.",
+  "You are plotting a 300 page novel with a beat sheet meant for films.",
+  "A writing group is comparing outlines and needs the same yardstick for all.",
+]
+ask = [
+  "My script has 95 pages: plot point one is on page 31, the midpoint on 48 and plot point two on 70. Does it fit three acts?",
+  "Check the scenes in outline.csv against Save the Cat and list the missing beats.",
+]
+limit = "It checks where the beats fall, not whether they work, and the ranges for the hero's journey are its own estimate, since Vogler gave no pages."
+related = ["name_generator", "timeline_builder", "text_report"]
+
+[style_lint]
+title = "Passive voice and filler word checker"
+description = "Mark possible passive voice, filler words, adverbs, close repetitions and very long sentences in an English or Spanish text."
+intro = "After the fifth reading you stop seeing your own habits. This checker goes through the draft and marks the exact spot of each one: was written, really, the same noun twice in a line, a sentence of forty words. It also tells you when all your sentences have about the same length."
+uses = [
+  "A report has to lose a page and you are looking for what to cut.",
+  "Your teacher keeps writing passive in the margin and you do not see where.",
+  "You are editing a Spanish article full of adverbs in -mente.",
+]
+ask = [
+  "What would you tighten here: The invoice was sent on Monday and the invoice is actually still being reviewed by our team.",
+  "List the sentences over 25 words in chapter3.txt.",
+]
+limit = "It matches patterns and does not understand grammar, so it flags correct phrases such as is tired and misses others such as got robbed."
+related = ["readability", "text_report", "gender_agreement_es"]
+
+[syllables_rhyme]
+title = "Syllable counter and rhyme checker"
+description = "Split Spanish words into syllables, find the stressed one, tell whether two words rhyme and get the rhyme scheme of a stanza. Rough English mode."
+intro = "How many syllables does murciélago have, and which one is stressed? Do canción and corazón rhyme fully or only in the vowels? For Spanish it answers from the spelling rules of the Real Academia Española. Give it a whole stanza and it returns the scheme, such as ABBA or -a-a."
+uses = [
+  "A child has to split twenty words into syllables and you want to check them.",
+  "You are writing lyrics in Spanish and need to know if a rhyme is full.",
+  "A poetry exercise asks for the rhyme scheme of a romance or a sonnet.",
+]
+ask = [
+  "Split murciélago, transporte and desahucio into syllables and mark the stress.",
+  "What is the rhyme scheme of the poem in poema.txt?",
+]
+limit = "In English it goes by spelling, not sound, so love and move count as a rhyme."
+related = ["meter_check", "es_verb_conjugate", "anagram_wordplay"]
+
+[text_report]
+title = "Word counter with reading time"
+description = "Count the words, sentences and paragraphs of a text, with its reading and speaking time, most used words and longest sentences."
+intro = "Beyond the word count, this report says how long a text takes to read in silence or aloud, which words and short phrases come back most, which sentences run longest and how varied the vocabulary is. You can set your own reading speed and leave out common English or Spanish words."
+uses = [
+  "Your talk has a ten minute slot and the script is already written.",
+  "An essay has a limit of 1,500 words and you are close to it.",
+  "You suspect you use the same three words on every page.",
+]
+ask = [
+  "How long does speech.txt take to say aloud at 130 words per minute?",
+  "Count the words here and the time to read them: The cat sat on the mat. The dog didn't sit!",
+]
+limit = "Every full stop followed by a space ends a sentence, so abbreviations such as Dr. raise the sentence count."
+related = ["readability", "style_lint", "tokenize_text"]

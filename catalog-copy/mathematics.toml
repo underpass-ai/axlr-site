@@ -1,0 +1,191 @@
+[base_convert]
+title = "Number base converter"
+description = "Convert numbers between binary, hex, decimal and any base up to 36, fractions included. Also Roman numerals, two's complement and BCD."
+intro = "Type a number in one base and read it in any other from 2 to 36. Fractions are exact: when the digits never end, it finds the block that repeats and puts it in brackets, so 0.1 in binary is 0.0(0011). Signed integers come out as two's complement bits at the width you choose, and Roman numerals work both ways."
+uses = [
+  "A datasheet gives a register in hex and you need to see the bits.",
+  "You want to show why 0.1 has no finite binary form.",
+  "An inscription says MCMXCIV and you need the year.",
+]
+ask = [
+  "What is 0xDEADBEEF in decimal and in binary?",
+  "Write -42 in two's complement with 8 bits.",
+]
+limit = "A fraction whose repeating block does not appear within 32 digits is cut and marked with three dots, unless you ask for more digits."
+related = ["exact_calc", "number_theory", "unit_convert"]
+
+[exact_calc]
+title = "Exact fraction calculator"
+description = "Work out arithmetic with no rounding error: fractions, huge powers, factorials and binomials, as an exact fraction and as a decimal."
+intro = "Most programs store 0.1 as something very close to 0.1, and long sums drift. This one keeps every number as a fraction, so 0.1 + 0.2 is 3/10 and 2**100 shows all its digits. Roots, logarithms, pi and trigonometry rarely have a finite answer, so those come as decimals and are marked as not exact."
+uses = [
+  "A spreadsheet total is off by a cent and you want the true figure.",
+  "You need every digit of a factorial or of a large power.",
+  "An exercise wants the answer as a fraction, not as 0.583333.",
+]
+ask = [
+  "What is 1/3 + 1/6 - 0.25 as a fraction?",
+  "Work out 1200 * (1 + 0.035)**10 without rounding.",
+]
+limit = "Exact results stop at 4300 digits, about the factorial of 1558; anything longer ends in an error."
+related = ["prob_dist", "rounding_report", "sympy_solve", "matrix_ops"]
+
+[hypothesis_test]
+title = "Hypothesis test and p-value calculator"
+description = "Run a t test, chi-square, Fisher's exact or proportion z test on your own data. Get the p-value and, for means and rates, a confidence interval."
+intro = "Two averages or two rates almost never match exactly. This measures how surprising the gap would be if chance were the only cause. It takes raw samples or a table of counts, runs one of nine classical tests and follows the same conventions as R, so you can compare the figures with t.test, chisq.test and fisher.test."
+uses = [
+  "Two versions of a signup page converted at different rates and you need the p-value.",
+  "You measured the same parts before and after a change and want a paired t test.",
+  "A 2x2 table has so few cases that chi-square is a poor fit.",
+]
+ask = [
+  "Page A got 120 signups from 2400 visits and page B got 157 from 2410. Is the difference significant?",
+  "Run a paired t test on the before and after columns of readings.csv.",
+]
+limit = "It does not correct for multiple comparisons, so if you run many tests some will look significant by chance."
+related = ["experiment_power", "stats_describe", "prob_dist", "csv_stats"]
+
+[matrix_ops]
+title = "Matrix calculator with exact fractions"
+description = "Solve a linear system or find a matrix's inverse, determinant, rank or reduced row echelon form, with exact fractions in the answer."
+intro = "Row reduction by hand tends to go wrong around the third fraction, and rounded decimals can hide that a matrix is singular. Here every entry stays a fraction from start to finish. A system of equations comes back with its one solution, with a plain statement that there is none, or with the general solution and its free variables."
+uses = [
+  "You are checking a linear algebra exercise and need 1/7, not 0.142857.",
+  "A system will not solve and you want to know if a solution exists.",
+  "You need the inverse of a small matrix for a paper or a test case.",
+]
+ask = [
+  "Solve 2x + 3y = 12 and 4x - y = 10.",
+  "Find the inverse of [[4, 7], [2, 6]] with fractions.",
+]
+limit = "Matrices go up to 30 by 30, and there are no eigenvalues, decompositions or least-squares fits."
+related = ["sympy_solve", "exact_calc", "latex_table"]
+
+[number_theory]
+title = "Prime factor and modular arithmetic calculator"
+description = "Factor an integer, test if it is prime, or find a gcd, modular inverse, totient or Chinese remainder solution, with up to 200 digits."
+intro = "Ask whether 2147483647 is prime and the answer also says how sure it is: certain below about 3.3 x 10^24, probable above. It splits numbers into primes, lists divisors, finds the next prime and does the modular steps behind a textbook RSA exercise. Results are written as text, so no program along the way rounds a long number."
+uses = [
+  "A cryptography exercise asks for the private exponent and you have 17 and 3120.",
+  "You want the first prime above a million for a hash table.",
+  "You know three remainders and look for the number that fits them all.",
+]
+ask = [
+  "Find the inverse of 17 modulo 3120.",
+  "What are the prime factors of 600851475143?",
+]
+limit = "It stops after a few seconds: the product of two 20-digit primes usually stays unfactored, and the answer says so."
+related = ["base_convert", "exact_calc", "sequence_tools"]
+
+[prob_dist]
+title = "Probability distribution calculator"
+description = "Get probabilities and percentiles for the binomial, Poisson, normal and five more distributions, and count combinations and permutations."
+intro = "Printed tables stop at a few rows and round to four digits. Here you name the distribution and its parameters, then ask for the chance of one value, of a range, or for the value at a given percentile. Dice, cards and lottery draws also come back as exact fractions, and it counts the ways to choose or arrange things."
+uses = [
+  "You want the odds of matching three numbers in a 6 from 49 lottery.",
+  "A help desk averages three calls an hour and you ask how often it gets six.",
+  "Your z value falls between two rows of the normal table.",
+]
+ask = [
+  "If I roll a die 20 times, what is the chance of never getting a six?",
+  "Calls arrive at 3 an hour on average. What is the chance of 6 or more in one hour?",
+]
+limit = "The geometric distribution counts trials up to the first success and the negative binomial counts failures, while some books do the opposite."
+related = ["hypothesis_test", "exact_calc", "sampling_plan", "dice_roll_seeded"]
+
+[rounding_report]
+title = "Significant figures and uncertainty calculator"
+description = "Round to significant figures or decimals under seven rules, and carry measurement uncertainty through sums, products, quotients and powers."
+intro = "A result written as 7.77040816 ± 0.08329 claims more than the instrument saw. Give the value and its uncertainty and it writes 7.77 ± 0.08. It can also combine several measurements into one result with its own uncertainty, and show how the same number rounds under each rule, such as half up or half to even."
+uses = [
+  "A lab report needs a density from a measured mass and a measured volume.",
+  "Two programs round 1250 to different values and you want to know why.",
+  "The exercise asks for three significant figures in scientific notation.",
+]
+ask = [
+  "Round 0.0045678 to 3 significant figures.",
+  "The mass is 152.3 ± 0.5 g and the volume 19.6 ± 0.2 mL. What is the density with its uncertainty?",
+]
+limit = "It assumes the measurements are independent, and the uncertainty it gives is too small when the relative uncertainties are large."
+related = ["stats_describe", "unit_convert", "exact_calc", "physics_constants"]
+
+[sampling_plan]
+title = "Survey sample size calculator"
+description = "Find how many answers a survey needs for a given margin of error, how many people to contact, and how to split the sample between groups."
+intro = "Say how precise the result must be, for example 4 points either way at 95 % confidence, and how large the population is. You get the number of completed answers and, from the response rate you expect, how many people to contact. If there are regions or age bands, it divides the sample between them so that the parts add up."
+uses = [
+  "A client asks why you propose 400 interviews and not 1000.",
+  "You are planning a staff survey and only a third of people usually reply.",
+  "The sample has to cover three regions of very different size.",
+]
+ask = [
+  "How many of our 3200 members must answer for a margin of 4 points at 95 %, if 30 % of them reply?",
+  "Split 400 interviews across north with 5200 people, centre with 3100 and south with 1700.",
+]
+limit = "The formula assumes a random sample, so a poll answered by whoever volunteers does not earn that margin of error."
+related = ["poll_margin_error", "experiment_power", "stats_describe"]
+
+[sequence_tools]
+title = "Number sequence solver"
+description = "Find the rule behind a list of numbers, its next terms and, where there is one, a formula for the nth term. It says how many terms confirm the rule."
+intro = "What comes after 2, 6, 12, 20, 30? It tries the patterns behind most school and puzzle sequences: a constant step, a constant ratio, a polynomial, or each term built from the ones before it, as in Fibonacci. The answer names the pattern, continues it and tells you how many of your terms confirm it."
+uses = [
+  "An aptitude test gives five numbers and asks for the sixth.",
+  "You counted cases by hand for n = 1 to 6 and want a formula.",
+  "You suspect that your program's output follows a recurrence.",
+]
+ask = [
+  "What comes next in 3, 8, 15, 24, 35, and what is the formula?",
+  "Find the nth term of 2, 6, 12, 20, 30, 42.",
+]
+limit = "It gives the simplest rule that fits, not a proof, and factorials or Catalan numbers fit none of its patterns."
+related = ["sympy_solve", "number_theory", "exact_calc"]
+
+[stats_describe]
+title = "Descriptive statistics calculator"
+description = "Get the mean, median, standard deviation, quartiles and confidence interval of a list of numbers, or the correlation and best line for two lists."
+intro = "Paste a column of numbers and read its centre, spread and shape in one answer, with the standard deviation both for a sample and for a whole population. Give two lists that go together and you also get the Pearson and Spearman correlations and the straight line that fits them best."
+uses = [
+  "Your calculator and your spreadsheet show different standard deviations.",
+  "You repeated a measurement seven times and must report the mean with an interval.",
+  "You wonder if hours of study and exam marks go up together.",
+]
+ask = [
+  "Give me the mean, standard deviation and 95 % interval of 12.1, 11.8, 12.4, 12.0, 11.9, 12.6 and 12.2.",
+  "Study hours are 1, 2, 3, 4, 5 and marks 52, 58, 61, 70, 74. How strong is the correlation?",
+]
+limit = "Quartiles can differ from Excel's QUARTILE.INC, because the default is the exclusive rule and the inclusive one has to be asked for."
+related = ["csv_stats", "hypothesis_test", "rounding_report", "grade_stats"]
+
+[sympy_solve]
+title = "Equation, derivative and integral solver"
+description = "Solve an equation, differentiate, integrate, factor or take the limit of a formula. Returns the exact result as text and as LaTeX."
+intro = "This is algebra with letters. Write x^2 - 5x + 6 = 0 as you would on paper and it returns 2 and 3. Give it a function and it returns the derivative, the integral, a limit or a series. Results stay exact if you write 1/2 and not 0.5, with a decimal beside them when they are numbers, and the LaTeX is ready to paste into a document."
+uses = [
+  "You want to check a derivative before you hand in the exercise.",
+  "You have a formula for y and need it solved for x.",
+  "An integral has to go into your notes with its result in LaTeX.",
+]
+ask = [
+  "Solve x^2 - 5x + 6 = 0.",
+  "Differentiate x^3 * sin(x) and give me the LaTeX.",
+]
+limit = "It needs the Python package sympy on your machine, and it takes one equation at a time, with no systems and no inequalities."
+related = ["exact_calc", "matrix_ops", "sequence_tools", "latex_table"]
+
+[unit_convert]
+title = "Unit converter, metric and imperial"
+description = "Convert length, mass, speed, pressure, energy, temperature and compound units such as km/h or lbf*ft. Units that do not match are refused."
+intro = "Miles to kilometres is one multiplication. Torque, fuel use and heat capacity are where a wrong factor slips in. Write the unit as a formula, such as mi/gal or J/(kg*K), and it builds the factor from the definitions of the SI Brochure and NIST, checks that both sides measure the same thing and says if the result is rounded."
+uses = [
+  "A manual gives torque in lbf*ft and your wrench reads newton metres.",
+  "A recipe or a thermometer is in Fahrenheit and you think in Celsius.",
+  "Old building plans list heat loss in Btu per hour and you work in watts.",
+]
+ask = [
+  "Convert 35 psi to bar.",
+  "How many kilometres per litre is 30 miles per US gallon?",
+]
+limit = "It cannot turn miles per gallon into litres per 100 km, only into km/L, and plain gallons, pints and cups are the US ones."
+related = ["cooking_unit_convert", "rounding_report", "physics_constants", "unit_lab_convert"]

@@ -194,6 +194,11 @@ a.card:hover, a.tcard:hover, a.tool-row:hover { --edge: #{$pink}; color: #fff; }
 .prose summary::marker { color: $pink; }
 .prose details pre { margin-top: 8px; }
 .prose blockquote { margin: 0 0 20px; padding: 4px 20px; border-left: 3px solid $pink; color: $muted; }
+.prose .ask { color: #fff; }
+.prose .ask p { margin: 0; }
+.prose .ask p::before { content: "> "; color: $gold; }
+.tool-name { margin: 0 0 20px; }
+.tool-name code { color: $gold; font-size: 1.0625rem; }
 .prose hr { border: 0; border-top: 1px solid $rule; margin: 40px 0; }
 .note { background: $elev; border-left: 3px solid $pink; padding: 14px 20px; margin: 0 0 28px; }
 .note p { margin: 0; }
