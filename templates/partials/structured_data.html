@@ -1,0 +1,16 @@
+{#- What the site and the page are, for search engines (schema.org). -#}
+{%- set site = load_data(path="data/site.json", required=false) %}
+{%- if current_path and current_path == "/" %}
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [
+{"@type": "WebSite", "@id": "{{ config.base_url | safe }}/#website", "url": "{{ config.base_url | safe }}/", "name": "AXLR", "alternateName": "AXLR by Underpass AI", "inLanguage": "en"},
+{"@type": "SoftwareApplication", "@id": "{{ config.base_url | safe }}/#app", "name": "AXLR", "url": "{{ config.base_url | safe }}/", "description": {{ config.description | json_encode | safe }}, "applicationCategory": "DeveloperApplication", "operatingSystem": "Linux, macOS, Windows",{% if site and site.axlr_version %} "softwareVersion": "{{ site.axlr_version | replace(from="v", to="") }}",{% endif %} "license": "https://www.apache.org/licenses/LICENSE-2.0", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "sameAs": ["{{ config.extra.github | safe }}"]}
+]}</script>
+{%- elif current_path %}
+{%- set name = "" %}{% if page and page.title %}{% set name = page.title %}{% elif section and section.title %}{% set name = section.title %}{% endif %}
+{%- set parent = "" %}{% if "/docs/" in current_path and current_path != "/docs/" %}{% set parent = "Docs" %}{% elif "/catalog/" in current_path and current_path != "/catalog/" %}{% set parent = "Catalog" %}{% endif %}
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+{"@type": "ListItem", "position": 1, "name": "AXLR", "item": "{{ config.base_url | safe }}/"},{% if parent %}
+{"@type": "ListItem", "position": 2, "name": "{{ parent }}", "item": "{{ config.base_url | safe }}/{{ parent | lower }}/"},{% endif %}
+{"@type": "ListItem", "position": {% if parent %}3{% else %}2{% endif %}, "name": {{ name | json_encode | safe }}, "item": "{{ current_url | safe }}"}
+]}</script>
+{%- endif %}

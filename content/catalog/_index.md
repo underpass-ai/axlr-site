@@ -1,10 +1,11 @@
 +++
 title = "Catalog"
-description = "Pre-forged tools for AXLR: tested programs in the exact shape of a forged tool, served from the signed index at registry.underpassai.com and installed from the console with /tools install."
+description = "Ready-made tools for AI agents: finance, data, law, health, writing and more. Each one is scanned, tested, reviewed and signed."
 sort_by = "title"
 template = "catalog.html"
 page_template = "tool.html"
 [extra]
+seo_title = "Tools for AI agents, tested and signed · AXLR"
 featured = ["seat_allocation", "business_days", "iban_validate", "npv_irr", "vote_condorcet", "citation_format", "tz_convert", "secrets_scan"]
 +++
 

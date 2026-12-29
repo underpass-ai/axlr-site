@@ -4,13 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {%- block meta %}
-{%- if page and page.title %}{% set t = page.title ~ " · AXLR" %}{% elif section and section.title and not section.path == "/" %}{% set t = section.title ~ " · AXLR" %}{% else %}{% set t = "AXLR · Agentic execution runtime" %}{% endif %}
-{%- if page and page.description %}{% set d = page.description %}{% elif section and section.description %}{% set d = section.description %}{% else %}{% set d = config.description %}{% endif %}
+{%- set t = "AXLR: the runtime where AI agents forge their tools" %}
+{%- if page and page.title %}{% set t = page.extra.seo_title | default(value=page.title ~ " · AXLR") %}{% elif section and section.title and not section.path == "/" %}{% set t = section.extra.seo_title | default(value=section.title ~ " · AXLR") %}{% endif %}
+{%- if page and page.extra.seo_description %}{% set d = page.extra.seo_description %}{% elif page and page.description %}{% set d = page.description %}{% elif section and section.description %}{% set d = section.description %}{% else %}{% set d = config.description %}{% endif %}
 <title>{{ t }}</title>
 <meta name="description" content="{{ d }}">
 <meta property="og:title" content="{{ t }}">
 <meta property="og:description" content="{{ d }}">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="AXLR">
 <meta property="og:image" content="{{ get_url(path='og/axlr-og.png') }}">
 <meta property="og:image:width" content="1200">
@@ -21,6 +23,7 @@
 <meta name="twitter:description" content="{{ d }}">
 <meta name="twitter:image" content="{{ get_url(path='og/axlr-og.png') }}">
 {%- if current_url %}<link rel="canonical" href="{{ current_url }}"><meta property="og:url" content="{{ current_url }}">{% endif %}
+{%- include "partials/structured_data.html" %}
 {%- endblock meta %}
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="{{ get_url(path='brand/axlr-mark.svg') }}" type="image/svg+xml">
@@ -56,6 +59,7 @@
 <footer class="site-footer">
   <span>© Underpass · Apache-2.0 · Part of <a href="https://underpassai.com">underpassai.com</a></span>
   <span><a href="/registry/">registry.underpassai.com</a> · <a href="{{ config.extra.github }}">github.com/underpass-ai/AXLR</a> · <a href="https://github.com/underpass-ai/axlr-site">site source</a> · <a href="/privacy/">privacy</a> · <a href="/llms.txt">llms.txt</a></span>
+  <span>For agents: <a href="/axlr.md">AXLR</a> · <a href="https://underpassai.com/kmp.md">KMP</a> · <a href="https://underpassai.com/underpass.md">Underpass</a></span>
 </footer>
 <script src="{{ get_url(path='elasticlunr.min.js') }}" defer></script>
 <script src="{{ get_url(path='search.js', cachebust=true) }}" defer></script>

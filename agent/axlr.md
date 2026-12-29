@@ -83,4 +83,5 @@ axlr-tui --root "$PWD" --exec "Explain what this project does"
 - [Every guide, as Markdown](https://axlr.underpassai.com/llms.txt)
 - [Tool catalog](https://axlr.underpassai.com/catalog/)
 - [Source on GitHub](https://github.com/underpass-ai/AXLR)
-- [KMP, the memory](https://underpassai.com/kmp.md)
+- [KMP, the Kernel Memory Protocol: the memory](https://underpassai.com/kmp.md)
+- [Underpass: the four products and which one to choose](https://underpassai.com/underpass.md)

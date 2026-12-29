@@ -54,6 +54,7 @@ EXCLUDED = {"docs/brand.md"}
 # one of them, or to a repository path missing at the synced commit, is
 # rendered as its text alone.
 DEAD_LINKS = (
+    "https://github.com/underpass-ai/jev-judge-lab",
     "https://github.com/underpass-ai/underpass-runtime",
     "https://strandsagents.com/1.x/documentation/docs/user-guide/concepts/multi-agent/multi-agent-patterns",
 )
@@ -134,6 +135,17 @@ def workflow_words(text: str) -> str:
 
 
 # ---------------------------------------------------------------- slugs
+
+
+def shorten(text: str, limit: int = 158) -> str:
+    """Cuts a description to what search results show: at a sentence when that
+    keeps most of it, else at a word."""
+    if len(text) <= limit:
+        return text
+    sentences = [m.end() for m in re.finditer(r"[.!?](?= )", text[: limit + 1])]
+    if sentences and sentences[-1] >= limit * 0.6:
+        return text[: sentences[-1]]
+    return text[: limit - 1].rsplit(" ", 1)[0].rstrip(" ,;:(") + "…"
 
 
 def strip_inline(text: str) -> str:
@@ -394,13 +406,13 @@ class Docs:
             if kind == "prose":
                 for para in re.split(r"\n\s*\n", text):
                     p = para.strip()
-                    if p and not p.startswith(("#", "|", "<", "!", "-", ">")):
+                    # A line that only introduces a list says nothing on its own.
+                    if p and not p.startswith(("#", "|", "<", "!", "-", ">")) and not p.endswith(":"):
                         desc = re.sub(r"\s+", " ", strip_inline(p))
                         break
             if desc:
                 break
-        if len(desc) > 200:
-            desc = desc[:197].rsplit(" ", 1)[0] + "…"
+        desc = shorten(desc)
         return title, body, mermaid, desc
 
     def nav(self) -> list[dict]:
@@ -477,7 +489,8 @@ def write_docs(docs: Docs, out: Path, data: Path, static: Path) -> int:
         if f == "docs/ceremonies.md" and not docs.keep:
             title = "Agent workflows in the console"  # "Workflows" alone repeats the top-level page
         titles[f] = title
-        extra = {"source": f, "source_url": f"{GITHUB}/blob/{docs.sha}/{f}", "mermaid": mermaid}
+        extra = {"source": f, "source_url": f"{GITHUB}/blob/{docs.sha}/{f}", "mermaid": mermaid,
+                 "seo_title": "AXLR documentation" if f == "docs/index.md" else f"{title} · AXLR docs"}
         if f == "docs/index.md":
             fm = front_matter(
                 {"title": "Documentation", "description": desc, "sort_by": "weight", "template": "docs.html",
@@ -671,6 +684,12 @@ def write_catalog(index_url: str, src: Path, out: Path) -> dict:
             "warnings": t.get("warnings", []),
             "revoked": (name, version) in revoked,
         }
+        # Search results: the name says little, so its category goes with it.
+        area = CATEGORY_NAMES.get(extra["category"], extra["category"].replace("_", " ").capitalize())
+        summary = t.get("summary", "").strip()
+        more = " A tested, signed tool for AI agents, installed with AXLR."
+        extra["seo_title"] = f"{name}: {area.lower()} tool for AI agents · AXLR"
+        extra["seo_description"] = summary + more if len(summary + more) <= 158 else shorten(summary)
         fm = front_matter({"title": name, "description": t.get("summary", ""), "template": "tool.html"}, extra)
         (out / f"{name}.md").write_text(fm + readme, encoding="utf-8")
         tools.append({"name": name, "version": version, "summary": t.get("summary", ""),

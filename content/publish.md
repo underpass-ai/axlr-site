@@ -1,8 +1,9 @@
 +++
 title = "Publish a tool"
-description = "Forge a tool in an AXLR workspace, enrol once as a publisher with your own Ed25519 key, and publish versions that the registry scans, tests in a sandbox and a reviewer approves into the signed index."
+description = "Forge a tool, sign it with your own key and publish it. The registry scans it, tests it in a sandbox and a reviewer approves it."
 template = "page.html"
 [extra]
+seo_title = "Publish a tool for AI agents · AXLR"
 eyebrow = "Registry / Publish"
 lead = "You forge a tool in a workspace, enrol once as a publisher, and publish versions. The registry scans each one, runs its tests in a sandbox with no network, and a reviewer who is not you approves it into the signed index everyone installs from."
 +++
