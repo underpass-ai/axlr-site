@@ -1,8 +1,9 @@
 +++
 title = "Publish a tool"
-description = "Forge a tool in an AXLR workspace, enrol once as a publisher with your own Ed25519 key, and publish versions that the registry scans, tests in a sandbox and a reviewer approves into the signed index."
+description = "Forge a tool, sign it with your own key and publish it. The registry scans it, tests it in a sandbox and a reviewer approves it."
 template = "page.html"
 [extra]
+seo_title = "Publish a tool for AI agents · AXLR"
 eyebrow = "Registry / Publish"
 lead = "You forge a tool in a workspace, enrol once as a publisher, and publish versions. The registry scans each one, runs its tests in a sandbox with no network, and a reviewer who is not you approves it into the signed index everyone installs from."
 +++
@@ -44,6 +45,20 @@ A published tool's files sit directly in its directory (no subdirectories), and 
 `/tools publish <name>[@version] [--to <catalog>]` refuses a tool installed from a catalog (it is someone else's), verifies the files against the digests they were forged with (so what is published is what was approved), and shows a card: the catalog, the fields, the files, whether `tests.json` goes along, the bundle digest, your key id and the forge card of the tool as the registry receives it. `y` uploads; any other key sends nothing.
 
 The `201` shows the version's status (`scanned`, or `rejected` with the blocking finding) and the policy scan's findings. The console then follows the version in the background for up to four minutes until the sandbox reports `tests passed` or `tests failed` with the failing cases. A version already uploaded answers `409`: publish it again as a new `@version`.
+
+### Size limits
+
+A tool forged in the console has up to 8 files, 64 KB each and 256 KB in all. The registry takes files of up to 256 KB, so a tool with a larger data file, such as a word list, goes up with the command line:
+
+```bash
+axlr-registry publisher upload <tool directory> --key publisher.key --url https://api.registry.underpassai.com
+```
+
+The directory holds `manifest.json`, the tool's files and `tests.json`. The console's key file works as `--key`.
+
+### Correct a published tool
+
+A published version never changes. Raise the version, in `catalog.json` or as `/tools publish <name>@1.0.1`, and publish again: it goes through the same scan, tests and review. The reviewer may then withdraw the old version, which leaves the catalog. A copy already installed stays as it is until the person runs `/tools update`.
 
 ## What the registry checks
 

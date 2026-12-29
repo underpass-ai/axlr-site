@@ -1,0 +1,127 @@
+[calendar_convert]
+title = "Hebrew, Islamic and Julian date converter"
+description = "Turn a Hebrew, Islamic, Julian or Gregorian date into all the others at once, with the day of the week, ISO week and Julian day number."
+intro = "Start from a date in any one calendar and read the same day in all of them: Gregorian, Julian, Hebrew, tabular Islamic, ISO week and the day counts that astronomers use. Month lengths, leap months and leap years differ in every calendar, so counting by hand goes wrong quickly. It also accepts Hebrew and Islamic month names and says when a day does not exist."
+uses = [
+  "A parish register or an old Russian letter is dated in the Julian calendar.",
+  "A Hebrew anniversary falls in Adar, and this year has two months with that name.",
+  "An astronomy file gives Julian day numbers and you want ordinary dates.",
+]
+ask = [
+  "What is 25 October 1917 in the Julian calendar as a modern Gregorian date?",
+  "Which day of the week and which Gregorian date is 1 Tishrei 5787?",
+]
+limit = "Islamic dates follow the arithmetic calendar, so they can differ by a day or two from the date announced by moon sighting or by the Umm al-Qura calendar."
+related = ["moon_phase", "date_parse", "holiday_table", "timeline_builder"]
+
+[coord_convert]
+title = "Coordinate converter: DMS, UTM and MGRS"
+description = "Convert a position between decimal degrees, degrees-minutes-seconds, UTM, MGRS and geohash, with zones and ranges checked, all on WGS-84."
+intro = "The same place can be written as 43°22′14″N, as 43.3706, as a UTM easting and northing or as an MGRS square. Give a latitude and longitude and get all the others; a UTM, MGRS or geohash reference comes back as latitude and longitude. It picks the UTM zone, including the odd ones around Norway and Svalbard, and refuses a position that is out of range or can be read two ways."
+uses = [
+  "A survey plan lists UTM metres and your map app only takes latitude and longitude.",
+  "Someone sends you a grid reference such as 38SMB4488 and you want to see where it is.",
+  "Field notes mix degrees, minutes and decimals, and the database needs a single format.",
+]
+ask = [
+  "Convert 43°22′14″N 8°23′46″W to decimal degrees and UTM.",
+  "Turn the MGRS references in waypoints.txt into latitude and longitude.",
+]
+limit = "It assumes every coordinate is on WGS-84 and does no datum shift, so points from an old map on another datum (ED50, NAD27) come out displaced."
+related = ["haversine", "geojson_tools", "sun_times"]
+
+[geojson_tools]
+title = "GeoJSON validator and area calculator"
+description = "Find what is wrong in a GeoJSON file, measure its areas and lengths in kilometres, or test which points fall inside a polygon."
+intro = "Hand over a geometry, a feature or a whole collection. The check looks for rings that are not closed, cross themselves or turn the wrong way, and for coordinates out of range, and gives the path of each problem. The measurements are the bounding box, centroid, area in km², perimeter and line length, plus a test for points inside, outside or exactly on the border."
+uses = [
+  "A map library draws nothing, or fills the whole world, with the file you exported.",
+  "You drew a plot or a delivery zone and want to know how many square kilometres it covers.",
+  "A list of customer locations has to be split by the zone each one falls in.",
+]
+ask = [
+  "Is the point at longitude -3.69, latitude 40.41 inside the box from -3.70, 40.40 to -3.68, 40.42?",
+  "Validate zones.geojson and list what is wrong; if it has no errors, give the area of each zone.",
+]
+limit = "Areas are computed on a sphere, not on the WGS-84 ellipsoid, and can differ from a surveyor's figure by up to about 0.5 %."
+related = ["haversine", "coord_convert", "gerrymander_metrics"]
+
+[haversine]
+title = "Distance between two coordinates"
+description = "Get the distance as the crow flies and the compass bearing between two latitude/longitude points, in km, miles or nautical miles."
+intro = "How far apart are two points on the globe, and in which direction? This answers twice: with the haversine formula on a sphere and with Vincenty's formula on the WGS-84 ellipsoid, which is the more exact. It takes one pair or up to 10,000, gives the midpoint, and also works in reverse: from a start, a bearing and a distance to the point you reach."
+uses = [
+  "Shops or customers have to be sorted by how far they are from a warehouse.",
+  "A chart gives a bearing and 30 nautical miles, and you need the arrival coordinates.",
+  "Your own distance code disagrees with a website and you want a second figure.",
+]
+ask = [
+  "How many kilometres is it from 40.4168, -3.7038 to 40.7128, -74.0060, and what is the initial bearing?",
+  "Add the distance from our warehouse at 41.38, 2.17 to every row of stops.csv, which has lat and lon columns.",
+]
+limit = "It measures the shortest line over the Earth's surface, not the distance by road, and it ignores height."
+related = ["coord_convert", "geojson_tools", "unit_convert"]
+
+[iso_country_lookup]
+title = "ISO country code lookup"
+description = "Look up a country's two-letter, three-letter and numeric ISO codes, currency, calling code and time zones, or search from any of them."
+intro = "Is it UK or GB, and which country is 756? Search by code or by English name, or go the other way and list the countries that share a currency, a time zone or a phone prefix such as +7. Accents and capitals do not matter, and a name that fits several countries returns the candidates. The answers come from a table stored with the tool and dated October 2026."
+uses = [
+  "A supplier's file says DEU and your system expects DE.",
+  "A sign-up form needs the currency and phone prefix that match the country chosen.",
+  "Your spreadsheet has Turkey, Türkiye and TR, and all three should be one country.",
+]
+ask = [
+  "Which country has the ISO numeric code 756, and what are its currency and calling code?",
+  "Add a column with the three-letter ISO code to the country names in customers.csv.",
+]
+limit = "The table is a snapshot with calling codes from 2017, and it leaves out codes outside the ISO list, such as XK for Kosovo."
+related = ["tz_convert", "fx_convert", "eu_vat_validate", "iban_validate"]
+
+[moon_phase]
+title = "Moon phase calculator"
+description = "Find the Moon's phase, how much of it is lit and its age at any moment, or list every new and full moon and quarter of a year in UTC."
+intro = "Pick a moment between the years 1000 and 3000 and it tells you whether the Moon is new, crescent, gibbous or full, the share of the disc that is lit, and when the next four phases come. Ask for a year instead and you get the whole list. The phase times follow the published method of the astronomer Jean Meeus."
+uses = [
+  "You are choosing a dark night for stargazing or a bright one for a night walk.",
+  "An almanac needs next year's new and full moons with times good to about a minute.",
+  "Your novel has a full moon on a real date and you want to check it.",
+]
+ask = [
+  "How much of the Moon will be lit on 12 August 2027 at 22:00 in Madrid?",
+  "List all the full moons of 2027 with their UTC times.",
+]
+limit = "It does not know where you are: there are no moonrise or moonset times, so the Moon may be below your horizon at the moment you ask about."
+related = ["sun_times", "calendar_convert", "tz_convert"]
+
+[sun_times]
+title = "Sunrise and sunset calculator"
+description = "Sunrise, sunset, solar noon, day length and all three twilights for a date, a latitude and a longitude, in the time zone you name."
+intro = "Give a date, a latitude and longitude and a time zone, and read off when the Sun comes up, when it is highest and when it goes down. Without a zone, the times are in UTC. Civil, nautical and astronomical twilight are included. In the far north and south, where some days have no sunrise at all, it reports polar day or polar night. The formulas are those of NOAA's solar calculator."
+uses = [
+  "A photo session has to start in the last light before sunset.",
+  "Outdoor lights should switch on at dusk, at a different time every day of the year.",
+  "You are planning a hike and want to know how many hours of daylight there are.",
+]
+ask = [
+  "When does the sun rise and set in Málaga (36.72, -4.42) on 2 August 2027, in local time?",
+  "How long is the day in Tromsø (69.65, 18.96) on 21 June 2027?",
+]
+limit = "Times are for a flat horizon at sea level, so a mountain to the west or a high viewpoint changes when you really see the Sun set."
+related = ["moon_phase", "tz_convert", "coord_convert"]
+
+[tz_convert]
+title = "Time zone converter"
+description = "Convert a date and time between cities' time zones, see the UTC offset on a given day, or list when the clocks change in a year."
+intro = "Madrid and New York are six hours apart, except for a few weeks a year when they are five. This works from the IANA time zone rules for the exact date you give, so those weeks come out right. It converts one time to several zones at once, and warns you when a local time is skipped or happens twice because the clocks change."
+uses = [
+  "An invitation says 17:00 in Madrid and the guests are in New York and Tokyo.",
+  "A job scheduled at 02:30 did not run on the night the clocks went forward.",
+  "You need the dates of next year's clock changes in another country.",
+]
+ask = [
+  "The call is on 16 March 2027 at 17:00 Madrid time. What time is that in New York and Tokyo?",
+  "On which days do the clocks change in New York in 2027?",
+]
+limit = "Future dates use the rules known to your computer's time zone data, and governments sometimes change those rules at short notice."
+related = ["meeting_planner", "date_parse", "cron_explain", "ics_generate"]

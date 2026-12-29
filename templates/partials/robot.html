@@ -1,0 +1,47 @@
+{# The pixel robot of underpassai.com. Its pose comes from `data-pose` on any
+   ancestor: idle, walk, happy, wake, think, plan or ask. #}
+<svg
+  class="robot"
+  viewBox="0 0 22 22"
+  shape-rendering="crispEdges"
+  aria-hidden="true"
+>
+  <path class="step-a" fill="#cf1f5f" d="M6 16h3v4h-3zM5 20h4v2h-4z"/>
+  <path class="step-b" fill="#cf1f5f" d="M13 16h3v4h-3zM13 20h4v2h-4z"/>
+  <g class="body">
+    <path class="step-b" fill="#ff3b7c" d="M1 11h3v3h-3z"/>
+    <path class="step-a arm" fill="#ff3b7c" d="M18 11h3v3h-3z"/>
+    <path
+      fill="#ff3b7c"
+      d="M10 3h2v2h-2zM5 5h12v1h-12zM4 6h14v1h-14zM3 7h16v9h-16zM4 16h14v1h-14z"/>
+    <path fill="#cf1f5f" d="M5 17h12v1h-12z"/>
+    <path fill="#ff9cbd" d="M6 6h4v1h-4zM4 7h2v1h-2z"/>
+    <path fill="#ffc247" d="M10 0h2v1h-2zM9 1h4v2h-4z"/>
+    <path fill="#ffb3cc" d="M4 13h3v1h-3zM15 13h3v1h-3z"/>
+    <path
+      class="smile"
+      fill="#2b0716"
+      d="M9 13h1v1h-1zM10 14h2v1h-2zM12 13h1v1h-1z"/>
+    <path class="mouth-open" opacity="0" fill="#2b0716" d="M10 13h2v2h-2z"/>
+    <g class="eyes-open">
+      <path fill="#2b0716" d="M6 8h3v4h-3zM13 8h3v4h-3z"/>
+      <path fill="#fff" d="M6 8h2v2h-2zM13 8h2v2h-2zM8 11h1v1h-1zM15 11h1v1h-1z"/>
+    </g>
+    <path
+      class="eyes-shut"
+      opacity="0"
+      fill="#2b0716"
+      d="M6 11h3v1h-3zM13 11h3v1h-3z"/>
+    <path
+      class="eyes-happy"
+      opacity="0"
+      fill="#2b0716"
+      d="M6 10h1v1h-1zM7 9h1v1h-1zM8 10h1v1h-1zM13 10h1v1h-1zM14 9h1v1h-1zM15 10h1v1h-1z"/>
+  </g>
+  <g class="heart" opacity="0">
+    <path
+      fill="#ff9cbd"
+      d="M18 -2h2v1h-2zM21 -2h2v1h-2zM17 -1h7v2h-7zM18 1h5v1h-5zM19 2h3v1h-3zM20 3h1v1h-1z"/>
+    <path fill="#fff" d="M18 -1h1v1h-1z"/>
+  </g>
+</svg>

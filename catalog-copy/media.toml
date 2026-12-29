@@ -1,0 +1,95 @@
+[ascii_banner]
+title = "ASCII art text banner"
+description = "Write a word in large block letters made of # or any other character, or draw a neat frame around a few lines of plain text."
+intro = "Type a short text and get it five rows tall, ready to paste anywhere that uses a fixed-width font. You choose the character that draws the letters, the space between them and the width at which the text wraps. In box mode the words keep their normal size and get a border: plain ASCII, single, double, rounded or heavy, with the lines aligned as you like."
+uses = [
+  "Your command line program needs a title when it starts.",
+  "You want section headings that stand out in a long script or config file.",
+  "A server's welcome message should say clearly which machine it is.",
+]
+ask = [
+  "Write BUILD OK as a big text banner.",
+  "Put \"Backup finished, 0 errors\" on two centred lines inside a double-line box.",
+]
+limit = "There is one font with capitals only, and accented letters are drawn as a question mark."
+related = ["qr_generate", "slug_title_case", "unicode_tools"]
+
+[color_tools]
+title = "Colour converter and contrast checker"
+description = "Convert a colour between hex, RGB, HSL, HSV and CMYK, check whether text meets WCAG contrast levels, or build a palette from one colour."
+intro = "Light grey text on white can look fine on your screen and still fall short of the accessibility threshold. Give two colours and you get the WCAG contrast ratio with a pass or fail for normal text, large text and interface elements. With one colour you get its codes in every notation, the nearest CSS colour name, or a palette of matching hues, tints and shades."
+uses = [
+  "An accessibility review says the grey text on your site is too faint.",
+  "The brand guide gives a hex code and your design tool asks for HSL or CMYK.",
+  "You have one brand colour and need lighter and darker versions of it.",
+]
+ask = [
+  "Can I use #8a8a8a for body text on a white background under WCAG AA?",
+  "Build a palette from #1e6f5c with its triadic colours and five tints.",
+]
+limit = "CMYK values come from a plain formula with no colour profile, so a printed colour can look different."
+related = ["image_info", "qr_generate", "unit_convert"]
+
+[image_info]
+title = "Image size and format reader"
+description = "Read the width, height, format, bit depth and transparency of a PNG, JPEG, GIF, BMP or WebP file without opening it in an editor."
+intro = "File names lie: a .jpg can be a WebP inside, and a logo that should be transparent may not be. This tool reads the header of the file to say what it really is and how many pixels it has. Depending on the format it adds the resolution in dpi, the number of animation frames, the JPEG colour sampling, or whether Exif data is present."
+uses = [
+  "An upload form rejects your picture and does not say what is wrong with it.",
+  "You have a folder of images and need their dimensions for a web page.",
+  "You want to know if a PNG has an alpha channel, or a GIF more than one frame.",
+]
+ask = [
+  "Is banner.png at least 1200 pixels wide, and does it have transparency?",
+  "List the real format and size of every image in the photos folder.",
+]
+limit = "It finds an alpha channel but not whether any pixel is really transparent, and a phone photo turned by its Exif rotation tag can be reported sideways."
+related = ["color_tools", "file_hash_tree", "wav_info"]
+
+[qr_generate]
+title = "QR code generator"
+description = "Make a QR code from a link, a Wi-Fi login or any text, as an SVG you can print at any size. The code is built on your own computer."
+intro = "The text goes straight into the code, with no short link or tracking page in between, so it keeps working for as long as the address behind it does. Choose the two colours, the margin and how much damage the code should survive, from about 7 to 30 percent. The smallest size that holds your text is picked for you, and longer texts give denser codes."
+uses = [
+  "A restaurant wants its menu link on a card at every table.",
+  "Guests keep asking for the Wi-Fi password and you would like them to scan it.",
+  "A label or poster will get scratched and the code still has to scan.",
+]
+ask = [
+  "Make a QR code for https://example.com/menu in dark blue, #1a3c6e, with the highest error correction.",
+  "Create a Wi-Fi QR code for the network Cafe Luna, WPA, password espresso2026, and save it as wifi.svg.",
+]
+limit = "It returns SVG or text, not PNG, and it does not warn you if the colours you choose are too similar to scan."
+related = ["color_tools", "totp_generate", "ascii_banner"]
+
+[srt_tools]
+title = "SRT and VTT subtitle editor"
+description = "Fix subtitles that run early or late, adapt them to another frame rate, convert SRT to WebVTT and back, or merge two files into one."
+intro = "Subtitles go wrong in two ways. If they are always late by the same amount, a shift in milliseconds puts them right; if they drift further apart as the film goes on, the frame rate is different and every time has to be rescaled. This tool does both over the whole file. It also finds lines that overlap on screen and joins two languages in time order."
+uses = [
+  "The subtitles you have were timed for another version of the film.",
+  "Your web video player only accepts WebVTT and you have an SRT file.",
+  "You want English and Spanish subtitles together in the same file.",
+]
+ask = [
+  "The subtitles in film.srt come 1.5 seconds late, move them earlier.",
+  "Convert talk.srt from 25 to 23.976 frames per second and save it as WebVTT.",
+]
+limit = "Converting WebVTT to SRT drops the speaker names, screen positions and styles."
+related = ["wav_info", "encoding_detect", "language_detect"]
+
+[wav_info]
+title = "WAV duration and format reader"
+description = "Get the exact length, sample rate, bit depth and channels of a WAV file, its peak level where available, and a warning if it is cut short."
+intro = "Studios, podcast hosts and speech recognition services often ask for one precise format, and the file name does not tell you which one you have. This tool reads the header and says how long the recording lasts, how it was sampled and which codec is inside. For 8, 16 and 32-bit PCM and for float audio it also measures the loudest sample in dBFS."
+uses = [
+  "A transcription service only takes 16 kHz mono and you want to check first.",
+  "You need the running time of a folder of recordings.",
+  "A recorder lost power and you want to know whether the file is complete.",
+]
+ask = [
+  "Is interview.wav stereo, 48 kHz and 16-bit, and how long does it last?",
+  "Add up the duration of all the WAV files in the session folder.",
+]
+limit = "Files over 256 MiB, about 23 minutes of 48 kHz 16-bit stereo, are refused, and the duration is the header's, which can be wrong or zero if recording was cut off."
+related = ["srt_tools", "image_info", "file_hash_tree"]

@@ -1,0 +1,159 @@
+[break_even]
+title = "Break-even calculator"
+description = "Work out how many units, or how much revenue, cover your fixed costs. Adds margin of safety, units for a target profit and what-if tables."
+intro = "Tell it your fixed costs, the price of a unit and what each unit costs you. You get the number of sales where you stop losing money, exact and rounded up. It also handles several products sold in a given mix, a profit target before or after tax, and a table of what happens when prices or costs move."
+uses = [
+  "You are pricing a product and want to know how many must sell before it pays.",
+  "Your supplier puts materials up 5% and you need the new break-even point.",
+  "A café sells coffee and cake at different margins and needs one monthly sales figure.",
+]
+ask = [
+  "My fixed costs are 4,200 a month. I sell candles at 18 and each costs me 7.50 to make. How many must I sell to break even?",
+  "Using the prices, costs and sales mix in menu.csv, what monthly revenue covers 9,500 of fixed costs?",
+]
+limit = "Price, unit cost and fixed costs stay constant at every volume: bulk discounts, a second rent or a capacity limit are not modelled."
+related = ["cashflow_forecast", "npv_irr", "invoice_calc", "unit_price_compare"]
+
+[cashflow_forecast]
+title = "Monthly cash flow forecast"
+description = "Project your bank balance month by month from regular and one-off income and bills, and see the first month it would drop below zero."
+intro = "Rent leaves every month, insurance every quarter, tax once a year, and the trouble starts when two of them meet. From an opening balance and a list of those items, this builds each month's money in, money out and closing balance, up to 600 months ahead. It points out the lowest balance and the first month in the red. Items can start late, end early or grow each year."
+uses = [
+  "A freelancer checks whether the account survives the month when tax and insurance fall together.",
+  "You want to see what a rent that rises 3% a year does over five years.",
+  "A club plans its year from membership fees, hall hire and one big event.",
+]
+ask = [
+  "I start January 2027 with 1,500. I earn 2,100 a month and spend 1,950. Insurance is 640 in March and tax 1,400 in June. Do I go below zero that year?",
+  "Build a 24-month cash forecast from the income and bills in budget.csv and show me the tightest month.",
+]
+limit = "It only checks the balance at the end of each month, so a bill due on the 1st and pay on the 28th can hide a gap."
+related = ["break_even", "loan_amortization", "expense_split", "csv_query"]
+
+[compound_interest]
+title = "Compound interest calculator"
+description = "Find what savings grow to, what to put in today to reach a sum, the effective annual rate, the time to double and the return after inflation."
+intro = "Savings with regular deposits, a nominal rate paid monthly, a goal some years away: each needs a different formula and it is common to pick the wrong one. This covers six of them, for a lump sum, level payments or both. Payments fall as often as interest is compounded; continuous compounding works for a lump sum only. The answer separates what came from the lump sum and what came from the payments."
+uses = [
+  "You save the same amount every month and want the total after 15 years.",
+  "Two accounts quote rates compounded differently and you want them on the same yearly basis.",
+  "You need today's value of a sum that will be paid eight years from now.",
+]
+ask = [
+  "If I save 200 a month at 4% a year, compounded monthly, how much will there be after 15 years?",
+  "A card charges 18% a year, compounded monthly. What is the effective annual rate?",
+]
+limit = "The rate is the same for the whole term, and it does not solve for the rate or the number of years you would need."
+related = ["inflation_adjust", "loan_amortization", "npv_irr"]
+
+[depreciation]
+title = "Asset depreciation schedule"
+description = "Spread the cost of an asset over its life by straight line, declining balance, sum of the years' digits or units used, with yearly book values."
+intro = "A van bought in April does not get a full first year, and that is where a hand-made table often goes wrong. Give the cost, the residual value, the useful life and the months of use in year one. Each row of the schedule shows the year's charge, the accumulated depreciation and the book value left. It gives the same figures as the examples on Excel's help pages for SLN, SYD, DB and DDB."
+uses = [
+  "You are closing the books and need this year's charge for a machine bought mid-year.",
+  "Your spreadsheet's DB or DDB column looks odd and you want a second calculation.",
+  "A press is written off by units produced, not by years.",
+]
+ask = [
+  "Depreciate a 28,000 van down to 4,000 over 5 years, straight line, in use since April 2026.",
+  "For each asset in assets.csv, compare straight line with double declining balance.",
+]
+limit = "Official tax tables are not built in, neither the US MACRS nor the Spanish ones, so the schedule may differ from the one your tax return needs."
+related = ["break_even", "npv_irr", "tax_bracket_estimate", "invoice_calc"]
+
+[fx_convert]
+title = "Currency converter with ECB rates"
+description = "Convert between about 30 currencies at the European Central Bank's reference rates, for the latest day or a date in the last 90 days."
+intro = "The European Central Bank publishes one official set of euro rates each working day. This fetches it, converts your amount and says which day the rate belongs to, so the figure can be checked later. Pairs without the euro, such as dollars to yen, go through the euro. No account or key is needed."
+uses = [
+  "An expense report needs last week's hotel bill in euros, with the rate and its date.",
+  "You receive a quote in Swedish kronor and think in pounds.",
+  "You want the list of currencies the ECB quotes and today's rate for each.",
+]
+ask = [
+  "How much is 1,200 Swedish kronor in pounds at the ECB's latest rate?",
+  "What was 850 euros worth in Japanese yen last Friday, and which rate did you use?",
+]
+limit = "These are reference rates for information: your bank, card or exchange office will apply its own rate and fees."
+related = ["inflation_adjust", "invoice_calc", "expense_split", "business_days"]
+
+[inflation_adjust]
+title = "Inflation calculator: US, euro area and Spain"
+description = "Find what an amount from one year or month is worth in another, using official consumer prices for the US, the euro area or Spain."
+intro = "What did 1,500 euros in 2008 buy, in today's money? The official price indexes that answer this come with the tool: US prices from 1913, the euro area from 1996 and Spain from 2002. It returns the adjusted amount, the total inflation and the average per year, and names the agency and series behind them. For another country, pass your own index."
+uses = [
+  "You compare a salary from ten years ago with the one you have now.",
+  "An article quotes a 1960s price in dollars and readers need it in recent money.",
+  "A report must state which official index and series each adjusted figure comes from.",
+]
+ask = [
+  "What would 1,500 euros from 2008 be worth in 2025, with Spanish inflation?",
+  "How much is 20 dollars from June 1990 in June 2026 money?",
+]
+limit = "The bundled data was fetched in October 2026 and the euro-area series stops at December 2025; for later months you have to supply the index."
+related = ["compound_interest", "fx_convert", "budget_breakdown"]
+
+[loan_amortization]
+title = "Loan amortization schedule"
+description = "Get the instalment, total interest and payment-by-payment table of a fixed-rate loan or mortgage, and the interest an early repayment would save."
+intro = "Enter the amount, the yearly rate and the term, and see how every payment splits between interest and principal, down to the cent. It handles equal instalments, equal principal and interest-only loans with everything due at the end. Add an extra payment at any point, to shorten the loan or to lower the instalment, and it shows the interest you save against the original loan."
+uses = [
+  "A bank offers you a mortgage and you want to check the instalment and total interest.",
+  "You have some savings and wonder what paying off part of the loan early changes.",
+  "Your accounts need the interest and principal of each payment in separate columns.",
+]
+ask = [
+  "What is the monthly payment on a 180,000 mortgage at 3.2% over 25 years, and how much interest do I pay in total?",
+  "I owe 95,000 at 2.9% with 14 years left. If I add 10,000 to my next payment, how much interest do I save by finishing sooner?",
+]
+limit = "It assumes a fixed rate and leaves out fees, insurance and early-repayment penalties, so the real cost of a loan can be higher."
+related = ["compound_interest", "cashflow_forecast", "npv_irr"]
+
+[npv_irr]
+title = "NPV and IRR calculator"
+description = "Appraise an investment from its cash flows: net present value, internal rate of return, modified IRR, payback time and profitability index."
+intro = "List what you pay and what you expect back, one figure per period, and give a discount rate. The results come together: value in today's money, rate of return and how long the money takes to come back. Some projects have two valid rates of return, for example when there is a clean-up cost at the end. A spreadsheet shows one; this lists all it finds and says so."
+uses = [
+  "Two projects cost the same but pay back at different speeds, and you need comparable figures.",
+  "Excel's IRR changes with the starting guess and you suspect there is more than one.",
+  "You must report the discounted payback of a machine, not only the simple one.",
+]
+ask = [
+  "A machine costs 40,000 and should bring in 12,000 a year for 5 years. What are the NPV at 8%, the IRR and the payback?",
+  "Work out NPV at 6% and IRR for each project in projects.csv and put them side by side.",
+]
+limit = "Periods must be equally spaced: flows on irregular dates, as in Excel's XNPV and XIRR, are not supported."
+related = ["compound_interest", "break_even", "cashflow_forecast", "loan_amortization"]
+
+[portfolio_stats]
+title = "Portfolio return and risk calculator"
+description = "Measure return, volatility, Sharpe ratio, worst drop, correlation and beta from a table of past prices, for each asset and for a weighted mix."
+intro = "Paste a table with a date column and one column of prices per fund or share. For each one, and for the mix of weights you choose, reset to those weights every period, it works out the return, how much it swung, the deepest fall and the date it recovered. It also shows how closely the assets move together and their beta against a benchmark column."
+uses = [
+  "You exported closing prices from your broker and want each fund's worst fall, with dates.",
+  "You want to see how a 60/40 mix would have behaved next to its two parts.",
+  "A finance assignment asks for Sharpe ratios and a correlation matrix from raw prices.",
+]
+ask = [
+  "My fund closed the last six months at 102, 98, 105, 91, 97 and 108. What was its worst drop, and has it recovered?",
+  "Using the daily prices in prices.csv, compare a mix of 60% stocks and 40% bonds with each one alone.",
+]
+limit = "Yearly figures assume daily prices, 252 a year, unless you say the table is weekly or monthly."
+related = ["stats_describe", "csv_stats", "inflation_adjust", "compound_interest"]
+
+[tax_bracket_estimate]
+title = "Income tax bracket calculator: US and Spain"
+description = "Estimate 2025 income tax bracket by bracket with the US federal or Spanish state scales, or your own table, and see marginal and effective rates."
+intro = "A higher bracket only taxes the part above the line, and this shows it. Give the taxable income, after deductions, and see how much falls in each bracket, the tax on each slice and the total. It includes the 2025 US federal brackets, single and married filing jointly, and Spain's state IRPF scales for general and savings income. Brackets of any other place can be typed in."
+uses = [
+  "You want to see how much of a raise falls in the next bracket.",
+  "You have a regional or foreign tax scale and need it applied to one income.",
+  "A class needs a worked example of marginal against effective rate.",
+]
+ask = [
+  "Show the 2025 US federal tax, bracket by bracket, on 85,000 of taxable income for a single filer.",
+  "Apply Spain's 2025 state scale to a general base of 42,000 euros with a personal minimum of 5,550.",
+]
+limit = "It is an estimate for 2025: credits and most deductions are left out, and the Spanish tables hold only the state half, without the regional one."
+related = ["inflation_adjust", "cashflow_forecast", "depreciation"]

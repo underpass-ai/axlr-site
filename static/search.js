@@ -26,7 +26,7 @@
     var out = text.substr(start, 180);
     return (start > 0 ? '…' : '') + out + (start + 180 < text.length ? '…' : '');
   }
-  function close() { list.hidden = true; input.setAttribute('aria-expanded', 'false'); active = -1; }
+  function close() { list.hidden = true; active = -1; }
   function render(q) {
     if (!index) return;
     q = q.trim();
@@ -42,7 +42,7 @@
           '</span><span class="r-text">' + esc(snippet(doc.body || doc.description, terms)) + '</span></a></li>';
       }).join('');
     }
-    list.hidden = false; input.setAttribute('aria-expanded', 'true'); active = -1;
+    list.hidden = false; active = -1;
   }
   function move(step) {
     var links = list.querySelectorAll('a');

@@ -1,8 +1,9 @@
 +++
 title = "The registry"
-description = "How registry.underpassai.com serves AXLR's signed tool catalog: a static signed index on S3 and CloudFront, a publish API with signed requests, an admin API behind mTLS, and a sandbox for tests."
+description = "How AXLR serves its signed catalog of agent tools: a static index, uploads that are scanned and tested in a sandbox, and a named reviewer."
 template = "page.html"
 [extra]
+seo_title = "A signed tool registry for AI agents · AXLR"
 eyebrow = "Registry"
 lead = "The registry is the catalog's write side: a serverless Rust service that takes signed uploads, scans and tests them, and publishes a static index the operator signs offline. Everything the console installs from is static."
 mermaid = true

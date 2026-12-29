@@ -1,0 +1,127 @@
+[clause_checklist]
+title = "Contract clause checklist"
+description = "Get the usual clauses of an NDA, lease, employment, services, sale, software or data processing contract, and see which ones a text never mentions."
+intro = "When you read a contract, what is absent is harder to see than what is there. Choose one of seven contract types and get its 14 to 20 usual clauses, each with its purpose and the questions a reviewer asks. Add the contract, in English or Spanish, and every clause is marked as found, with the sentence, or as missing."
+uses = [
+  "You received an NDA and want to know what to look for before reading it.",
+  "You are drafting a lease and want to see if repairs or the deposit were forgotten.",
+  "A provider sends a data processing agreement and you compare it with GDPR Article 28.",
+]
+ask = [
+  "Give me the clause checklist for a lease, with the questions to ask about each clause.",
+  "Read nda.txt and tell me which usual NDA clauses it does not seem to mention.",
+]
+limit = "It searches for words, so \"found\" does not mean the clause is good and \"missing\" may mean it is worded another way; it is not legal advice."
+related = ["consent_text_check", "gdpr_ropa_template", "license_compat", "diff_text"]
+
+[consent_text_check]
+title = "GDPR privacy notice checker"
+description = "Compare a privacy notice in English or Spanish with the items listed in GDPR Articles 13 and 14, and see which are found, partial or missing."
+intro = "Articles 13 and 14 of the GDPR list what a privacy notice has to tell people: who holds the data, why, on what legal basis, for how long, with whom it is shared, and their rights. Paste your notice and each point comes back with the sentence where it seems to appear, or marked as missing. Points that count only in some cases, such as transfers abroad, can be left out."
+uses = [
+  "Your newsletter form has three lines of small print and you wonder what they omit.",
+  "You are reviewing the Spanish version of a policy that was written in English.",
+  "The data came from a third party, so Article 14 applies and not Article 13.",
+]
+ask = [
+  "Check this notice against GDPR Article 13: The controller is Bright Ltd. Email hello@bright.example. We use your address to send our newsletter, with your consent.",
+  "Which rights are not mentioned in privacy_policy.md? We make no transfers outside the EU.",
+]
+limit = "It looks for key words and cannot judge whether a statement is true, clear or sufficient, so a high score is not proof of compliance."
+related = ["dpia_screening", "gdpr_ropa_template", "clause_checklist", "readability"]
+
+[deadline_calc]
+title = "Legal deadline calculator"
+description = "Work out the last day of a legal or administrative time limit from the counting rule you state: working days, months, August, holidays."
+intro = "The same \"20 days\" can end on different dates: some procedures skip weekends, some stop for the whole of August, and some move a last day that falls on a Sunday. You state the rule and the day of the notice, and this returns the final date, its weekday and how many days were skipped and why. Without a rule it refuses to answer."
+uses = [
+  "A notification arrives in late July and August does not count in that procedure.",
+  "A one-month period starts on 31 January and you wonder where it ends.",
+  "You want to compare the end date with and without the local holidays.",
+]
+ask = [
+  "I was notified on 20 July 2027. When do 20 working days end, counting from the next day, if weekends and all of August are excluded?",
+  "One month from 31 January 2026: what is the last day, if a weekend moves it to the next working day?",
+]
+limit = "It counts by the rule you give and is not legal advice; for Spanish civil courts, leave out every day from 24 December to 6 January, not only the 24th and the 31st."
+related = ["business_days", "holiday_table", "date_parse", "legislative_calendar"]
+
+[dpia_screening]
+title = "DPIA screening for GDPR Article 35"
+description = "See how many of the nine EU guideline criteria for a data protection impact assessment a project meets, and whether an Article 35(3) case may apply."
+intro = "Not every use of personal data calls for an impact assessment. The European guidelines (WP248) give nine signs of high risk, such as monitoring, sensitive data or vulnerable people, and say that two or more usually mean one is required. Describe the project or answer yes or no to each sign, and you get the count, the reason for the result and the three cases the GDPR names itself."
+uses = [
+  "Your company wants GPS in its delivery vans and someone asks about a DPIA.",
+  "You need a written reason why a mailing list was screened out.",
+  "A clinic plans a new system with patient data and wants a first look.",
+]
+ask = [
+  "Screen this project for a DPIA in Spain: GPS tracking of 40 delivery employees during their shifts.",
+  "We send a daily digest to a large-scale mailing list, and nothing else. How many WP248 criteria does that meet?",
+]
+limit = "A description is only searched for key words, so a sign worded another way counts as absent, and each national authority keeps its own list of cases to check; it is not legal advice."
+related = ["gdpr_ropa_template", "consent_text_check", "clause_checklist"]
+
+[gdpr_ropa_template]
+title = "GDPR Article 30 record of processing template"
+description = "Build a record of processing activities (ROPA) as a table, for a controller or a processor, in English or Spanish, with the missing fields marked."
+intro = "Payroll, customers, cameras, job applicants: a record of processing has one row for each and the same columns for all. Tell it what you know about every activity and it lays out the table with the items of GDPR Article 30, in Markdown and as data. Anything the article demands and you have not given is marked as missing. Items it asks for only \"where applicable\" or \"where possible\" are listed apart."
+uses = [
+  "A small company is asked for its record of processing and has nothing written.",
+  "You process data for clients and need the shorter record of a processor.",
+  "An old spreadsheet record has gaps and you want them listed by activity.",
+]
+ask = [
+  "Start a controller record for Bright Ltd, hello@bright.example. Payroll: to pay staff; employees' names, bank accounts and salaries; shared with the tax agency and the bank; kept 6 years.",
+  "Turn activities.csv into an Article 30 record in Spanish and tell me what is missing.",
+]
+limit = "It arranges what you tell it and cannot judge whether that is accurate, or whether your organisation is exempt; it is not legal advice."
+related = ["dpia_screening", "consent_text_check", "retention_schedule", "clause_checklist"]
+
+[legal_citation_format]
+title = "Legal citation formatter (Spain, EU, US)"
+description = "Write or read citations of Spanish laws (BOE), EU regulations and directives, ECLI numbers and US cases, with links for the Spanish and EU ones."
+intro = "Is it \"Regulation (EU) 2016/679\" or \"No 679/2016\"? The order of the numbers changed in 2015, and every system has traps like that. Give the parts of a citation and get it written out in full, or paste one and see what it contains. For EU acts and Spanish laws it adds the web addresses, and for the EU the CELEX number too."
+uses = [
+  "Your footnotes cite the same directive in three different ways.",
+  "Someone wrote only 32016R0679 and you want to know which law that is.",
+  "You cite Spanish laws often and want the BOE issue, date and pages in the right order.",
+]
+ask = [
+  "Which law is 32016R0679? Give me its name in Spanish and the link.",
+  "Read this citation and split it into its parts: Brown v. Board of Education, 347 U.S. 483 (1954)",
+]
+limit = "It looks nothing up, so a well-written citation of a law or a case that does not exist will still pass."
+related = ["citation_format", "bibtex_tools", "doi_isbn_validate"]
+
+[license_compat]
+title = "Open source licence compatibility checker"
+description = "See whether MIT, Apache, MPL, LGPL, GPL and other code can go together in a project under your licence, with the reason and the conditions."
+intro = "You want to ship your app under one licence and it includes libraries under five others. Name yours, or say \"proprietary\", and list theirs: each one comes back as compatible, conditional or incompatible, with the reason and the conditions to meet. The rules come from published sources, such as the FSF and the Apache Software Foundation. Copying code and linking to a library are treated apart where it matters."
+uses = [
+  "You want to add a GPL library to a product whose code is closed.",
+  "An Apache-2.0 dependency has to live in a GPL-2.0 project.",
+  "You are choosing a licence and want to test each option against your dependencies.",
+]
+ask = [
+  "Our app is proprietary. It links dynamically to an LGPL-2.1 library and includes MIT code. What are the conditions?",
+  "Read the licences in package-lock.json and check them against Apache-2.0.",
+]
+limit = "It knows 23 licences and refuses a list that contains any other, and it does not model dual licences or exceptions such as Classpath."
+related = ["license_detect", "sbom_check", "clause_checklist"]
+
+[retention_schedule]
+title = "Records retention schedule calculator"
+description = "Apply your own retention periods to a list of documents and see how long each is kept, which are past their date and which are on legal hold."
+intro = "An invoice may fall under a tax rule and a commercial one, each counted from a different day. Give your schedule and your list of records, and each one gets its end date from the rule that runs longest. The answer separates what is still within its period, what has passed it, what a legal hold keeps, and what no rule covers."
+uses = [
+  "The archive is full and you want to know which boxes have passed their period.",
+  "Two departments keep the same document for different times and you need one date.",
+  "A lawsuit freezes some files and they must not appear as ready to destroy.",
+]
+ask = [
+  "Our rule is to keep invoices 6 years from the end of the year. On 15 January 2027, is one from 10 March 2020 past its period?",
+  "Apply the periods in schedule.csv to records.csv as of today and list the records that no rule covers.",
+]
+limit = "It contains no legal periods: every period and starting date comes from you, and it cannot tell whether they are the ones the law sets."
+related = ["gdpr_ropa_template", "deadline_calc", "date_parse"]

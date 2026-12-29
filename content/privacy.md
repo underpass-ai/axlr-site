@@ -21,7 +21,7 @@ AXLR sends nothing to Underpass. Your model requests go to the provider you choo
 |:--|:--|
 | Cookies, analytics, tracking pixels | None |
 | Access logs | None: CloudFront standard logging is off |
-| Third parties your browser contacts | Google Fonts (`fonts.googleapis.com`, `fonts.gstatic.com`) for the typefaces, and, on pages with diagrams, jsDelivr (`cdn.jsdelivr.net`) for Mermaid. They receive your IP address and browser details under their own policies |
+| Third parties your browser contacts | Only on pages with diagrams: jsDelivr (`cdn.jsdelivr.net`) for Mermaid. It receives your IP address and browser details under its own policy |
 
 AWS processes each request (your IP address, the page, your browser's headers) to serve it, as any web host does.
 

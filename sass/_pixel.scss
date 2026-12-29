@@ -1,0 +1,37 @@
+// Boxes with corners in steps, drawn in the robot's pixels (3px). Bands of
+// --fill lie on bands of --edge, each a little shorter and thicker than the one
+// before. The border only keeps the room, and shows in forced colors.
+@mixin pixel {
+  --edge: #fff;
+  --fill: var(--ground);
+  --edge-ink: linear-gradient(var(--edge), var(--edge));
+  --fill-ink: linear-gradient(var(--fill), var(--fill));
+  border: 3px solid transparent;
+  background-color: transparent;
+  background-origin: border-box;
+  background-position: 50%;
+  background-repeat: no-repeat;
+}
+%pixel { @include pixel; }
+
+// Two steps: buttons, commands, fields. The mixin is for media queries.
+@mixin pixel-steps {
+  background-image: var(--fill-ink), var(--fill-ink), var(--edge-ink), var(--edge-ink), var(--edge-ink);
+  background-size:
+    calc(100% - 12px) calc(100% - 6px), calc(100% - 6px) calc(100% - 12px),
+    calc(100% - 12px) 100%, 100% calc(100% - 12px), calc(100% - 6px) calc(100% - 6px);
+}
+%pixel-box { @extend %pixel; @include pixel-steps; }
+
+// Five steps: cards.
+%pixel-card {
+  @extend %pixel;
+  background-image:
+    var(--fill-ink), var(--fill-ink), var(--fill-ink), var(--fill-ink),
+    var(--edge-ink), var(--edge-ink), var(--edge-ink), var(--edge-ink), var(--edge-ink);
+  background-size:
+    calc(100% - 30px) calc(100% - 6px), calc(100% - 18px) calc(100% - 12px),
+    calc(100% - 12px) calc(100% - 18px), calc(100% - 6px) calc(100% - 30px),
+    calc(100% - 30px) 100%, calc(100% - 18px) calc(100% - 6px),
+    calc(100% - 12px) calc(100% - 12px), calc(100% - 6px) calc(100% - 18px), 100% calc(100% - 30px);
+}

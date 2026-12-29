@@ -1,0 +1,191 @@
+[beam_load]
+title = "Beam deflection and bending moment calculator"
+description = "Work out reactions, shear, bending moment and deflection for a cantilever or a beam on two supports, in SI or imperial units."
+intro = "Describe the beam: its length, how it is held, and the loads on it, whether single forces, uniform loads or loads that grow along the span. You get the support reactions, the shear and moment along the beam, and where each peaks. Add the stiffness (E and I) and it gives the slope and the sag too. Mixed loads and overhangs, where the usual one-line formulas stop working, are solved the same way."
+uses = [
+  "You are checking a statics exercise and want every reaction and moment, not only the final figure.",
+  "A shelf or bench carries two weights off centre and no table formula fits.",
+  "You need to see how much a longer overhang changes the deflection at its tip.",
+]
+ask = [
+  "A 4 m beam rests on both ends with a 2 kN load 1.5 m from the left. E is 11 GPa and I is 1.2e-5 m^4. What are the reactions, the maximum moment and the deflection?",
+  "Take the beam in problem3.txt and give me the shear and moment every half metre.",
+]
+limit = "It is elastic beam theory, not a structural design check: it says nothing about strength, stability, safety factors or building codes."
+related = ["unit_convert", "sympy_solve", "matrix_ops"]
+
+[chess_fen_validate]
+title = "Chess FEN validator"
+description = "Check that a chess FEN is well formed and its position breaks no rule. Get the errors explained, a board diagram and the material count."
+intro = "Give it a FEN string and it checks the six fields, then the position itself: one king a side, pawns off the first and last rank, castling rights that match the board, and no side left in check on the wrong turn. It explains the errors it finds and, when the board itself can be read, adds a text diagram and the material balance."
+uses = [
+  "A chess site or engine rejects your FEN and does not say why.",
+  "You are importing puzzles or positions and want the broken ones listed.",
+  "You need a text diagram of a position for notes or a report.",
+]
+ask = [
+  "Is this FEN valid: rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+  "Check every FEN in puzzles.txt and tell me which ones are broken and why.",
+]
+limit = "A valid answer means the position breaks none of the rules it checks, not that a real game reached it."
+related = ["regex_test", "unicode_tools"]
+
+[cooking_unit_convert]
+title = "Cooking unit and oven temperature converter"
+description = "Convert cups, spoons, fluid ounces, millilitres, grams and ounces, and oven heat between °C, °F and gas marks, for US, metric or UK cups."
+intro = "A cup is 236.6 ml in an American recipe, 250 in an Australian one and 284 in an old British one, so a conversion that does not say which cup it means can be a fifth out. This one always states the definition it used. It also turns gas marks into degrees with the usual UK cookery table, and volume into weight when you give the density."
+uses = [
+  "An American recipe lists cups and your measuring jug only shows millilitres.",
+  "Your grandmother's recipe says gas mark 6 and your oven has degrees.",
+  "You are publishing a recipe and want US and metric amounts that agree.",
+]
+ask = [
+  "How many millilitres are 2 1/2 US cups, and what is gas mark 6 in Celsius?",
+  "Rewrite the amounts in brownies.txt in metric. They are US cups and spoons.",
+]
+limit = "Water is the only ingredient with a built-in weight, so turning a cup of flour or sugar into grams needs a density from you."
+related = ["recipe_scale", "unit_convert", "nutrition_totals"]
+
+[dice_roll_seeded]
+title = "Dice roller and probability calculator"
+description = "Roll dice written as 2d6+3 or 4d6dl1 and get the exact odds: every total, the average and the chance of reaching a target number."
+intro = "Write the dice the way players do, 2d6+3 or 2d20kh1 for advantage, and get the exact chance of every total, not an estimate from thousands of throws. Dropped dice and Fudge dice are covered, and exploding dice up to eight explosions per die. Give a seed and it also rolls, showing each die; the same seed always repeats the same roll, so anyone can check it."
+uses = [
+  "You run a role-playing game and want to know how hard a target number really is.",
+  "You are designing a board game and must choose between 3d6 and 2d10.",
+  "Players in different places need a roll that everyone can repeat and verify.",
+]
+ask = [
+  "What are the odds of rolling 30 or more with 8d6?",
+  "Roll 2d20kh1+5 with the seed \"session 12\" and tell me the chance of getting at least 17.",
+]
+limit = "Without a seed it rolls nothing, and it gives no odds when dice both explode and are dropped, or for very large pools with drops."
+related = ["prob_dist", "name_generator", "exact_calc"]
+
+[eisenhower_matrix]
+title = "Eisenhower matrix from a task list"
+description = "Sort a to-do list by urgent and important into do, schedule, delegate and eliminate, and get an ordered plan with the reason for each task."
+intro = "Hand over your tasks with whatever you know about them: a due date, a score from 1 to 5, a plain yes or no for urgent and important, how long it takes. Each one lands in a box of the matrix with the reason written next to it, and the list comes back in order, by box, then due date, then the shortest job first. The same input always sorts the same way."
+uses = [
+  "Monday starts with thirty open tasks and you cannot see which three come first.",
+  "A team disagrees on priorities and wants one written rule applied to everything.",
+  "You want the matrix as a Markdown table to paste into your weekly notes.",
+]
+ask = [
+  "Today is 2026-11-02. Sort these: rent, importance 5, due tomorrow; renew passport, importance 4, due 20 December; reorganise the photo folder, importance 1.",
+  "Read todo.md, put everything into an Eisenhower matrix and count as urgent whatever is due within 5 days.",
+]
+limit = "A task with no importance given counts as not important, so it ends up under delegate or eliminate until you score it."
+related = ["habit_streaks", "business_days", "ics_generate"]
+
+[habit_streaks]
+title = "Habit streak calculator"
+description = "Turn a list of dates into current and longest streaks, completion rates and missed days, for daily, weekday or times-per-week habits."
+intro = "All it needs is the days you did the thing and how often you meant to do it: every day, Monday to Friday, certain weekdays, or three times a week. It counts the streak you are on, your longest one, the share of planned days you kept and the ones you missed. A rest day in the plan does not break a streak, and neither does today if it is not over yet."
+uses = [
+  "You log gym days in a notes file and want the streak without installing an app.",
+  "You are leaving a habit tracker and need to recount years of exported dates.",
+  "You promised three runs a week and want to know in how many weeks you managed it.",
+]
+ask = [
+  "I want to train three times a week. I went on 2, 4, 6, 9, 11 and 12 November 2026. As of the 15th, what is my streak?",
+  "Read reading-log.csv and give me my longest streak and the days I missed this month.",
+]
+limit = "It sees days, not amounts: five minutes and two hours count the same, and holidays or sick days cannot be marked as pauses."
+related = ["eisenhower_matrix", "srs_schedule", "csv_query"]
+
+[ohms_law]
+title = "Ohm's law and resistor circuit calculator"
+description = "Get voltage, current, resistance and power from any two of them, reduce series and parallel resistors, check voltage dividers and size LED resistors."
+intro = "Four jobs that come up at any workbench. Two known values give the other two. A network typed as 100 + (220 || 330) + 1k collapses to one resistance. A voltage divider is worked out with and without the load that pulls it down. An LED gets its series resistor and the heat that resistor gives off. You can type values as they are printed, 4k7 or 20 mA."
+uses = [
+  "You are wiring three LEDs to 12 V and need the resistor value.",
+  "A sensor gives 5 V, your board takes 3.3 V, and you want to check two resistors.",
+  "Your homework has a nest of parallel resistors and you want to check the total.",
+]
+ask = [
+  "What resistor do I need for three 3.2 V LEDs in series at 20 mA from a 12 V supply?",
+  "Read the input voltage and the two resistors in divider.txt and tell me the output voltage with a 10k load.",
+]
+limit = "It treats every circuit as direct current with ideal resistors, so capacitors, coils, mains AC effects and part tolerances are left out."
+related = ["resistor_color", "unit_convert", "physics_constants"]
+
+[recipe_scale]
+title = "Recipe scaling calculator"
+description = "Scale a recipe up or down by servings, by a factor or to the flour you have left, with amounts rounded to what a cup or spoon can measure."
+intro = "Paste the ingredient list as it is written, fractions included. Say 4 servings to 10, or that you have 800 g of flour, and every line is multiplied exactly and then rounded to something you can measure: quarter and third cups, half tablespoons, whole grams. Where 3/8 of a cup makes no sense it says 6 tablespoons, and half an egg gets a note instead of a silent guess."
+uses = [
+  "Ten people are coming and the recipe serves four.",
+  "You have 800 g of flour and want the rest of the dough to match.",
+  "A bakery formula for 60 rolls has to become a batch for six.",
+]
+ask = [
+  "Scale this from 4 to 10 servings: 2 cups flour, 3 eggs, 3/4 cup sugar, 1 tsp baking powder.",
+  "I only have 800 g of flour. Adjust everything in bread.txt to that.",
+]
+limit = "Only the ingredients change: baking time, tin size and how much raising agent a bigger batch needs do not scale in a straight line."
+related = ["cooking_unit_convert", "nutrition_totals", "unit_price_compare"]
+
+[resistor_color]
+title = "Resistor colour code calculator"
+description = "Read the colour bands of a 3, 4, 5 or 6 band resistor as ohms and tolerance, get the bands for a value, or find the nearest standard value."
+intro = "Yellow, violet, orange, gold: 47 kΩ, give or take 5 %, so anything from 44.65 to 49.35 kΩ. Name the bands and that is what you get back. It works the other way too, from 4k7 to the colours to look for in the drawer, and when your sums end in 37 kΩ it tells you which values are actually made on either side."
+uses = [
+  "You have a loose resistor in your hand and no multimeter nearby.",
+  "Your calculation gives an odd value and you need the closest one in the E12 or E24 series.",
+  "You are sorting a mixed bag of parts and want each colour code turned into ohms.",
+]
+ask = [
+  "What is a resistor with yellow, violet, orange and gold bands?",
+  "I need 37k. What is the nearest E12 value, and what colours will it have?",
+]
+limit = "It takes the bands in the order you give them, so a resistor read from the wrong end can give a wrong value, often with no warning."
+related = ["ohms_law", "color_tools", "unit_convert"]
+
+[sudoku_solve]
+title = "Sudoku solver and uniqueness checker"
+description = "Solve 4x4, 6x6, 9x9 and 16x16 sudokus, learn whether the puzzle has one solution, several or none, and get a hint of its difficulty."
+intro = "Type the grid row by row with a dot for each empty cell. Back comes the filled grid and, more useful if you make puzzles, whether that answer is the only one. When there are two, it shows both and marks the cells where they differ. A repeated number is reported by row, column or box. It also says how hard a person would find it, from easy singles to guessing."
+uses = [
+  "You are stuck on the newspaper sudoku and want to check it was copied down right.",
+  "You write puzzles for a class or a magazine and each must have exactly one answer.",
+  "You have a folder of grids and want them ordered by difficulty.",
+]
+ask = [
+  "Solve this sudoku and tell me if the answer is unique: 53..7....6..195....98....6.8...6...34..8.3..17...2...6.6....28....419..5....8..79",
+  "Check every grid in puzzles.txt and list the ones with more than one solution.",
+]
+limit = "Classic rules only: diagonal, killer and jigsaw sudokus have extra rules it ignores, so it may give a wrong grid or report several answers."
+related = ["crossword_fill", "wordle_helper", "chess_fen_validate"]
+
+[unit_price_compare]
+title = "Unit price comparison calculator"
+description = "Compare packs of different sizes, units and offers such as 3 for 2 or 20% off, ranked by price per kilo, litre or item."
+intro = "Three packs of coffee, three sizes, one with a 3 for 2 sticker: the shelf label rarely settles it. Give the price, size and offer of each and they come back ranked by what a kilo, a litre or a single item really costs, with the percentage the others charge on top. Grams mix with ounces and litres with gallons, and multipacks are counted item by item."
+uses = [
+  "The big pack looks cheaper but the small one is on offer.",
+  "One shop prices by the pound, another by the kilo, and you want to compare them.",
+  "You buy supplies for an office and have six quotes in six pack sizes.",
+]
+ask = [
+  "Which coffee is cheapest per kilo: 400 g for 3.20, 1 kg for 7.50, or 250 g for 2.40 with 3 for 2?",
+  "Compare the offers in quotes.csv by price per litre and show how much more each one costs than the cheapest.",
+]
+limit = "Write prices with a point, as in 2.50: a decimal comma is ignored, so 2,50 is read as 250 with no warning."
+related = ["cooking_unit_convert", "recipe_scale", "expense_split", "fx_convert"]
+
+[wordle_helper]
+title = "Wordle helper and next-guess finder"
+description = "Enter your Wordle guesses and their colours to see which words are still possible and which next guess would narrow them down the most."
+intro = "Tell it what you played and the green, yellow and grey squares you got. It keeps only the words that would have produced exactly those colours, double letters included, which is where working it out in your head goes wrong. Then it ranks the next guesses by how much each is expected to tell you, even when the best one cannot be the answer itself."
+uses = [
+  "You are on guess four with two green letters and no idea.",
+  "You cannot tell why one E went yellow and the other grey.",
+  "You are writing a word game and need the right colours for repeated letters.",
+]
+ask = [
+  "I played CRANE and got grey, grey, yellow, grey, green. What could it be, and what should I try next?",
+  "Which colours would SPEED get if the answer were ABIDE?",
+]
+limit = "Its 3,438 words are a general English list, not the game's own, so now and then the real answer will not be in it."
+related = ["anagram_wordplay", "crossword_fill", "sudoku_solve"]

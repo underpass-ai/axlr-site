@@ -1,8 +1,9 @@
 +++
 title = "Install AXLR"
-description = "Download the AXLR release for Linux, macOS or Windows, verify it, and let the setup assistant configure a model (OpenRouter or a local server) and install and connect KMP and MADE."
+description = "Download and verify AXLR, pick a model from OpenRouter or a local server, and let setup install its memory (KMP) and its workflows (MADE)."
 template = "page.html"
 [extra]
+seo_title = "Install AXLR on Linux, macOS and Windows"
 eyebrow = "Install"
 lead = "One archive per platform carries the three binaries: axlr-tui (the console), axlr-serve (the mTLS service) and axlr (the JSON worker). The first launch of the console runs a setup assistant that picks a model and, on Linux and Apple-silicon macOS, installs and connects KMP and MADE."
 +++

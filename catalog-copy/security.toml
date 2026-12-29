@@ -1,0 +1,127 @@
+[cert_inspect]
+title = "SSL certificate decoder (PEM, X.509)"
+description = "See what a TLS certificate says: who it is for, who issued it, the host names it covers, its key and how many days are left before it expires."
+intro = "A certificate file is a block of letters that says nothing to the eye. Paste the PEM text with a reference date and you get its owner, issuer, serial number, dates, covered names, fingerprint and key size. It warns when fewer than 30 days are left, when an RSA key is under 2048 bits, when the signature is an old SHA-1 or MD5 one, and when no host names are listed."
+uses = [
+  "The browser says a site's certificate is not valid and you want to see why.",
+  "You keep several certificates on a server and need to know which one runs out first.",
+  "A new certificate has arrived and you want to check its names before installing it.",
+]
+ask = [
+  "Counting from 1 October 2027, how many days are left on the certificate in server.pem?",
+  "Which host names does this certificate cover, and what size is its key? I paste it below.",
+]
+limit = "A status of \"valid\" speaks only of the dates: it does not check who signed the certificate, whether it was revoked or whether it matches your site."
+related = ["jwt_decode", "csp_lint", "hash_verify"]
+
+[csp_lint]
+title = "Content Security Policy (CSP) checker"
+description = "Paste a Content-Security-Policy header and get its weak points by severity, from unsafe-inline to a missing semicolon, each with a suggested fix."
+intro = "A CSP can look strict and still let injected scripts run, because one keyword cancels another and some directives have no fallback. This reads the header the way a current browser does and lists what is open: inline scripts, wildcards, hosts known to be a way around the policy, missing directives and typing mistakes. The checks follow Google's CSP Evaluator."
+uses = [
+  "You are about to publish a site's first policy and want a second look at it.",
+  "A security audit says your CSP is weak and gives no detail.",
+  "A directive seems to be ignored and you suspect a missing quote or semicolon.",
+]
+ask = [
+  "What is wrong with this policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net",
+  "Check the CSP in nginx.conf, which we send as report-only, and list the serious problems first.",
+]
+limit = "It reads the text of the policy and never visits the site, so it cannot tell whether your nonces really change on every response."
+related = ["secrets_scan", "cert_inspect", "dockerfile_lint"]
+
+[hash_verify]
+title = "Checksum calculator: SHA-256, MD5 and HMAC"
+description = "Work out the hash of a file or a text and compare it with the checksum you were given. Covers MD5, SHA-1, SHA-2, SHA-3, BLAKE2 and HMAC with a key."
+intro = "Download pages often print a long code next to the file, and comparing 64 characters by eye is where mistakes slip in. Give the file and that code: it calculates the hash and says whether they match, choosing the algorithm from the length of the code. Without a code to compare, it gives you the hash. With a key, it computes an HMAC."
+uses = [
+  "You downloaded an installer and want to check it against the checksum on the website.",
+  "A webhook signature does not match and you need to recompute its HMAC.",
+  "Two files have the same name and you want to know whether they are identical.",
+]
+ask = [
+  "Is 5d41402abc4b2a76b9719d911017c592 the MD5 of the word hello?",
+  "Does installer.dmg match the SHA-256 I copied from the download page?",
+]
+limit = "It takes a 64-digit code for SHA-256: if yours is SHA3-256 or BLAKE2s, name the algorithm or a good file will be reported as a mismatch."
+related = ["file_hash_tree", "totp_generate", "cert_inspect"]
+
+[jwt_decode]
+title = "JWT decoder: read a token's claims"
+description = "Open a JSON Web Token and read its header, its claims and its dates in UTC, see whether it had expired at a given time, and spot risky settings."
+intro = "An access token is three pieces of encoded text, and the answer to a failed login is often inside. This decodes the header and the claims, writes the issue and expiry times as dates, and tells you whether the token was good at the moment you name. It also points out trouble, such as \"alg none\", a missing expiry or a key carried in the token itself."
+uses = [
+  "An API answers 401 and you want to see if the token has expired.",
+  "You need to check which user, audience or permissions a login service put in its token.",
+  "You are reviewing how an application issues tokens and look for unsafe headers.",
+]
+ask = [
+  "Had this token expired on 1 March 2026? eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI0MiIsImV4cCI6MTc2NzIyNTYwMH0.avEUunwix9c43gF-Kt_5cnsHEj3_k6l_ELq7KrNrFmU",
+  "Decode the token in response.txt and tell me who it was issued to and how long it lasts.",
+]
+limit = "It does not verify the signature, so a forged token decodes just as well as a genuine one."
+related = ["totp_generate", "hash_verify", "secrets_scan", "cert_inspect"]
+
+[password_entropy]
+title = "Password strength and entropy checker"
+description = "Estimate how hard a password is to guess, in bits and in cracking time, and see what weakens it: common passwords, dates, keyboard runs or repeats."
+intro = "Length and symbols alone can make Summer2024! look strong, although it is a common password with a year attached. This looks for those habits, subtracts what each one saves an attacker, and estimates the time needed at four guessing speeds, from a login page to a graphics card. The report never repeats the password, only the type and position of each weakness."
+uses = [
+  "A sign-up form accepts a password and you doubt that it deserves the green bar.",
+  "You are writing a password policy and want figures for a few typical examples.",
+  "You want to see how much a name or a birth year weakens a password.",
+]
+ask = [
+  "How long would a password like Summer2024! last against an attacker?",
+  "How much weaker is Marta1985 if the attacker knows the person is called Marta?",
+]
+limit = "It has no dictionary of ordinary words, so a phrase like \"correct horse battery staple\" scores higher than it should."
+related = ["totp_generate", "secrets_scan", "hash_verify"]
+
+[sbom_check]
+title = "SBOM checker for CycloneDX and SPDX"
+description = "Check a software bill of materials in JSON: missing required fields, components without version or licence, broken references and NTIA minimum elements."
+intro = "Build tools write these files by the thousand lines, and a gap goes unseen until a customer rejects one. Give it a CycloneDX (1.4 to 1.6) or SPDX (2.2, 2.3) file and it lists the errors with their place, the components that lack a version, package URL or licence, how many lack a supplier, the duplicates, and how often each licence is named, with unknown and outdated names marked."
+uses = [
+  "A customer asks for an SBOM and you want to find the gaps before they do.",
+  "You are comparing two generators and need to see which one leaves more fields empty.",
+  "Legal wants to know which licences are named in a product's SBOM.",
+]
+ask = [
+  "Does app.spdx.json, in SPDX 2.3, use old licence names such as GPL-2.0?",
+  "Check sbom.json and list the components with no version or no licence.",
+]
+limit = "A valid result means that the required fields are there and well formed: it does not look for vulnerabilities or say whether the licences are compatible."
+related = ["license_compat", "license_detect", "semver_tools", "json_schema_check"]
+
+[secrets_scan]
+title = "Secret scanner for code and config files"
+description = "Find API keys, access tokens and private keys left in a file, with the line and column of each one, showing only its first four characters."
+intro = "Keys end up in config files, logs and pasted snippets, and once shared they have to be replaced. This searches the text for the shapes of known credentials, among them AWS, GitHub, GitLab, Slack, Stripe and Google ones, and for random-looking values assigned to names like token or password. The report hides the rest of each key, so it is safer to pass on."
+uses = [
+  "You are about to make a repository public and want to check its config files.",
+  "Before pasting a log into a support ticket, you want to be sure it holds no token.",
+  "You inherited a project and suspect there are keys written in the code.",
+]
+ask = [
+  "Is there a key in this line? aws_access_key_id = AKIAIOSFODNN7EXAMPLE",
+  "Scan config.yml, .env and deploy.sh for anything I should not publish.",
+]
+limit = "No findings does not mean no secrets: a short password such as hunter2, or a key that is encoded or split over two lines, goes unseen."
+related = ["env_example", "gitignore_gen", "dockerfile_lint", "jwt_decode"]
+
+[totp_generate]
+title = "TOTP and HOTP code generator (2FA)"
+description = "Compute the six-digit code an authenticator app would show for a secret at a given time, or check a code and see how many steps it is off."
+intro = "Give it the setup key of a two-step login and a moment, and it returns the code for that moment, when it starts and ends, and the seconds left. Give it a code as well and it says whether it fits, or whether it belongs to the step before or after, which usually means that a clock is wrong. Counter-based codes (HOTP) work too."
+uses = [
+  "You are building a two-step login and need known codes to test it against.",
+  "Users say their codes are rejected and you suspect the server's clock.",
+  "A device uses eight digits, SHA-256 or 60-second steps, and you need to reproduce its codes.",
+]
+ask = [
+  "What code does the test key GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ give at 10:00:00 UTC on 29 December 2026?",
+  "With that same key, was 596414 a good code at 10:00:40 UTC, or did it belong to the step before?",
+]
+limit = "It never reads the clock: the code is for the time stated in the request, and if that time is off by a minute the code will not work."
+related = ["password_entropy", "jwt_decode", "hash_verify", "qr_generate"]

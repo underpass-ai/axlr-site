@@ -1,0 +1,175 @@
+[arxiv_lookup]
+title = "arXiv paper search and metadata"
+description = "Search arXiv or look up papers by id. Returns the title, authors, abstract, dates, categories, DOI and PDF link of each paper."
+intro = "Hand it an arXiv id, a list of ids, or a search by title, author or category. For each paper you get the facts on its arXiv page: the version, the day it was first submitted, the abstract, the journal reference if there is one, and the links. It makes one request to arXiv and needs no key."
+uses = [
+  "Your notes are full of arXiv ids and you need titles and authors.",
+  "You want the newest submissions in one category, latest first.",
+  "A reference only says hep-th/9711200 and you wonder what it is.",
+]
+ask = [
+  "Find arXiv papers by Vaswani with attention in the title.",
+  "Get the abstract and the PDF link of arXiv 1706.03762.",
+]
+limit = "It returns the abstract and the links, not the text of the paper, and at most 50 results per call."
+related = ["doi_lookup", "bibtex_tools", "citation_format"]
+
+[bibtex_tools]
+title = "BibTeX cleaner and duplicate finder"
+description = "Clean a .bib file: remove duplicate entries, rename the keys to one style, list the required fields that are missing and get tidy BibTeX back."
+intro = "A bibliography that grew over years holds the same paper twice, keys like smith2 and ref_new, and articles with no journal. Paste the file and it merges the duplicates, renames each key to author, year and first word of the title, and tells you which entries are incomplete. Every removal is listed with its reason."
+uses = [
+  "Three co-authors joined their .bib files and half the papers appear twice.",
+  "The thesis is due and you want every incomplete reference in one list.",
+  "Your citation keys follow four different habits and you want one.",
+]
+ask = [
+  "Clean up references.bib: remove the duplicates and tell me what is missing.",
+  "Tidy this entry: @article{a, author = {Ada Lovelace}, title = {Notes on the engine}, year = 1843}",
+]
+limit = "Titles in Cyrillic, Greek, Chinese or another non-Latin script are compared only by their Latin letters and digits, so duplicates can be missed and different works merged."
+related = ["citation_format", "doi_lookup", "doi_isbn_validate", "latex_table"]
+
+[chem_formula]
+title = "Molar mass calculator"
+description = "Work out the molar mass of a chemical formula, its atom counts and the mass percent of each element. Reads brackets, hydrates and ions."
+intro = "Write the formula as it appears on the bottle, such as CuSO4·5H2O or K4[Fe(CN)6]. It counts the atoms inside every bracket, adds up the IUPAC standard atomic weights and returns grams per mole, with the share of each element. You can send up to 100 formulas in one go."
+uses = [
+  "You are weighing out a hydrate and the water has to count.",
+  "A problem asks for the percentage of iron in Fe2O3.",
+  "A stock list needs the molar mass of every compound in it.",
+]
+ask = [
+  "What is the molar mass of copper sulfate pentahydrate, CuSO4·5H2O?",
+  "How much of Fe2O3 is iron, by mass?",
+]
+limit = "Write the charge of an ion with a caret, as in SO4^2-, because SO42- is read as 42 oxygen atoms."
+related = ["unit_convert", "physics_constants", "unit_lab_convert", "rounding_report"]
+
+[citation_format]
+title = "Citation generator: APA, MLA, Chicago, IEEE"
+description = "Turn BibTeX or CSL-JSON, the format Zotero exports, into a reference list in APA 7, MLA 9, Chicago author-date, IEEE or Vancouver."
+intro = "Each style has its own rules for how many authors to name, how to shorten pages 284-287 and where the year goes. Give your references once and ask for the style by name. APA, MLA and Chicago lists come back sorted by author, while IEEE and Vancouver are numbered in your order. You get plain text, and Markdown with italics."
+uses = [
+  "A medical journal wants the references in Vancouver and your Zotero library is set to APA.",
+  "You wrote the paper in Word and only have the BibTeX entries.",
+  "A course moves from MLA to Chicago and the reading list must follow.",
+]
+ask = [
+  "Format the references in library.bib as APA 7.",
+  "Give me this in Vancouver: James D. Watson and Francis H. C. Crick, Molecular structure of nucleic acids, Nature, 1953, volume 171, issue 4356, pages 737-738.",
+]
+limit = "Titles keep the capitals you give them, and in BibTeX, accents written as LaTeX codes and @string abbreviations are printed as they are."
+related = ["bibtex_tools", "doi_lookup", "legal_citation_format"]
+
+[data_dictionary]
+title = "CSV data dictionary generator"
+description = "Describe every column of a CSV: type, missing values, range and examples. Get a draft data dictionary in Markdown and JSON to complete."
+intro = "Someone sends you a CSV with forty columns and no explanation. It reads the file and says what each column holds: whole numbers, dates and their format, categories, e-mail addresses, codes with leading zeros. The draft is a table with the description left blank, because only a person knows what the data means."
+uses = [
+  "A repository asks for a codebook before it accepts your dataset.",
+  "A new colleague inherits a table whose column names explain nothing.",
+  "You want to see gaps and columns that never change before the analysis.",
+]
+ask = [
+  "Write a data dictionary for survey_2024.csv.",
+  "Describe the columns of this CSV: id,joined,country / 1,2024-01-15,ES / 2,2024-02-29,ES / 3,,FR",
+]
+limit = "Types are guessed from the text, so a category coded as 1, 2, 3 gets the type whole number, at best with a hint that it is a category."
+related = ["csv_stats", "csv_query", "csv_json_convert", "encoding_detect"]
+
+[dna_tools]
+title = "DNA reverse complement and translation"
+description = "Get the reverse complement, GC content, protein translation, open reading frames or molecular weight of a DNA or RNA sequence."
+intro = "Paste one sequence from a FASTA file, or the numbered sequence lines of a GenBank record: FASTA headers, spaces and numbering are ignored. The default answer has the reverse complement, base counts, GC percentage, the protein in the first frame and the molecular weight. On request it translates all six frames or searches them for open reading frames."
+uses = [
+  "You are about to order a primer and want its reverse complement checked.",
+  "You sequenced a fragment and ask which frame has no early stop.",
+  "A sequence has letters such as N or R and your script stops on them.",
+]
+ask = [
+  "Give me the reverse complement of GATTACAGATTACA.",
+  "Translate ATGGCCATTGTAATGGGCCGCTGAAAGGGTGCCCGATAG in all six frames.",
+]
+limit = "It knows only the standard genetic code, so a mitochondrial gene can come out with wrong amino acids."
+related = ["chem_formula", "regex_test", "experiment_power"]
+
+[doi_isbn_validate]
+title = "ISBN, ISSN and DOI validator"
+description = "Check the final digit of an ISBN, ISSN or ISMN and the form of a DOI, one or a thousand at a time. Converts ISBN-10 to ISBN-13 and back."
+intro = "The last digit of an ISBN is worked out from the others, which is how a typing mistake shows. It checks that digit, says which one it expected and returns the number without hyphens. Journals (ISSN), printed music (ISMN) and DOIs pasted as links are recognised without you naming the type."
+uses = [
+  "A library import fails because some ISBNs were typed by hand.",
+  "A bookshop form wants 13 digits and your old copy shows 10.",
+  "One reference list writes its DOIs in three different ways.",
+]
+ask = [
+  "Is 978-0-306-40615-8 a valid ISBN?",
+  "Convert ISBN 0-306-40615-2 to 13 digits.",
+]
+limit = "Valid means the number is well formed, not that the book, journal or article exists."
+related = ["doi_lookup", "citation_format", "bibtex_tools"]
+
+[doi_lookup]
+title = "DOI lookup and APA reference"
+description = "Find what a DOI points to: title, authors, journal, date, volume and pages from Crossref, plus an APA 7 reference ready to copy."
+intro = "A DOI identifies an article but says nothing about it. Paste one, bare or as a link, and it asks Crossref for the record that the publisher deposited, sorts the fields and writes the reference in plain text and HTML. No key is needed, and your e-mail address is sent only if you add it."
+uses = [
+  "Your notes hold a bare DOI and you have to cite the article.",
+  "You need the volume and pages without opening the publisher's site.",
+  "A saved PDF shows no year, only a DOI in the footer.",
+]
+ask = [
+  "Give me the APA reference for 10.1037/ppm0000185.",
+  "Who wrote https://doi.org/10.1038/nature14539, and in which journal?",
+]
+limit = "Crossref does not hold every DOI: many datasets are registered with DataCite and come back as not found."
+related = ["citation_format", "doi_isbn_validate", "arxiv_lookup", "bibtex_tools"]
+
+[experiment_power]
+title = "Sample size and power calculator"
+description = "Find how many subjects an experiment needs, the power of the size you have, or the smallest effect it can detect, for t tests and proportions."
+intro = "With too few subjects a real effect goes unseen; with too many you spend time and money for nothing. State the difference you care about, the spread, the significance level and the power you want. It returns the size of each group and the power that size really reaches, and it reproduces published examples from Cohen and from R."
+uses = [
+  "A grant form asks you to justify the number of participants.",
+  "You plan an A/B test and want to know how much traffic it takes.",
+  "A study found no difference and you ask what it could have detected.",
+]
+ask = [
+  "How many visitors per page do I need to detect a rise from 5 % to 6.5 % with 80 % power?",
+  "I can test 20 people before and after. What is the smallest effect I can detect?",
+]
+limit = "It makes no allowance for people who drop out, so the size it gives is the number who must finish."
+related = ["hypothesis_test", "sampling_plan", "prob_dist"]
+
+[physics_constants]
+title = "Physical constants lookup, CODATA 2022"
+description = "Look up any of 355 physical constants by name or keyword, or the common ones by symbol, with the unit, the uncertainty and whether the value is exact."
+intro = "The constants printed in an old textbook have been revised since. This carries the whole CODATA 2022 list from NIST, with every digit as published, and searches it offline. Ask for G, the electron mass or a few words of the name, and you get the value, the unit and the short form physicists write, such as 9.1093837139(28)e-31."
+uses = [
+  "Your simulation has a constant typed in and a reviewer asks for its source.",
+  "An error budget needs the uncertainty of G, not only its value.",
+  "You forget which constants became exact with the 2019 SI.",
+]
+ask = [
+  "What is the electron mass, with its uncertainty?",
+  "Give me the value of the Boltzmann constant and tell me if it is exact.",
+]
+limit = "It does not combine constants or convert their units: each one comes in the unit that NIST prints."
+related = ["unit_convert", "exact_calc", "rounding_report", "chem_formula"]
+
+[prisma_counts]
+title = "PRISMA 2020 flow diagram generator"
+description = "Work out the numbers of a PRISMA 2020 flow diagram from your screening counts, check that they add up and get the box texts and a flowchart."
+intro = "Readers of a systematic review add up the boxes, and one late exclusion is enough to break the sum. Give the records found in each database, the duplicates and the exclusions with their reasons. It fills in every stage between them, points to the step that does not add up, and writes the boxes in the template's wording with a Mermaid chart."
+uses = [
+  "You are writing up a review and still need the flow diagram.",
+  "Your screening log has one decision per record and you want the totals.",
+  "A referee says the numbers in the diagram do not match the text.",
+]
+ask = [
+  "PubMed gave 412 records and Scopus 365. We removed 198 duplicates, excluded 487 on screening, could not get 4 reports and excluded 70 on full text. Fill in the PRISMA diagram.",
+  "Make the PRISMA diagram from the decisions in screening_log.csv.",
+]
+limit = "It covers new reviews only; the PRISMA template for updating an earlier review is not drawn."
+related = ["bibtex_tools", "arxiv_lookup", "csv_query"]

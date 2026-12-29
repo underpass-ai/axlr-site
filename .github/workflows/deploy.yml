@@ -43,6 +43,11 @@ jobs:
       - name: Check links and wording
         run: python3 scripts/check.py
 
+      # Only on pull requests: a tool that leaves the catalog must not stop the daily deploy.
+      - name: Check the words of the tool pages
+        if: github.event_name == 'pull_request'
+        run: python3 scripts/copy_check.py
+
       - name: AWS credentials
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: aws-actions/configure-aws-credentials@v4
@@ -68,6 +73,11 @@ jobs:
           distribution=$(out DistributionId)
           aws s3 sync public/ "s3://$bucket/" --delete --only-show-errors \
             --cache-control 'public, max-age=300, s-maxage=86400'
+          # The CLI leaves the charset out, and agents read these as they come.
+          aws s3 cp public/ "s3://$bucket/" --recursive --exclude '*' --include '*.md' --only-show-errors \
+            --content-type 'text/markdown; charset=utf-8' --cache-control 'public, max-age=300, s-maxage=86400'
+          aws s3 cp public/llms.txt "s3://$bucket/llms.txt" --only-show-errors \
+            --content-type 'text/plain; charset=utf-8' --cache-control 'public, max-age=300, s-maxage=86400'
           aws cloudfront create-invalidation --distribution-id "$distribution" --paths '/*' \
             --query 'Invalidation.Id' --output text
           echo "Deployed to $(out Url)" >> "$GITHUB_STEP_SUMMARY"

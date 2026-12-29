@@ -1,8 +1,9 @@
 +++
 title = "Agent workflows"
-description = "Multi-step state machines the AXLR console drives and MADE arbitrates and records: six built-in commands, any published definition through /ceremony, and a proposed catalog of 37 workflows in three tiers, one of them written."
+description = "Step-by-step procedures for AI agents: debug, delivery, incidents and plans, with checks, human approval and a record of every step."
 template = "page.html"
 [extra]
+seo_title = "AI agent workflows with human approval · AXLR"
 eyebrow = "Workflows"
 lead = "Multi-step state machines the console drives and MADE arbitrates and records. Each one has states, guarded transitions, capped loops, the points where a person decides and the judgements the model makes for itself."
 mermaid = true

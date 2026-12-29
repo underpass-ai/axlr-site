@@ -6,4 +6,6 @@ data/
 static/docs-assets/
 static/docs/
 static/llms.txt
+static/*.md
+static/catalog/
 .claude/

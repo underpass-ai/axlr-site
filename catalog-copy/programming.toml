@@ -1,0 +1,175 @@
+[cron_explain]
+title = "Cron expression explainer"
+description = "Read a cron line in plain English or Spanish and get its next run times in your time zone, with the clock changes taken into account."
+intro = "Five fields such as 30 4 1,15 * 5 hide a trap: when a day of the month and a weekday are both set, cron runs on either one. Paste the expression, or a whole crontab line, and this tool puts it into words, expands every field and lists the next runs after the date you give. It also flags runs that fall in the hour lost when summer time starts."
+uses = [
+  "A nightly backup did not run on the last Sunday of March and you want to know why.",
+  "You inherited a crontab and need to know what each line does before touching it.",
+  "You want to see the next ten dates of a schedule before you deploy it.",
+]
+ask = [
+  "It is 20 March 2026. When will 30 2 * * 0 run next in the Europe/Madrid time zone?",
+  "Explain every line of crontab.txt in plain words.",
+]
+limit = "Weekdays are numbered as in crontab, with Sunday as 0, so a Quartz expression that uses numbers for weekdays is read one day off."
+related = ["tz_convert", "log_summarise", "business_days"]
+
+[diff_text]
+title = "Text compare and diff"
+description = "Compare two versions of a text and see what changed: a unified diff, side-by-side rows or word-by-word marks, plus a similarity ratio."
+intro = "Two drafts look the same until one number in the middle differs. Give the old text and the new one and you get the lines added and removed in unified diff format. Ask for more and it marks each changed word inside its sentence, or sets both versions in two columns with line numbers. It also says how alike the texts are, as an exact fraction."
+uses = [
+  "A supplier sends back a contract and says only the date was changed.",
+  "You edited a configuration file and want to review the change before saving it.",
+  "You want to know how much of a paragraph survived a rewrite.",
+]
+ask = [
+  "What changed between \"Payment is due within 30 days of the invoice date\" and \"Payment is due within 14 days of receiving the invoice\"?",
+  "Compare terms-v1.txt with terms-v2.txt and mark the words that changed.",
+]
+limit = "It cannot ignore spaces or capitals, so a line that was only re-indented counts as changed."
+related = ["json_diff", "text_report", "dedupe_sort"]
+
+[dockerfile_lint]
+title = "Dockerfile linter"
+description = "Check a Dockerfile for unpinned images, root users, secrets in ENV and apt-get mistakes. Each finding has its line, rule id and severity."
+intro = "A Dockerfile can build without a complaint and still run as root, pull a different base image next month or keep a password in its history. This linter reads the file and reports those problems line by line, with hadolint's rule numbers where one exists and its own AXL numbers otherwise. Most rules can be switched off for one instruction, and all of them for the whole file."
+uses = [
+  "A pull request adds a Dockerfile and you want a first review before a person reads it.",
+  "The image built last month and fails today, and you suspect an unpinned version.",
+  "You need to check that no token or password is declared with ARG or ENV.",
+]
+ask = [
+  "Lint this Dockerfile: FROM node:latest, then WORKDIR app, then CMD npm start",
+  "Check the Dockerfile in this folder, skip rule DL3008 and explain what is left.",
+]
+limit = "It is not hadolint itself: it has 15 of those rules, no ShellCheck pass over RUN, and no check of pip, npm or apk versions."
+related = ["secrets_scan", "sbom_check", "env_example"]
+
+[env_example]
+title = ".env.example generator"
+description = "Turn a .env file into a .env.example you can share: each setting keeps its name and gets a hint such as <url> or <number> for its value."
+intro = "New colleagues need to know which settings an app expects, not your database password. Give it the text of a .env file and it swaps each value for its type, while the order, the comments and the quotes stay in place. Along the way it points out keys defined twice and values shaped like AWS, GitHub, Stripe or other credentials, by line number and without printing them."
+uses = [
+  "You are about to publish a repository and its .env file has to stay out of it.",
+  "Someone joins the project and asks which environment variables the app needs.",
+  "A setting seems to be ignored and you suspect it is defined twice.",
+]
+ask = [
+  "Make a .env.example from these lines: PORT=3000, DEBUG=true, API_URL=https://api.example.com",
+  "Create .env.example from my .env and tell me which keys look like real credentials.",
+]
+limit = "Read the comments before you share the result: a password written there as plain words, such as 'the password is …', cannot be recognised and is copied. A comment may also lose harmless text after an equals sign."
+related = ["secrets_scan", "gitignore_gen", "dockerfile_lint"]
+
+[gitignore_gen]
+title = ".gitignore generator"
+description = "Build one .gitignore for your languages, editor and operating system from GitHub's own templates, with repeated patterns removed."
+intro = "Name what the project uses, for example Python, Node, macOS and VSCode, and get a single file with a section for each. The patterns come from the github/gitignore collection, bundled at a fixed commit. Pasting those templates together by hand leaves duplicates, and removing the wrong one can undo an exception, so it only drops a repeat when the result stays the same."
+uses = [
+  "You are starting a repository and want the ignore file in the first commit.",
+  "Someone keeps committing .DS_Store files or editor settings.",
+  "A Python project gains a web front end and now needs the Node patterns too.",
+]
+ask = [
+  "Write a .gitignore for a Python and Node project, on macOS with VS Code.",
+  "Which stacks do you have .gitignore templates for?",
+]
+limit = "It does not look at your files: you name the stacks, and only the 44 bundled templates are available."
+related = ["env_example", "license_detect", "secrets_scan"]
+
+[json_schema_check]
+title = "JSON Schema validator"
+description = "Validate JSON against a JSON Schema (draft 2020-12) and get every error at once, with the path to the bad value and the rule it broke."
+intro = "Fixing one field, running the check again and meeting the next error is slow. Here the whole list comes back in one go: which value is wrong, where it sits in the data and which rule of the schema rejected it. It covers most draft 2020-12 keywords and local references. If the schema uses one it does not support, it says so and marks the check as incomplete."
+uses = [
+  "An API rejects your request, and you have its schema but no clear error message.",
+  "You wrote a schema and want to try it on good and bad examples.",
+  "A configuration file must be checked before a deployment reads it.",
+]
+ask = [
+  "The schema says age is an integer with a minimum of 18. Does {\"email\": \"ana@example.com\", \"age\": 16} pass?",
+  "Validate order.json against order.schema.json and list everything that is wrong.",
+]
+limit = "By default a malformed date or email address gives a warning, not an error, unless you ask for formats to be enforced."
+related = ["openapi_outline", "json_diff", "format_convert"]
+
+[license_detect]
+title = "Open source licence detector"
+description = "Identify which open source licence a LICENSE or COPYING file contains. Returns its SPDX id, a similarity score and the closest alternatives."
+intro = "MIT, ISC and the BSD licences read almost alike, and a copied file often has no title. Give it the text and it compares the wording with 28 common licences, ignoring copyright lines, line breaks and spelling variants. It tells a full licence from the short notice at the top of a source file, and for the GPL family it reads whether later versions are allowed."
+uses = [
+  "A dependency ships a LICENSE file with no name on it.",
+  "You are listing third-party code and need an SPDX id for each package.",
+  "You suspect that someone edited the standard text of a licence.",
+]
+ask = [
+  "Which licence is in vendor/parser/COPYING? Show me the three closest matches.",
+  "Read the header of main.c: is it GPL 3 only, or version 3 or later?",
+]
+limit = "The usual LGPL 3 file comes back as unknown, with LGPL-3.0 only as the closest match, and dual licences and added exceptions are not interpreted."
+related = ["license_compat", "sbom_check", "diff_text"]
+
+[log_summarise]
+title = "Log file summariser"
+description = "Group thousands of log lines into a short list of message patterns, each with its count, its level and the first and last time it appeared."
+intro = "Ten thousand lines are often thirty messages repeated with different numbers. This tool replaces the parts that vary, such as ids, IP addresses, times and quantities, and counts what is left. You see at a glance which message fills the log, when each one started and how many lines were errors. It reads ISO 8601, syslog and Apache access log times."
+uses = [
+  "A service failed overnight and you have a large log and no idea where to start.",
+  "You want to know whether an error was already there before the last release.",
+  "A log grows too fast and you need to find the message that floods it.",
+]
+ask = [
+  "Summarise syslog.txt, it is all from 2026, and show me the 10 most common messages.",
+  "Which errors repeat most in app.log, and when did each one first appear?",
+]
+limit = "It takes at most 200,000 lines or 5 million characters, and it knows level words only in capitals or as level=error, so nginx's [error] counts as UNKNOWN."
+related = ["regex_test", "cron_explain", "secrets_scan"]
+
+[openapi_outline]
+title = "OpenAPI to Markdown outline"
+description = "Turn an OpenAPI 3 or Swagger 2.0 file, JSON or YAML, into a readable list of endpoints with their parameters, bodies, responses and schemas."
+intro = "An API description of several thousand lines is written for machines, and its definitions point to one another all over the file. This tool follows those references and gives you a table of endpoints, then a section for each with what it takes and what it returns. It also warns about operations with no operationId and ids used twice, which tend to upset code generators."
+uses = [
+  "You have to call an API you have never seen and all you got is openapi.yaml.",
+  "You want an endpoint table for a README or a wiki page.",
+  "A generated client has missing or clashing method names.",
+]
+ask = [
+  "In petstore.yaml, what does GET /pets/{petId} need and what does it return?",
+  "Make a Markdown page with every endpoint in openapi.json and tell me how many each tag has.",
+]
+limit = "Authentication, callbacks, links and examples are left out, and references to other files are listed but not opened."
+related = ["json_schema_check", "format_convert", "md_convert"]
+
+[regex_test]
+title = "Python regex tester"
+description = "Try a regular expression on your text and see every match, its groups and positions, or preview a replacement before you run it for real."
+intro = "Give a pattern and a sample text. Back come all the matches with their numbered and named groups and the exact position of each, and, if you ask, the text after a replacement or a split. A mistake in the pattern is reported with its position. A pattern that would run almost forever on certain inputs is stopped after two seconds and reported, which is how you find out before production does."
+uses = [
+  "Your pattern matches too much and you want to see what each group captures.",
+  "You are about to replace text in many files and want to preview the result.",
+  "A form hangs on some inputs and you suspect its regular expression.",
+]
+ask = [
+  'Does ^\d{5}$ match 28001, 2800 and 08015, one per line?',
+  "Write a regex that turns 05/11/2026 into 2026-11-05 and test it on the dates in notes.txt.",
+]
+limit = "It runs Python's own regex engine, so a pattern written for JavaScript, PCRE or grep may behave differently."
+related = ["log_summarise", "unicode_tools", "secrets_scan"]
+
+[semver_tools]
+title = "SemVer and npm range checker"
+description = "Find which versions satisfy an npm range such as ^1.2.3 or ~2.0, put versions in the right order and work out the next release number."
+intro = "Is 1.10.0 newer than 1.9.0, and does ^0.3.1 accept 0.4.0? Yes to the first and no to the second, because the caret is stricter below 1.0. This tool answers with the rules of Semantic Versioning and npm. It writes a range out as plain limits, tests a list of versions against it, names the highest match, and sorts or bumps versions, betas and release candidates included."
+uses = [
+  "npm installs an older package than you expected and you want to see why.",
+  "A list of release tags sorts 1.10.0 before 1.9.0.",
+  "You are preparing a beta and need the right number for it.",
+]
+ask = [
+  "Which of 0.3.0, 0.3.9, 0.4.0 and 1.0.0 satisfy ^0.3.1?",
+  "Sort the tags in versions.txt from newest to oldest and give me the next minor beta.",
+]
+limit = "Ranges are read with npm's rules, not those of pip, Cargo or other package managers."
+related = ["sbom_check", "license_compat", "dedupe_sort"]

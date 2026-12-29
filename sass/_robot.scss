@@ -1,0 +1,176 @@
+// The robot and its poses (templates/partials/robot.html).
+.robot {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.robot .body {
+  animation: robot-breathe 1.2s steps(1, end) infinite;
+}
+.robot .eyes-open {
+  animation: robot-blink-open 3.6s steps(1, end) infinite;
+}
+.robot .eyes-shut {
+  animation: robot-blink-shut 3.6s steps(1, end) infinite;
+}
+
+[data-pose="walk"] .robot .step-a {
+  animation: robot-step 0.4s steps(1, end) infinite;
+}
+[data-pose="walk"] .robot .step-b {
+  animation: robot-step 0.4s steps(1, end) -0.2s infinite;
+}
+[data-pose="walk"] .robot .body {
+  animation: robot-trot 0.2s steps(1, end) infinite;
+}
+
+[data-pose="happy"] .robot .arm {
+  transform: translateY(-5px);
+  animation: robot-wave 0.4s steps(1, end) 6;
+}
+[data-pose="happy"] .robot .eyes-open,
+[data-pose="happy"] .robot .eyes-shut {
+  opacity: 0;
+  animation: none;
+}
+[data-pose="happy"] .robot .eyes-happy,
+[data-pose="happy"] .robot .heart {
+  opacity: 1;
+}
+
+[data-pose="wake"] .robot .body {
+  animation: robot-wake 5s steps(1, end) infinite;
+}
+[data-pose="wake"] .robot .eyes-open {
+  animation: robot-awake 5s steps(1, end) infinite;
+}
+[data-pose="wake"] .robot .eyes-shut {
+  animation: robot-asleep 5s steps(1, end) infinite;
+}
+
+[data-pose="think"] .robot .eyes-open {
+  transform: translate(1px, -1px);
+}
+
+[data-pose="plan"] .robot .eyes-open {
+  animation: robot-look 2s steps(1, end) infinite;
+}
+
+[data-pose="ask"] .robot .mouth-open {
+  opacity: 1;
+}
+[data-pose="ask"] .robot .smile {
+  opacity: 0;
+}
+[data-pose="ask"] .robot .arm {
+  transform: translateY(-5px);
+}
+
+@keyframes robot-wake {
+  0%,
+  30%,
+  58%,
+  100% {
+    transform: none;
+  }
+  15%,
+  42% {
+    transform: translateY(1px);
+  }
+  52% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes robot-awake {
+  0% {
+    opacity: 0;
+  }
+  52%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes robot-asleep {
+  0% {
+    opacity: 1;
+  }
+  52%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes robot-look {
+  0% {
+    transform: translateX(-1px);
+  }
+  50%,
+  100% {
+    transform: translateX(1px);
+  }
+}
+
+@keyframes robot-step {
+  0% {
+    transform: translateY(-2px);
+  }
+  50%,
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes robot-trot {
+  0% {
+    transform: translateY(-1px);
+  }
+  50%,
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes robot-breathe {
+  0% {
+    transform: translateY(-1px);
+  }
+  50%,
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes robot-wave {
+  0% {
+    transform: translateY(-4px);
+  }
+  50%,
+  100% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes robot-blink-open {
+  0%,
+  98%,
+  100% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 0;
+  }
+}
+
+@keyframes robot-blink-shut {
+  0%,
+  98%,
+  100% {
+    opacity: 0;
+  }
+  94% {
+    opacity: 1;
+  }
+}

@@ -1,0 +1,143 @@
+[bloom_classify]
+title = "Bloom's taxonomy verb classifier"
+description = "Sort learning objectives into the six levels of Bloom's revised taxonomy by their verb, and spot verbs such as understand that cannot be measured."
+intro = "Paste your objectives, up to 200 at a time, in English or Spanish. For each one it finds the main verb and gives its level, from Remember to Create. It warns when a verb belongs to more than one level, as compare does, and when nobody could observe it, as with know or appreciate. A count per level shows if a course stays at the bottom of the scale."
+uses = [
+  "A course proposal came back because its objectives are not measurable.",
+  "You suspect your syllabus asks students to recall and never to evaluate.",
+  "Several teachers wrote the objectives and you want them checked by one criterion.",
+]
+ask = [
+  "Which Bloom level is each of these: compare two poems, calculate the area of a triangle, understand photosynthesis?",
+  "Read the objectives in syllabus.md, count them by Bloom level and list the ones that cannot be measured.",
+]
+limit = "It goes by the verb alone, so a noun that looks like a verb, or an easy task behind a grand verb, can get the wrong level."
+related = ["lesson_plan_template", "rubric_grade", "quiz_mcq_scaffold"]
+
+[flashcards_export]
+title = "CSV to Anki flashcard converter"
+description = "Turn a CSV of questions and answers into a text file that Anki imports with its deck, tags and note type already set."
+intro = "Anki can import plain text, but one comma, quote or line break in the wrong place shifts the columns or splits a card. This takes rows of front, back and tags and writes them the way Anki's manual asks, with the settings in the first lines of the file. Rows with an empty front are left out and reported."
+uses = [
+  "Your vocabulary list lives in a spreadsheet and you want to study it in Anki.",
+  "Answers with several lines or quotation marks break when you import them.",
+  "You are sharing a deck with a class and want everyone to get the same tags.",
+]
+ask = [
+  "Make an Anki file from these: der Hund = the dog, die Katze = the cat. Tag them german and animals.",
+  "Convert vocab.csv for Anki, into the deck Spanish::Unit 3, and tell me if any row was skipped.",
+]
+limit = "Text only: pictures and audio are not included, so cards that need them must be completed inside Anki."
+related = ["quiz_cloze", "srs_schedule", "csv_json_convert"]
+
+[grade_stats]
+title = "Grade curve and test item analysis"
+description = "Curve a set of marks, see mean, spread and grade bands, or find which exam questions were too hard, too easy or did not separate students."
+intro = "It does three jobs with the marks of a class. It describes them, with mean, median, spread and how many fall in each band. It curves them, to a mean you choose, by square root or from the top score. And from a table of right and wrong answers it rates every question for difficulty and discrimination, plus the reliability of the whole test (KR-20 and KR-21)."
+uses = [
+  "The exam came out too hard and you want to compare ways of curving it.",
+  "You reuse a multiple-choice test every year and want to drop the questions that fail.",
+  "The department asks for the mean, standard deviation and grade distribution of your group.",
+]
+ask = [
+  "Shift these marks so that the mean is 70: 48, 55, 61, 62, 70, 74, 83.",
+  "answers.csv has one row per student and a 1 or 0 per question. Which questions should I look at again?",
+]
+limit = "Question analysis needs answers marked right or wrong: partial credit is not supported, and in a small class the figures rest on very few students."
+related = ["rubric_grade", "stats_describe", "csv_stats", "quiz_mcq_scaffold"]
+
+[lesson_plan_template]
+title = "Lesson plan template generator"
+description = "Draft a lesson plan from a subject, a level and a length: six timed stages, objectives with Bloom verbs and a table to fill in. English or Spanish."
+intro = "You have the topic and fifty minutes. This returns an outline that starts with a warm-up and ends with a closure, with whole minutes that add up to the time you have. Each objective uses a verb suited to the level, from primary school to adult classes, and the content is left for you to write. Change the weight of a stage and the clock is worked out again."
+uses = [
+  "A substitute teacher has ten minutes to put together the next class.",
+  "Your school asks for written plans with objectives and timing in a set order.",
+  "A 90-minute workshop has to fit into 60 and every stage must shrink.",
+]
+ask = [
+  "Outline a 90-minute adult class on writing a CV.",
+  "Plan a 45-minute primary maths lesson on fractions, in Spanish, without the assessment stage.",
+]
+limit = "It is a skeleton: the activities are generic prompts, and it knows nothing about your curriculum or its official standards."
+related = ["bloom_classify", "rubric_grade", "quiz_cloze", "timeline_builder"]
+
+[quiz_cloze]
+title = "Fill-in-the-blank quiz generator"
+description = "Turn a text into a gap-fill exercise with numbered blanks and an answer key, plus the same text ready to paste into Anki as cloze cards."
+intro = "Choose the words to hide, ask for every fifth or tenth word, or let it pick the ones the text repeats most. Back come the passage with numbered gaps, the list of answers and a version in Anki's cloze format. The same request always gives the same exercise, and a seed number can vary it. It recognises common words such as the or of in English and Spanish and skips them when it picks."
+uses = [
+  "A language class needs a reading passage with every seventh word missing.",
+  "You are revising from your own notes and want the key terms hidden.",
+  "You want cloze cards for Anki without typing the brackets by hand.",
+]
+ask = [
+  "Hide Rhine and Strasbourg in this: The Rhine rises in the Swiss Alps and passes Strasbourg on its way to Rotterdam.",
+  "Make a gap-fill exercise from chapter2.txt with 12 blanks, and put the answers on a separate page.",
+]
+limit = "Left to choose, it picks frequent words, not important ones, and never a number: to hide a date such as 1789, name it."
+related = ["quiz_mcq_scaffold", "flashcards_export", "readability"]
+
+[quiz_mcq_scaffold]
+title = "Multiple-choice question generator"
+description = "Draft multiple-choice questions from your own text: name the terms to test and get a sentence with a gap, wrong options and the answer key."
+intro = "The slow part of a multiple-choice test is inventing wrong answers that look plausible. For every term you name, this takes the sentence where it first appears, blanks it, and looks for other words in the same text with a similar length, capitals and ending. Another seed number gives another set. Nothing is invented: if the text has too few candidates, it says how many are missing."
+uses = [
+  "You have a chapter and ten key terms, and need a first draft of the test.",
+  "Questions must use the wording students read, not sentences from another book.",
+  "You want two groups to get different options for the same questions.",
+]
+ask = [
+  "Write a three-option question on chlorophyll from this: Plants absorb sunlight with chlorophyll. The reaction takes place in the chloroplast. Respiration happens in the mitochondria.",
+  "From biology.txt, draft four-option questions on osmosis, diffusion and turgor, with the key at the end.",
+]
+limit = "Wrong options are matched by form, not meaning, so read every question: one may be absurd, or also correct."
+related = ["quiz_cloze", "grade_stats", "bloom_classify"]
+
+[rubric_grade]
+title = "Rubric grade calculator"
+description = "Add up a weighted rubric for one student or a whole class: percentage, mark out of 10 or any scale, letter grade and a feedback line per criterion."
+intro = "When content counts double and each criterion has its own maximum, adding the points gives the wrong mark. Describe the rubric once, with its weights, levels and descriptors, then the level or points each student reached. Every student gets a mark and written feedback taken from your descriptors, and the class gets a mean, a range and, with your grade bands, a count per grade."
+uses = [
+  "Thirty essays are marked by criterion and the totals still have to be worked out.",
+  "A student questions a mark and you want to show what each criterion contributed.",
+  "Your rubric is out of 23 points and the school wants marks out of 10.",
+]
+ask = [
+  "Content counts double and style once. Ana got 3 of 4 in content and 4 of 5 in style. What is her mark out of 10?",
+  "Apply the rubric in rubric.md to the scores in class.csv and write the feedback for each student.",
+]
+limit = "It only does the arithmetic on the levels or points you give: it does not read or judge the student's work."
+related = ["grade_stats", "bloom_classify", "mail_merge", "lesson_plan_template"]
+
+[srs_schedule]
+title = "Spaced repetition calculator (SM-2)"
+description = "Get the next review date of a flashcard from how well you remembered it, with the SM-2 algorithm, or replay the card's whole review history."
+intro = "After each review you grade your memory from 0 to 5. SM-2, the method published by SuperMemo and the ancestor of Anki's scheduler, turns that grade into the days until you should see the card again. Here you get the new interval, the ease factor and the date. Give it a list of past reviews and it shows how the gaps grew, and where they started over."
+uses = [
+  "You study with paper cards and want dates without installing a flashcard app.",
+  "You are writing your own study app and need values to test its SM-2 code against.",
+  "A card keeps coming back and you want to follow why, review by review.",
+]
+ask = [
+  "I graded a card 4 today. I had got it right 3 times in a row, the last gap was 15 days and its ease is 2.36. When is the next review?",
+  "Replay this card: 1 March 2026 grade 5, 2 March grade 4, 8 March grade 2. When should I see it again?",
+]
+limit = "It follows SM-2 only: an app that uses another scheduler, such as FSRS, will give different dates."
+related = ["flashcards_export", "habit_streaks", "ics_generate"]
+
+[timeline_builder]
+title = "Historical timeline maker"
+description = "Put dated events in order as a list, a table and a text chart drawn to scale, from BC to today, and see which ones overlap or repeat."
+intro = "Mix years, exact days and periods, write 44 BC or 79 CE as you like, and the events come back sorted, with the length of each period in years. There is no year 0, so 27 BC to AD 14 counts as 40 years, a sum that is often one off by hand. It also reports entries with the same name and dates, periods that overlap and events that happened during one of them."
+uses = [
+  "A history handout needs twenty events in order, some before Christ and some after.",
+  "You are writing a novel and want to see which characters' lives overlap.",
+  "Two lists of dates use the same event names and you want the repeated entries found.",
+]
+ask = [
+  "Make a timeline: Punic Wars 264 to 146 BC, Hannibal crosses the Alps 218 BC, Caesar killed 44 BC, Augustus rules 27 BC to AD 14.",
+  "Sort the events in history.csv into a Markdown table and tell me which reigns overlap.",
+]
+limit = "Dates must be definite, so circa 1200 is refused, and dates from the old Julian calendar are used as written, without conversion."
+related = ["calendar_convert", "date_parse", "lesson_plan_template"]

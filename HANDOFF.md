@@ -6,6 +6,8 @@ Written 18 Oct 2026 for a fresh session. Everything below was decided with Tirso
 
 The public site of AXLR, Underpass's **agentic execution runtime** (not only a console). It must say, in English, what the product is and give four things: the home, the documentation (rendered from the AXLR repository's `docs/`), the catalog of pre-forged tools (rendered from the registry's signed index) and the agent workflows, plus how to install and how to publish.
 
+> **29 Dec 2026:** the look below was replaced by the arcade look of underpassai.com (black, pixel titles, the robot, a road at sunset). The rules on vocabulary and copy still hold.
+
 The look is decided: **V4 "Developer"**, the artboard in [`design/V4Developer.dc.html`](design/V4Developer.dc.html) (open it as HTML: it is a self-contained page; ignore the `support.js` line and the `<x-dc>`/`sc-for`/`{{…}}` templating, which belongs to the design tool; the inline styles, type, spacing and content are the spec). The other three artboards in `design/` are the directions that were not chosen; keep them only as reference. The design canvas is at https://claude.ai/artifact/5ZH66GAWaczwVUxnB9yiAP (private to the owner).
 
 Design facts to keep exactly:
