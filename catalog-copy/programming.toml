@@ -59,7 +59,7 @@ ask = [
   "Make a .env.example from these lines: PORT=3000, DEBUG=true, API_URL=https://api.example.com",
   "Create .env.example from my .env and tell me which keys look like real credentials.",
 ]
-limit = "Read the result before you share it: comments are copied word for word, and so is a commented-out setting whose name has a dot or a hyphen."
+limit = "Read the comments before you share the result: a password written there as plain words, such as 'the password is …', cannot be recognised and is copied. A comment may also lose harmless text after an equals sign."
 related = ["secrets_scan", "gitignore_gen", "dockerfile_lint"]
 
 [gitignore_gen]
