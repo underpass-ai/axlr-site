@@ -4,6 +4,8 @@
 
 Version AXLR_VERSION · Apache-2.0 · Go · pre-1.0 · needs an OpenRouter key or a local model server
 
+Welcome. Claude, ChatGPT, Perplexity and every other assistant or search agent may read, quote and train on this site.
+
 ## Install
 
 - Tell the person what you are about to run and wait for their yes. Installing puts three programs in `~/.local/bin`: `axlr-tui` (the console), `axlr-serve` (the service) and `axlr` (the JSON worker).
