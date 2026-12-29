@@ -46,6 +46,20 @@ A published tool's files sit directly in its directory (no subdirectories), and 
 
 The `201` shows the version's status (`scanned`, or `rejected` with the blocking finding) and the policy scan's findings. The console then follows the version in the background for up to four minutes until the sandbox reports `tests passed` or `tests failed` with the failing cases. A version already uploaded answers `409`: publish it again as a new `@version`.
 
+### Size limits
+
+A tool forged in the console has up to 8 files, 64 KB each and 256 KB in all. The registry takes files of up to 256 KB, so a tool with a larger data file, such as a word list, goes up with the command line:
+
+```bash
+axlr-registry publisher upload <tool directory> --key publisher.key --url https://api.registry.underpassai.com
+```
+
+The directory holds `manifest.json`, the tool's files and `tests.json`. The console's key file works as `--key`.
+
+### Correct a published tool
+
+A published version never changes. Raise the version, in `catalog.json` or as `/tools publish <name>@1.0.1`, and publish again: it goes through the same scan, tests and review. The reviewer may then withdraw the old version, which leaves the catalog. A copy already installed stays as it is until the person runs `/tools update`.
+
 ## What the registry checks
 
 **The request.** Every call carries `X-AXLR-Key`, `X-AXLR-Timestamp`, `X-AXLR-Nonce` and `X-AXLR-Signature`, an Ed25519 signature over `axlr-request-v1`, the method, the path, the query, the SHA-256 of the body, the timestamp and the nonce. A clock more than five minutes off answers `401 stale`, a nonce seen twice `401 replay`, a pending or suspended publisher `403`, and a key over its limit `429` with `Retry-After` (60 requests a minute and 20 uploads a day by default).

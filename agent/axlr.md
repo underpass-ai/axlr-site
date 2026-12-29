@@ -69,6 +69,21 @@ axlr-tui --root "$PWD" --exec "Explain what this project does"
 - **Remembers.** KMP keeps what was decided and the evidence behind it, on the machine.
 - **Follows workflows.** MADE decides which step comes next and records each result: `/debug`, `/delivery`, `/incident`, `/plan`.
 
+## Publish a tool
+
+For a person who wants others to install a tool they forged. Nothing goes up without their yes.
+
+1. **Prepare it.** In `.axlr/tools/<name>/`, beside the program, put `tests.json` (the test cases) and `catalog.json` (version, category, tags, licence, requirements, network). Every test must pass.
+2. **Enrol, once.** The person types `/tools enroll <publisher> <namespace> --contact <address>`. An operator of the catalog approves them.
+3. **Upload.** The person types `/tools publish <name>`, or the agent inside AXLR calls `axlr_publish_tool` and they answer the card. The registry scans the version and runs its tests with no network.
+4. **Wait for the review.** A reviewer approves the version, then the operator signs the catalog's index. Until that signature, nobody can install it. An upload is not a release: say so.
+
+- A published version never changes. A fix is a new version, such as 1.0.1.
+- A file forged in the console holds up to 64 KB, and a tool up to 8 files and 256 KB. For a larger file, up to 256 KB, use the `axlr-registry` command line, with the same key.
+- Never read, print or copy the person's key, and never approve or sign for them unless they ask for that step.
+
+[Publish a tool, in full](https://axlr.underpassai.com/publish.md)
+
 ## What leaves the machine
 
 | What | Answer |
