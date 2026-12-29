@@ -12,7 +12,7 @@ smart_punctuation = false
 external_links_target_blank = false
 
 [markdown.highlighting]
-theme = "github-light"
+theme = "github-dark"
 
 [slugify]
 paths = "safe"

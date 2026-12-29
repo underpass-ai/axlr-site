@@ -4,37 +4,100 @@
 {%- set site = load_data(path="data/site.json", required=false) %}
 {%- set catalog = get_section(path="catalog/_index.md") %}
 {%- set cat = load_data(path="data/catalog.json", required=false) %}
-<section id="top" class="wrap grid12 hero">
-  <div class="span6 hero-copy">
-    <div class="badge">{% if site and site.axlr_version %}{{ site.axlr_version }}{% else %}latest release{% endif %} · pre-1.0 · Apache-2.0</div>
-    <h1>Your agent needs a tool. AXLR forges it.</h1>
-    <p class="lead">When no tool does what the task needs, the model writes one. You approve it, AXLR records the SHA-256 of every file, and the tool is still there in the next session. Change a file and it refuses to run until it is forged again. One open-source runtime in Go: a console, an mTLS service, a JSON worker and a library.</p>
-    <div class="actions">
-      <a class="btn btn-dark" href="/install/">Get started</a>
-      <a class="btn" href="/docs/console/#forged-tools">How forging works</a>
-      <a class="btn" href="{{ config.extra.github }}">GitHub</a>
-    </div>
+<section id="top" class="hero" aria-labelledby="hero-title">
+  <h1 id="hero-title">Your agent needs a tool. <em>AXLR forges it.</em></h1>
+  <p class="lead">The model writes the tool it lacks. You approve it, and it is still there in the next session. One open-source runtime in Go: a console, an mTLS service, a JSON worker and a library.</p>
+  <div class="actions">
+    <a class="btn btn-hot btn-pixel" href="/install/">Press start</a>
   </div>
-  <div class="span6 terminal" aria-label="A console session in which the model forges a tool, the user approves it, and the tool runs">
-    <div class="terminal-bar"><span>axlr-tui</span><span class="dot">·</span><span>AXLR · working · incident timeline</span></div>
-<pre class="terminal-body"><span class="t-prompt">› rebuild the timeline of request 8812 from api.log and worker.log</span>
-
-◇ axlr_tools: no tool joins two logs by correlation_id
-<span class="t-card">▣ Confirm tool · forge tool log_timeline: writes its files
-  under .axlr/tools/log_timeline · log_timeline.py, 1 file
-  [a] approve   [d] deny</span>
-▶ axlr_forge_tool log_timeline · sha256 recorded
-<span class="t-card">▣ Confirm tool · run forged tool log_timeline (as a local exec)
-  [a] approve   [d] deny</span>
-▶ axlr_run_tool log_timeline {"id": "8812", "logs": ["api.log", "worker.log"]}
-  <span class="t-ok">exit 0</span> · 6 events, api → queue → worker → api
-
-Next session, axlr_tools finds log_timeline already forged.</pre>
+  <p class="badge">{% if site and site.axlr_version %}{{ site.axlr_version }}{% else %}latest release{% endif %} · pre-1.0 · Apache-2.0</p>
+  <div class="scene">
+    {% include "partials/landscape.html" %}
+    <div class="scene-walker" data-walker data-pose="idle">{% include "partials/robot.html" %}</div>
+  </div>
+  <div class="actions">
+    <a class="btn" href="/docs/console/#forged-tools">How forging works</a>
+    <a class="btn" href="{{ config.extra.github }}">GitHub</a>
+    <button type="button" class="btn btn-quiet" data-pause data-resume-label="Move the robot" hidden>Pause the robot</button>
   </div>
 </section>
 
-<section id="interfaces" class="wrap interfaces">
-  <h2 class="h2">Choose your interface</h2>
+<section id="forge" class="wrap section" aria-labelledby="forge-title">
+  <h2 id="forge-title" class="h2">Forge <em>a tool</em></h2>
+  <div class="road" data-road>
+    <div class="road-top">
+      <div class="track" aria-hidden="true">
+        <div class="road-walker" data-runner data-pose="think">{% include "partials/robot.html" %}</div>
+      </div>
+      <fieldset>
+        <legend class="sr-only">Choose a step</legend>
+        <div class="stops">
+          <div class="stop"><label><input type="radio" class="sr-only" name="step" value="0" data-gesture="think" checked><span class="sr-only">Step </span>1<span class="sr-only">: Missing</span></label></div>
+          <div class="stop"><label><input type="radio" class="sr-only" name="step" value="1" data-gesture="plan"><span class="sr-only">Step </span>2<span class="sr-only">: Forge</span></label></div>
+          <div class="stop"><label><input type="radio" class="sr-only" name="step" value="2" data-gesture="ask"><span class="sr-only">Step </span>3<span class="sr-only">: Approve</span></label></div>
+          <div class="stop"><label><input type="radio" class="sr-only" name="step" value="3" data-gesture="happy"><span class="sr-only">Step </span>4<span class="sr-only">: Run</span></label></div>
+          <div class="stop"><label><input type="radio" class="sr-only" name="step" value="4" data-gesture="wake"><span class="sr-only">Step </span>5<span class="sr-only">: Keep</span></label></div>
+        </div>
+      </fieldset>
+    </div>
+    <div class="road-card">
+      <ol class="stages" aria-live="polite">
+        <li class="stage">
+          <div class="stage-copy">
+            <p class="stage-word">Missing</p>
+            <h3>No tool does it</h3>
+            <p>The task needs two logs joined. The model looks for a tool, and there is none.</p>
+          </div>
+<pre class="terminal"><span class="t-prompt">› rebuild the timeline of request 8812 from api.log and worker.log</span>
+
+◇ axlr_tools: no tool joins two logs by correlation_id</pre>
+        </li>
+        <li class="stage">
+          <div class="stage-copy">
+            <p class="stage-word">Forge</p>
+            <h3>The model writes one</h3>
+            <p>A small program with a name. The card says which files it will write, and where.</p>
+          </div>
+<pre class="terminal"><span class="t-card">▣ Confirm tool · forge tool log_timeline: writes its files under .axlr/tools/log_timeline · log_timeline.py, 1 file</span></pre>
+        </li>
+        <li class="stage">
+          <div class="stage-copy">
+            <p class="stage-word">Approve</p>
+            <h3>You decide</h3>
+            <p>You approve it, and AXLR records the SHA-256 of every file.</p>
+          </div>
+<pre class="terminal"><span class="t-card">  [a] approve   [d] deny</span>
+
+▶ axlr_forge_tool log_timeline · sha256 recorded</pre>
+        </li>
+        <li class="stage">
+          <div class="stage-copy">
+            <p class="stage-word">Run</p>
+            <h3>It does the job</h3>
+            <p>Running it asks for your approval too.</p>
+          </div>
+<pre class="terminal"><span class="t-card">▣ Confirm tool · run forged tool log_timeline (as a local exec)
+  [a] approve   [d] deny</span>
+
+▶ axlr_run_tool log_timeline {"id": "8812", "logs": ["api.log", "worker.log"]}
+  <span class="t-ok">exit 0</span> · 6 events, api → queue → worker → api</pre>
+        </li>
+        <li class="stage">
+          <div class="stage-copy">
+            <p class="stage-word">Keep</p>
+            <h3>Still there tomorrow</h3>
+            <p>The next session finds it. Change a file and it refuses to run until it is forged again.</p>
+          </div>
+<pre class="terminal">Next session, axlr_tools finds log_timeline already forged.</pre>
+        </li>
+      </ol>
+      <button type="button" class="btn btn-hot btn-pixel" data-next data-again-label="Play again" hidden>Next step</button>
+    </div>
+  </div>
+</section>
+
+<section id="interfaces" class="wrap section">
+  <h2 class="h2">Choose your <em>interface</em></h2>
   <div class="cards4">
     <a class="card" href="/docs/console/">
       <span class="card-name">axlr-tui</span>
@@ -59,29 +122,35 @@ Next session, axlr_tools finds log_timeline already forged.</pre>
   </div>
 </section>
 
-<section class="band" aria-label="Three engines">
-  <div class="wrap engines">
+<section class="band" aria-labelledby="engines-title">
+  <div class="wrap section">
+  <h2 id="engines-title" class="h2">Three <em>engines</em></h2>
+  <div class="engines">
     <div class="engine">
-      <span class="eyebrow c-copper">EXECUTE · AXLR</span>
+      <img src="/brand/axlr-emblem-dark.svg" alt="AXLR" width="201" height="48">
+      <span class="eyebrow">EXECUTE</span>
       <span class="engine-title">Trusted workspace, approved effects</span>
       <p class="text">File tools stay inside the root; programs and MCP servers run with their host's authority; every write, edit, command and plugin call states its why, and destructive commands always ask.</p>
     </div>
     <div class="engine">
-      <span class="eyebrow c-gold">REMEMBER · KMP</span>
+      <img src="/brand/kmp-emblem-dark.svg" alt="KMP" width="165" height="48">
+      <span class="eyebrow">REMEMBER</span>
       <span class="engine-title">Memory that remembers why</span>
       <p class="text">The project's memory recalled at the first prompt, decisions and outcomes written with their evidence, <code>UNKNOWN</code> when the evidence isn't there, and ChronoLoom to move through it in time.</p>
     </div>
     <div class="engine">
-      <span class="eyebrow c-olive">COORDINATE · MADE</span>
+      <img src="/brand/made-emblem-dark.svg" alt="MADE" width="201" height="48">
+      <span class="eyebrow">COORDINATE</span>
       <span class="engine-title">Workflows with a verifiable record</span>
       <p class="text">Published definitions, claimed steps, guarded transitions, bounded repetition, and a hash-chained journal of every accepted result and every recorded human approval.</p>
     </div>
+  </div>
   </div>
 </section>
 
 <section id="workflows" class="wrap grid12 section">
   <div class="span5 stack">
-    <h2 class="h2">Agent workflows</h2>
+    <h2 class="h2">Agent <em>workflows</em></h2>
     <p class="text">Multi-step state machines the console drives and MADE arbitrates and records. Six commands start the built-in ones; <code>/ceremony</code> runs any published definition, including the catalog's. Each one has its states, its guards, the points where a person decides and the judgements the model makes for itself.</p>
 <pre class="cmd">/debug · /delivery · /incident · /plan · /repair · /improve
 /ceremony publish draft_critique_revise-1.0.yaml
@@ -104,9 +173,9 @@ Next session, axlr_tools finds log_timeline already forged.</pre>
   </div>
 </section>
 
-<section id="catalog" class="wrap grid12 section-tight">
+<section id="catalog" class="wrap grid12 section">
   <div class="span7 stack">
-    <h2 class="h2">Catalog and registry</h2>
+    <h2 class="h2">Catalog and <em>registry</em></h2>
     <p class="text">Pre-forged tools in the exact shape of a forged tool, served from a signed static index at registry.underpassai.com. Install from the console; publish with your own Ed25519 key after an operator approves your enrolment. Every entry: policy scan, sandbox tests, a named reviewer.</p>
     <div class="tool-rows">
       {%- for name in catalog.extra.featured %}{% if loop.index <= 4 %}{% for p in catalog.pages %}{% if p.title == name %}
@@ -135,3 +204,4 @@ Next session, axlr_tools finds log_timeline already forged.</pre>
   </div>
 </section>
 {% endblock content %}
+{% block scripts %}<script src="{{ get_url(path='arcade.js', cachebust=true) }}" defer></script>{% endblock scripts %}

@@ -22,21 +22,20 @@
 <meta name="twitter:image" content="{{ get_url(path='og/axlr-og.png') }}">
 {%- if current_url %}<link rel="canonical" href="{{ current_url }}"><meta property="og:url" content="{{ current_url }}">{% endif %}
 {%- endblock meta %}
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#000000">
 <link rel="icon" href="{{ get_url(path='brand/axlr-mark.svg') }}" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="preload" href="/fonts/press-start-2p.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/source-code-pro.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ get_url(path='site.css', cachebust=true) }}">
 </head>
 <body class="{% block body_class %}{% endblock %}">
 <a class="skip" href="#content">Skip to content</a>
 {%- set here = current_path | default(value="/") %}
 <header class="site-header">
-  <a class="brand" href="//" aria-label="AXLR home"><img src="{{ get_url(path='brand/axlr-emblem-light.svg') }}" alt="AXLR" width="101" height="24"></a>
+  <a class="brand" href="/" aria-label="AXLR home"><img src="{{ get_url(path='brand/axlr-emblem-dark.svg') }}" alt="AXLR" width="134" height="32"></a>
   <nav class="main-nav" aria-label="Main">
     <a href="/docs/"{% if "/docs/" in here %} aria-current="page"{% endif %}>Docs</a>
-    <a href="/#interfaces">Runtime</a>
+    <a class="nav-extra" href="/#interfaces">Runtime</a>
     <a href="/install/"{% if here == "/install/" %} aria-current="page"{% endif %}>Install</a>
     <a href="/workflows/"{% if here == "/workflows/" %} aria-current="page"{% endif %}>Workflows</a>
     <a href="/catalog/"{% if "/catalog/" in here %} aria-current="page"{% endif %}>Catalog</a>
@@ -45,7 +44,7 @@
   <div class="header-tools">
     <div class="search" role="search">
       <label for="search" class="sr-only">Search the site</label>
-      <input id="search" type="search" placeholder="Search docs…  /" autocomplete="off" aria-controls="search-results" aria-expanded="false">
+      <input id="search" type="search" placeholder="Search  /" autocomplete="off" aria-controls="search-results">
       <ul id="search-results" class="search-results" hidden></ul>
     </div>
     <a class="btn btn-outline" href="{{ config.extra.github }}">GitHub</a>

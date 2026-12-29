@@ -1,0 +1,89 @@
+// Home page: the scene at sunset and the road of "Forge a tool".
+.hero {
+  display: flex; flex-direction: column; align-items: center; gap: 28px;
+  overflow-x: clip; padding: 48px 20px 72px; text-align: center;
+  h1 { max-width: 1152px; font-size: clamp(1rem, 5.6vw, 1.75rem); line-height: 1.4; text-wrap: balance; }
+  h1 em { display: block; }
+  .lead { max-width: 680px; }
+  .btn-pixel { padding: 17px 25px; font-size: 1.125rem; }
+}
+.scene {
+  // One pixel of the robot, and of its world, which is 320 wide.
+  --pixel: max(clamp(4px, 0.47vw, 6px), 100vw / 320);
+  position: relative; align-self: stretch; height: calc(64 * var(--pixel)); margin: 0 -20px;
+}
+.scene-walker {
+  position: absolute; bottom: calc(5 * var(--pixel)); left: calc(50% - 11 * var(--pixel)); width: calc(22 * var(--pixel));
+  &[data-act="greet"] { animation: greet 2.4s; }
+  &[data-act="greet"]:not([data-pose="happy"]) { animation-duration: 4.2s; }
+  &[data-act="leave"] { animation: leave 4.8s steps(96, end) forwards; }
+  &[data-act="enter"] { animation: enter 4.8s steps(96, end) forwards; }
+}
+@keyframes greet { from, to { transform: none; } }
+@keyframes leave { to { transform: translateX(60vw); } }
+@keyframes enter { from { transform: translateX(-60vw); } }
+
+.road {
+  --step: 0;
+  display: grid; gap: 40px;
+  &:has([value="1"]:checked) { --step: 1; }
+  &:has([value="2"]:checked) { --step: 2; }
+  &:has([value="3"]:checked) { --step: 3; }
+  &:has([value="4"]:checked) { --step: 4; }
+}
+.track { position: relative; height: 100px; }
+.road-walker {
+  position: absolute; bottom: 8px; left: calc((var(--step) + 0.5) * 100% / 5); width: 66px; margin-left: -33px;
+  transition: left var(--walk, 0.9s) linear;
+  &[data-pose="happy"] { animation: cheer 0.4s steps(4, end) 3; }
+}
+.stops { --dashes: 4; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.stop {
+  position: relative; display: flex; justify-content: center;
+  // The road from each button to the next, and out of both ends. An end is half
+  // as long and has half the dashes, so every dash and every gap is the same.
+  &::after, &:first-child::before {
+    --count: calc(var(--dashes) * 2);
+    content: ""; position: absolute; top: 24px; left: calc(50% + 25.5px); width: calc(100% - 51px); height: 3px;
+    background: linear-gradient(90deg, transparent 25%, #fff 25% 75%, transparent 75%) 0 0 / calc(100% / var(--count)) 100%;
+  }
+  &:first-child::before, &:last-child::after { --count: var(--dashes); width: calc(50% - 25.5px); }
+  &:first-child::before { left: 0; }
+  label {
+    @extend %pixel-box;
+    position: relative; width: 51px; height: 51px; padding: 12px 0 0 12px;
+    font-family: $pixel; font-size: 24px; line-height: 1; cursor: pointer;
+  }
+  label:hover, &:has(~ .stop :checked) label { --edge: #{$pink}; }
+  label:has(:checked) { --edge: #{$pink}; --fill: #{$pink-fill}; }
+}
+.road-card {
+  @extend %pixel-card;
+  display: grid; justify-items: start; gap: 32px; padding: clamp(20px, 4vw, 45px);
+}
+.stages { width: 100%; margin: 0; padding: 0; list-style: none; display: grid; gap: 40px; }
+.stage {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 48px; align-items: center; min-height: 250px;
+  h3 { margin: 0 0 12px; font-family: $pixel; font-weight: 400; font-size: clamp(1rem, 1.7vw, 1.25rem); line-height: 1.5; text-transform: uppercase; animation: choice-type 0.4s steps(12, end) backwards; }
+  p { margin: 0; font-size: 1.125rem; }
+  p:last-child { animation: choice-rise 0.24s steps(4, end) 0.18s backwards; }
+  .stage-word { margin-bottom: 16px; color: $gold; font-family: $pixel; font-size: clamp(1.75rem, 4vw, 3rem); line-height: 1.2; text-transform: uppercase; animation: choice-hop 0.5s steps(1, end); }
+  .terminal { animation: choice-rise 0.24s steps(4, end) 0.3s backwards; }
+}
+@supports selector(:has(a)) {
+  .stage { display: none; }
+  @for $i from 1 through 5 {
+    .road:has([value="#{$i - 1}"]:checked) .stage:nth-child(#{$i}) { display: grid; }
+  }
+}
+@keyframes cheer { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-18px); } }
+@keyframes choice-hop { 0%, 40%, 80% { transform: none; } 10%, 30% { transform: translateY(-6px); } 20% { transform: translateY(-12px); } 60% { transform: translateY(-4px); } }
+@keyframes choice-type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes choice-rise { from { opacity: 0; transform: translateY(16px); } }
+
+@media (min-width: 721px) { .hero h1 { font-size: clamp(1.5rem, 3.7vw, 2.9375rem); } }
+@media (max-width: 1100px) { .stops { --dashes: 3; } }
+@media (max-width: 880px) { .stops { --dashes: 2; } .stage { grid-template-columns: minmax(0, 1fr); align-items: start; align-content: start; min-height: 420px; } }
+@media (max-width: 660px) { .stops { --dashes: 1; } }
+// No room for a road between the buttons.
+@media (max-width: 340px) { .stop::after, .stop:first-child::before { display: none; } }

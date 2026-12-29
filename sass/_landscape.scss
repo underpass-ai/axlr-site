@@ -1,0 +1,62 @@
+// The road at sunset (templates/partials/landscape.html).
+.landscape {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.warm {
+  filter: sepia(0.45) saturate(1.35) hue-rotate(-18deg) brightness(0.82);
+}
+/* The sun goes down once, behind the mountains, and stays there. */
+.sunset {
+  animation: sunset 60s steps(9, end) backwards;
+}
+@keyframes sunset {
+  from {
+    transform: translateY(-9px);
+  }
+}
+.hop {
+  animation: hop 4s steps(1, end) infinite;
+}
+.drift {
+  animation: drift var(--time) linear var(--start) infinite;
+}
+.wings-up {
+  animation: flap 0.6s steps(1, end) infinite;
+}
+.wings-down {
+  opacity: 0;
+  animation: flap 0.6s steps(1, end) -0.3s infinite;
+}
+
+@keyframes drift {
+  from {
+    transform: translateX(var(--from));
+  }
+  to {
+    transform: translateX(var(--to));
+  }
+}
+
+@keyframes hop {
+  0%,
+  88%,
+  96% {
+    transform: none;
+  }
+  84%,
+  92% {
+    transform: translateY(-1px);
+  }
+}
+
+@keyframes flap {
+  0% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
