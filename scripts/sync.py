@@ -10,6 +10,8 @@ Writes, all ignored by git and rebuilt on every deploy:
   static/docs-assets/      images the synced docs embed
   static/docs/**.md        each synced doc's Markdown as written, at its repository path
   static/llms.txt          the index of those Markdown files for agents (llmstxt.org)
+  static/axlr.md           agent/axlr.md with the current version: what "Read …/axlr.md
+                           and install AXLR for me" gives an agent
 
 The AXLR source is a local checkout (--axlr-dir, read with `git archive` at
 --axlr-ref, so the working tree is never touched) or the GitHub tarball of the
@@ -538,6 +540,8 @@ def write_agent_files(docs: Docs, titles: dict[str, str], descs: dict[str, str],
         f"{GITHUB} at commit {docs.sha[:7]}. Apache-2.0. Security policy: {GITHUB}/blob/main/SECURITY.md; "
         f"changelog: {GITHUB}/blob/main/CHANGELOG.md.",
         "",
+        f"To install AXLR for someone, read {SITE}/axlr.md first.",
+        "",
         "## Docs",
         "",
         *[entry(f) for f in listed],
@@ -551,6 +555,15 @@ def write_agent_files(docs: Docs, titles: dict[str, str], descs: dict[str, str],
         "",
     ]
     (static_root / "llms.txt").write_text("\n".join(lines), encoding="utf-8")
+
+
+def write_guide(version: str) -> None:
+    """Serve agent/axlr.md, the guide the home page tells people to give their
+    agent, with the current release in place of AXLR_VERSION."""
+    if not version:
+        raise SystemExit("no AXLR release found: agent/axlr.md needs its version")
+    text = (ROOT / "agent" / "axlr.md").read_text(encoding="utf-8")
+    (ROOT / "static" / "axlr.md").write_text(text.replace("AXLR_VERSION", version), encoding="utf-8")
 
 
 # ---------------------------------------------------------------- catalog
@@ -719,6 +732,7 @@ def main() -> int:
     site = {"axlr_version": version, "axlr_commit": sha, "axlr_commit_short": sha[:7],
             "axlr_commit_url": f"{GITHUB}/tree/{sha}", **cat}
     (data / "site.json").write_text(json.dumps(site, indent=1), encoding="utf-8")
+    write_guide(version)
     for w in docs.warnings:
         print(f"warning: {w}", file=sys.stderr)
     print(f"synced {n} docs at {sha[:7]} ({version or 'no release'}), {len(cat['tools'])} tools "

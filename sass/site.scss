@@ -89,10 +89,21 @@ h1, h2 { em { color: $pink; font-style: normal; } }
 .notfound .actions { justify-content: flex-start; }
 
 // ---------- home ----------
-.home main > section + section { border-top: 3px solid #fff; }
-.home main > .wrap { max-width: none; padding-left: max(24px, 50% - 576px); padding-right: max(24px, 50% - 576px); }
+.views, #human > section + section { border-top: 3px solid #fff; }
+.home main .wrap.section { max-width: none; padding-left: max(24px, 50% - 576px); padding-right: max(24px, 50% - 576px); }
 .section { padding-top: 88px; padding-bottom: 88px; }
 #forge, #interfaces, .band > .section { display: grid; gap: 48px; > .h2 { text-align: center; } }
+.views [hidden] { display: none; }
+.switch { display: flex; justify-content: center; gap: 12px; padding: 48px 24px 0; }
+.switch [aria-pressed="true"] { --edge: #{$pink}; --fill: #{$panel}; }
+.start, .guide { display: grid; justify-items: center; gap: 24px; text-align: center; > p { margin: 0; } }
+.copy-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px; }
+.copy-row .btn { min-height: 56px; }
+.prompt { @extend %pixel-box; --edge: #{$line}; --fill: #{$elev}; padding: 13px 17px; color: $gold; font-size: 1rem; line-height: 1.6; text-align: left; overflow-wrap: anywhere; }
+.copy-icon { flex: none; margin-right: 10px; }
+.copy-icon .tick, [data-copied] .copy-icon .sheets { display: none; }
+[data-copied] .copy-icon .tick { display: inline; }
+.agent-text { @extend %pixel-card; --fill: #{$elev}; width: 100%; min-width: 0; margin: 0; padding: 24px; font: 1rem/1.6 $mono; text-align: left; white-space: pre-wrap; overflow-wrap: anywhere; }
 .band { --ground: #101012; background: var(--ground); }
 
 .terminal, .cmd { @extend %pixel-box; --edge: #{$line}; --fill: #{$elev}; width: 100%; min-width: 0; margin: 0; padding: 15px 17px; color: $gold; font-size: 15px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }

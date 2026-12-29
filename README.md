@@ -49,6 +49,7 @@ static/                brand emblems, the favicon mark, the fonts (OFL), and the
 scripts/sync.py        docs and catalog sync
 scripts/check.py       post-build link and wording check
 infra/template.yaml    the CloudFormation stack
+agent/axlr.md          the guide people give their agent; sync.py serves it at /axlr.md
 design/                the first four home artboards; V4Developer was built until the arcade look
 ```
 

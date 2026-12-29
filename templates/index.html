@@ -1,4 +1,6 @@
 {% extends "base.html" %}
+{% block meta %}{{ super() }}
+<link rel="alternate" type="text/markdown" href="/axlr.md" title="AXLR for agents">{% endblock meta %}
 {% block body_class %}home{% endblock %}
 {% block content %}
 {%- set site = load_data(path="data/site.json", required=false) %}
@@ -8,7 +10,7 @@
   <h1 id="hero-title">Your agent needs a tool. <em>AXLR forges it.</em></h1>
   <p class="lead">The model writes the tool it lacks. You approve it, and it is still there in the next session. One open-source runtime in Go: a console, an mTLS service, a JSON worker and a library.</p>
   <div class="actions">
-    <a class="btn btn-hot btn-pixel" href="/install/">Press start</a>
+    <a class="btn btn-hot btn-pixel" href="#start">Press start</a>
   </div>
   <p class="badge">{% if site and site.axlr_version %}{{ site.axlr_version }}{% else %}latest release{% endif %} · pre-1.0 · Apache-2.0</p>
   <div class="scene">
@@ -20,6 +22,23 @@
     <a class="btn" href="{{ config.extra.github }}">GitHub</a>
     <button type="button" class="btn btn-quiet" data-pause data-resume-label="Move the robot" hidden>Pause the robot</button>
   </div>
+</section>
+
+<div class="views">
+<div class="switch" role="group" aria-label="Who is reading" hidden>
+  <button type="button" class="btn" data-view="human" aria-pressed="true">Human</button>
+  <button type="button" class="btn" data-view="agent" aria-pressed="false">Agent</button>
+</div>
+
+<div id="human">
+<section id="start" class="wrap section start" aria-labelledby="start-title">
+  <h2 id="start-title" class="h2">Let your agent <em>install it</em></h2>
+  <p>Paste this into Claude Code, Codex or any agent with a terminal.</p>
+  <div class="copy-row">
+    <code id="start-text" class="prompt">Read {{ config.base_url | safe }}/axlr.md and install AXLR for me.</code>
+    <button type="button" class="btn btn-hot" data-copy="start-text" hidden>{% include "partials/copy-icon.html" %}<span data-label>Copy for your agent</span></button>
+  </div>
+  <p><a href="/install/">Install it yourself</a></p>
 </section>
 
 <section id="forge" class="wrap section" aria-labelledby="forge-title">
@@ -203,5 +222,16 @@
     <p><a href="/publish/">How publishing works</a> · <a href="/registry/">The registry</a></p>
   </div>
 </section>
+</div>
+
+<section id="agent" class="wrap section guide" aria-labelledby="agent-title">
+  <h2 id="agent-title" class="h2">What your <em>agent reads</em></h2>
+  <p>The same facts, as plain text at <a href="/axlr.md">/axlr.md</a>.</p>
+  <button type="button" class="btn" data-copy="agent-text" hidden>{% include "partials/copy-icon.html" %}<span data-label>Copy all of it</span></button>
+  <pre id="agent-text" class="agent-text" tabindex="0" aria-label="AXLR for agents, in Markdown">{{ load_data(path="static/axlr.md", format="plain") }}</pre>
+</section>
+</div>
+<p class="sr-only" role="status" id="copy-status"></p>
 {% endblock content %}
-{% block scripts %}<script src="{{ get_url(path='arcade.js', cachebust=true) }}" defer></script>{% endblock scripts %}
+{% block scripts %}<script src="{{ get_url(path='agent.js', cachebust=true) }}" defer></script>
+<script src="{{ get_url(path='arcade.js', cachebust=true) }}" defer></script>{% endblock scripts %}
