@@ -12,6 +12,9 @@ Writes, all ignored by git and rebuilt on every deploy:
   static/llms.txt          the index of those Markdown files for agents (llmstxt.org)
   static/axlr.md           agent/axlr.md with the current version: what "Read …/axlr.md
                            and install AXLR for me" gives an agent
+  static/<page>.md         each hand-written page of content/ as plain Markdown
+  static/catalog.md        every tool of the catalog in one line each
+  static/catalog/<n>.md    one tool: how to install it, its input schema, an example, limits
 
 The AXLR source is a local checkout (--axlr-dir, read with `git archive` at
 --axlr-ref, so the working tree is never touched) or the GitHub tarball of the
@@ -23,6 +26,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import html
 import io
 import json
 import os
@@ -33,6 +37,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import tomllib
 import unicodedata
 import urllib.error
 import urllib.request
@@ -537,8 +542,8 @@ def write_agent_files(docs: Docs, titles: dict[str, str], descs: dict[str, str],
 
     def entry(f: str) -> str:
         title = "Documentation home" if f == "docs/index.md" else titles[f]
-        desc = descs.get(f) or ""
-        return f"- [{title}]({SITE}/{f})" + (f": {desc}" if desc else "")
+        desc = shorten(descs.get(f) or "", 110)
+        return f"- [{title}]({SITE}/{f}) ({tokens(docs.text[f])})" + (f": {desc}" if desc else "")
 
     listed = [f for f in order if f in docs.files]
     rest = [f for f in docs.files if f not in listed]
@@ -553,7 +558,14 @@ def write_agent_files(docs: Docs, titles: dict[str, str], descs: dict[str, str],
         f"{GITHUB} at commit {docs.sha[:7]}. Apache-2.0. Security policy: {GITHUB}/blob/main/SECURITY.md; "
         f"changelog: {GITHUB}/blob/main/CHANGELOG.md.",
         "",
-        f"To install AXLR for someone, read {SITE}/axlr.md first.",
+        f"To install AXLR for someone, read {SITE}/axlr.md first. The sizes are approximate, in tokens.",
+        "",
+        "## Site",
+        "",
+        f"- [Install]({SITE}/install.md): every platform, setup and the first prompt",
+        f"- [Tool catalog]({SITE}/catalog.md): the tested, signed tools, one line each",
+        f"- [Agent workflows]({SITE}/workflows.md): debug, delivery, incidents and plans",
+        f"- [Privacy and data]({SITE}/privacy.md): what AXLR, the site and the registry keep",
         "",
         "## Docs",
         "",
@@ -562,12 +574,96 @@ def write_agent_files(docs: Docs, titles: dict[str, str], descs: dict[str, str],
         "## Optional",
         "",
         *[entry(f) for f in rest],
-        f"- [Install]({SITE}/install/): download, verify and set up a release",
-        f"- [Tool catalog]({SITE}/catalog/): the signed catalog of pre-forged tools",
-        f"- [Privacy and data]({SITE}/privacy/): what AXLR, the site and the registry keep",
+        f"- [The registry]({SITE}/registry.md): how the catalog is signed and served",
+        f"- [Publish a tool]({SITE}/publish.md): sign a tool and send it for review",
         "",
     ]
     (static_root / "llms.txt").write_text("\n".join(lines), encoding="utf-8")
+
+
+def tokens(text: str) -> str:
+    """About how much of an agent's context a text takes, at four letters a token."""
+    n = len(text) / 4
+    return f"{round(n / 1000)}k" if n >= 1000 else f"{round(n, -2) or 100:.0f}"
+
+
+ZOLA_LINK = re.compile(r"\]\(@/([^)#]+)\.md(#[^)]*)?\)")
+MERMAID_HTML = re.compile(r'<pre class="mermaid">\n(.*?)\n</pre>', re.S)
+
+
+def markdown_url(content_path: str) -> str:
+    """Where the Markdown of a content/ page is served: "docs/runbooks--kmp"
+    is /docs/runbooks/kmp.md and "catalog/_index" is /catalog.md."""
+    return f"{SITE}/{content_path.removesuffix('/_index').replace('--', '/')}.md"
+
+
+def write_pages_markdown(version: str) -> None:
+    """Serve each hand-written page as plain Markdown at /<page>.md, with its
+    links pointing at the other Markdown files."""
+    for page in sorted((ROOT / "content").glob("[!_]*.md")):
+        _, head, body = page.read_text(encoding="utf-8").split("+++", 2)
+        meta = tomllib.loads(head)
+        body = MERMAID_HTML.sub(lambda m: f"```mermaid\n{html.unescape(m.group(1))}\n```", body)
+        body = ZOLA_LINK.sub(lambda m: f"]({markdown_url(m.group(1))}{m.group(2) or ''})", body)
+        body = re.sub(r"</?(?:div|p)\b[^>]*>", "", body)
+        body = re.sub(r"</?em>", "*", re.sub(r"</?code>", "`", body))
+        text = f"# {meta['title']}\n\n> {meta['extra'].get('lead') or meta['description']}\n\n{body.strip()}\n"
+        (ROOT / "static" / page.name).write_text(text.replace("AXLR_VERSION", version), encoding="utf-8")
+
+
+def tool_markdown(name: str, x: dict, schema: dict, readme: str) -> str:
+    """One tool for an agent: what the tool's page says, without the source of
+    its files or the signatures, which the console checks by itself."""
+    needs = f" ({x['program']} ≥ {x['program_min_version']})" if x["program_min_version"] else ""
+    facts = [f"version {x['version']}", x["category"].replace("_", " "),
+             f"runs `{' '.join([x['program'], *x['args']])}`{needs}",
+             f"packages: {', '.join(x['packages'])}" if x["packages"] else "no packages",
+             "**reaches the network**" if x["network"] else "no network", x["license"]]
+    parts = [f"# {name}", f"> {x['description']}", " · ".join(facts)]
+    if x["revoked"]:
+        parts.append("**Revoked.** The registry withdrew this version and no longer offers it for install.")
+    parts += [f"**Warning.** {w}" for w in x["warnings"]]
+    parts += [
+        "## Install and run",
+        f"The person types `/tools install {name}` in the AXLR console and approves the card. AXLR's model can ask for the "
+        "same card with `axlr_install_tool`; it runs the tool with `axlr_run_tool` and one JSON object.",
+        "## Input schema",
+        f"```json\n{json.dumps(schema, ensure_ascii=False, separators=(',', ':'))}\n```",
+    ]
+    if x["example_input"]:
+        parts += ["## Example", f"Input:\n\n```json\n{x['example_input']}\n```"]
+        if x["example_output"]:
+            parts.append(f"Output:\n\n```json\n{x['example_output']}\n```")
+    if readme.strip():
+        parts += ["## About", readme.strip()]
+    parts += [
+        "## Source",
+        "The registry answers only a User-Agent that starts with `axlr`:",
+        "```bash\n" + "\n".join(f"curl -A axlr-docs/1.0 -O {u}" for u in [x["manifest_url"], *(f["url"] for f in x["files"])]) + "\n```",
+        f"[All the tools]({SITE}/catalog.md) · [Install AXLR]({SITE}/axlr.md)",
+    ]
+    return "\n\n".join(parts) + "\n"
+
+
+def write_catalog_markdown(catalog: dict, out: Path) -> None:
+    """Every tool in one line, by category: an agent finds one here and reads
+    only that one's file."""
+    lines = [
+        "# AXLR's tool catalog",
+        "",
+        f"> {catalog['count']} tools for AI agents, tested and signed. The person installs one from the AXLR console with "
+        "`/tools install NAME` and approves it.",
+        "",
+        f"Input schema, example and limits of each: {SITE}/catalog/NAME.md",
+        "",
+        "Tools marked (network) reach the internet; the rest do not.",
+    ]
+    for c in catalog["categories"]:
+        lines += ["", f"## {c['name']}", ""]
+        lines += [f"- `{t['name']}`{' (network)' if t['network'] else ''}: {shorten(t['summary'], 110)}"
+                  for t in c["tools"] if not t["revoked"]]
+    lines += ["", f"No tool fits? AXLR's model can forge one: {SITE}/axlr.md", ""]
+    out.write_text("\n".join(lines), encoding="utf-8")
 
 
 def write_guide(version: str) -> None:
@@ -628,6 +724,9 @@ def write_catalog(index_url: str, src: Path, out: Path) -> dict:
         if old.name != "_index.md":
             old.unlink()
     revoked = {(r.get("name"), r.get("version")) for r in index.get("revocations", []) if isinstance(r, dict)}
+    markdown = ROOT / "static" / "catalog"
+    shutil.rmtree(markdown, ignore_errors=True)
+    markdown.mkdir(parents=True)
     readmes = {p.parent.name: p for p in (src / "catalog" / "tools").glob("*/*/README.md")}
     tools = []
     for t in index.get("tools", []):
@@ -652,9 +751,9 @@ def write_catalog(index_url: str, src: Path, out: Path) -> dict:
         cat = manifest.get("catalog", {})
         example = cat.get("example") or {}
         requires = t.get("requires") or {}
-        readme = ""
+        about = ""
         if name in readmes:
-            readme = tera_safe(re.sub(r"\A#\s+.*\n+", "", readmes[name].read_text(encoding="utf-8")))
+            about = re.sub(r"\A#\s+.*\n+", "", readmes[name].read_text(encoding="utf-8"))
         extra = {
             "version": version,
             "category": t.get("category", ""),
@@ -691,7 +790,9 @@ def write_catalog(index_url: str, src: Path, out: Path) -> dict:
         extra["seo_title"] = f"{name}: {area.lower()} tool for AI agents · AXLR"
         extra["seo_description"] = summary + more if len(summary + more) <= 158 else shorten(summary)
         fm = front_matter({"title": name, "description": t.get("summary", ""), "template": "tool.html"}, extra)
-        (out / f"{name}.md").write_text(fm + readme, encoding="utf-8")
+        (out / f"{name}.md").write_text(fm + tera_safe(about), encoding="utf-8")
+        (markdown / f"{name}.md").write_text(
+            tool_markdown(name, extra, manifest.get("input_schema") or {}, about), encoding="utf-8")
         tools.append({"name": name, "version": version, "summary": t.get("summary", ""),
                       "category": extra["category"], "tags": extra["tags"], "program": extra["program"],
                       "network": extra["network"], "warnings": extra["warnings"], "revoked": extra["revoked"],
@@ -746,12 +847,15 @@ def main() -> int:
         docs = Docs(src, sha, args.keep_ceremony_wording, tree)
         n = write_docs(docs, ROOT / "content" / "docs", data, ROOT / "static" / "docs-assets")
         cat = write_catalog(args.index_url, src, ROOT / "content" / "catalog")
-    (data / "catalog.json").write_text(json.dumps(catalog_data(cat), indent=1, ensure_ascii=False), encoding="utf-8")
+    catalog = catalog_data(cat)
+    (data / "catalog.json").write_text(json.dumps(catalog, indent=1, ensure_ascii=False), encoding="utf-8")
+    write_catalog_markdown(catalog, ROOT / "static" / "catalog.md")
     cat["tools"] = [t["name"] for t in cat["tools"]]
     site = {"axlr_version": version, "axlr_commit": sha, "axlr_commit_short": sha[:7],
             "axlr_commit_url": f"{GITHUB}/tree/{sha}", **cat}
     (data / "site.json").write_text(json.dumps(site, indent=1), encoding="utf-8")
     write_guide(version)
+    write_pages_markdown(version)
     for w in docs.warnings:
         print(f"warning: {w}", file=sys.stderr)
     print(f"synced {n} docs at {sha[:7]} ({version or 'no release'}), {len(cat['tools'])} tools "

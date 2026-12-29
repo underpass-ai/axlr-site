@@ -47,6 +47,7 @@ sass/                  the arcade look shared with underpassai.com: site.scss, t
 static/                brand emblems, the favicon mark, the fonts (OFL), and the search,
                        catalog and home page (arcade.js) scripts
 scripts/sync.py        docs and catalog sync
+static/*.md            generated: every page as plain text for agents (also catalog/<tool>.md and docs/**.md)
 scripts/check.py       post-build link and wording check
 infra/template.yaml    the CloudFormation stack
 agent/axlr.md          the guide people give their agent; sync.py serves it at /axlr.md

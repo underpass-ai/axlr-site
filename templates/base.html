@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+{#- The same page as plain text, for agents: linked in the head and in the footer. #}
+{%- set as_text = "" %}
+{%- if page and page.extra.source %}{% set as_text = "/" ~ page.extra.source %}{% elif page and page.extra.manifest_url %}{% set as_text = "/catalog/" ~ page.title ~ ".md" %}{% elif page and page.slug %}{% set as_text = "/" ~ page.slug ~ ".md" %}
+{%- elif section and section.extra.source %}{% set as_text = "/" ~ section.extra.source %}{% elif section and section.path == "/catalog/" %}{% set as_text = "/catalog.md" %}{% elif section and section.path == "/" %}{% set as_text = "/axlr.md" %}{% endif %}
 {%- block meta %}
 {%- set t = "AXLR: the runtime where AI agents forge their tools" %}
 {%- if page and page.title %}{% set t = page.extra.seo_title | default(value=page.title ~ " · AXLR") %}{% elif section and section.title and not section.path == "/" %}{% set t = section.extra.seo_title | default(value=section.title ~ " · AXLR") %}{% endif %}
@@ -25,7 +29,8 @@
 {%- if current_url %}<link rel="canonical" href="{{ current_url }}"><meta property="og:url" content="{{ current_url }}">{% endif %}
 {%- include "partials/structured_data.html" %}
 {%- endblock meta %}
-<meta name="theme-color" content="#000000">
+{% if as_text %}<link rel="alternate" type="text/markdown" href="{{ as_text }}" title="This page as plain text, for agents">
+{% endif %}<meta name="theme-color" content="#000000">
 <link rel="icon" href="{{ get_url(path='brand/axlr-mark.svg') }}" type="image/svg+xml">
 <link rel="preload" href="/fonts/press-start-2p.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/source-code-pro.woff2" as="font" type="font/woff2" crossorigin>
@@ -59,7 +64,7 @@
 <footer class="site-footer">
   <span>© Underpass · Apache-2.0 · Part of <a href="https://underpassai.com">underpassai.com</a></span>
   <span><a href="/registry/">registry.underpassai.com</a> · <a href="{{ config.extra.github }}">github.com/underpass-ai/AXLR</a> · <a href="https://github.com/underpass-ai/axlr-site">site source</a> · <a href="/privacy/">privacy</a> · <a href="/llms.txt">llms.txt</a></span>
-  <span>For agents: <a href="/axlr.md">AXLR</a> · <a href="https://underpassai.com/kmp.md">KMP</a> · <a href="https://underpassai.com/underpass.md">Underpass</a></span>
+  <span>For agents: {% if as_text and as_text != "/axlr.md" %}<a href="{{ as_text }}">this page as text</a> · {% endif %}<a href="/axlr.md">AXLR</a> · <a href="https://underpassai.com/kmp.md">KMP</a> · <a href="https://underpassai.com/underpass.md">Underpass</a></span>
 </footer>
 <script src="{{ get_url(path='elasticlunr.min.js') }}" defer></script>
 <script src="{{ get_url(path='search.js', cachebust=true) }}" defer></script>

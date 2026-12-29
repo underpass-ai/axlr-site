@@ -1,6 +1,5 @@
 {% extends "base.html" %}
-{% block meta %}{{ super() }}
-<link rel="alternate" type="text/markdown" href="/axlr.md" title="AXLR for agents">{% endblock meta %}
+{% block meta %}{{ super() }}{% endblock meta %}
 {% block body_class %}home{% endblock %}
 {% block content %}
 {%- set site = load_data(path="data/site.json", required=false) %}

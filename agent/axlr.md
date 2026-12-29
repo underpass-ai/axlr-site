@@ -28,7 +28,7 @@ sha256sum -c "axlr-$V-$OS-$ARCH.tar.gz.sha256" &&   # macOS: shasum -a 256 -c
 ~/.local/bin/axlr-tui --version
 ```
 
-On Windows, follow the PowerShell steps in [Install](https://axlr.underpassai.com/install/).
+On Windows, follow the PowerShell steps in [Install](https://axlr.underpassai.com/install.md).
 
 ### Setup is the person's turn
 
@@ -83,7 +83,7 @@ axlr-tui --root "$PWD" --exec "Explain what this project does"
 ## More
 
 - [Every guide, as Markdown](https://axlr.underpassai.com/llms.txt)
-- [Tool catalog](https://axlr.underpassai.com/catalog/)
+- [Every tool of the catalog, one line each](https://axlr.underpassai.com/catalog.md)
 - [Source on GitHub](https://github.com/underpass-ai/AXLR)
 - [KMP, the Kernel Memory Protocol: the memory](https://underpassai.com/kmp.md)
 - [Underpass: the four products and which one to choose](https://underpassai.com/underpass.md)

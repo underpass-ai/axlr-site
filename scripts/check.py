@@ -102,14 +102,24 @@ def main() -> int:
             ctx = text[max(0, m.start() - 60): m.end() + 60].replace("\n", " ")
             errors.append(f"{rel}: wording 'ceremon…' outside code: …{ctx}…")
     # The files agents and scanners fetch by a fixed path.
-    for path in (".well-known/security.txt", "llms.txt", "docs/index.md", "docs/security.md"):
+    for path in (".well-known/security.txt", "llms.txt", "docs/index.md", "docs/security.md",
+                 "axlr.md", "install.md", "catalog.md"):
         if not (PUBLIC / path).is_file():
             errors.append(f"/{path}: missing from the build")
-    llms = PUBLIC / "llms.txt"
-    if llms.is_file():
-        for link in re.findall(r"\]\((https://axlr\.underpassai\.com/[^)]+)\)", llms.read_text(encoding="utf-8")):
-            if target_file(link[len(BASE):]) is None:
-                errors.append(f"/llms.txt: broken link {link}")
+    # What agents read: the links between the plain-text files, and one such
+    # file for every page people read.
+    for f in [PUBLIC / "llms.txt", *PUBLIC.glob("*.md"), *(PUBLIC / "catalog").glob("*.md")]:
+        if not f.is_file():
+            continue
+        text = f.read_text(encoding="utf-8")
+        for link in re.findall(r"\]\((https://axlr\.underpassai\.com/[^)\s]+)\)", text):
+            if target_file(urlsplit(link).path) is None:
+                errors.append(f"/{f.relative_to(PUBLIC)}: broken link {link}")
+        if "](@/" in text or "AXLR_VERSION" in text:
+            errors.append(f"/{f.relative_to(PUBLIC)}: a link or the version was not replaced")
+    for f in pages:
+        if f.name == "index.html" and 'type="text/markdown"' not in f.read_text(encoding="utf-8"):
+            errors.append(f"/{f.relative_to(PUBLIC)}: no plain-text version for agents")
     for w in warnings:
         print(f"warning: {w}")
     for e in errors:
